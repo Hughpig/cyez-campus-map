@@ -7,6 +7,10 @@
 交接文档.md
 .workbuddy/
 
+# 内网 IP 台账（含真实内网地址 10.88.x / 10.89.x，本仓库通过 GitHub Pages 公开，勿入库）
+outputs/
+.work/ip_ledger/
+
 # 工作中间产物与备份
 _work/
 _原始备份_待筛选/
