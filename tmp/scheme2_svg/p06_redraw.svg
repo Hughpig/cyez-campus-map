@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="3309" height="2339" viewBox="0 0 3309 2339">
+<rect x="0" y="0" width="3309" height="2339" fill="white"/>
+<polygon points="1903.59,353.55 2280.54,345.94 2283.83,504.39 2244.32,505.18 2225.58,474.83 2185.8,462.69 2148.21,476.39 2124.16,507.61 2099.47,508.11 2102.89,673.02 2369.56,667.65 2370.97,735.56 2003.88,742.96 1997.14,417.97 1904.97,419.83" fill="none" stroke="#bbbbbb" stroke-width="3" stroke-dasharray="12,8"/>
+<polygon points="2350.4,379.3 2561.24,381.52 2563.31,441.33 2587.75,428.7 2645.1,533.49 2634.53,540.18 2572.15,541.84 2569.14,531.63 2558.13,517.13 2542.28,507.1 2523.24,502.31 2504.32,503.17 2473.52,439.9 2351.62,438.32" fill="none" stroke="#bbbbbb" stroke-width="3" stroke-dasharray="12,8"/>
+<polygon points="1895,351 2128,351 2177,366 2177,435 2129,454 1944,454 1895,425" fill="none" stroke="#0000ff" stroke-width="4"/>
+<text x="2049.3" y="405.1" font-size="36" fill="#0000ff">s2-b3</text>
+<polygon points="2101,625 2170,625 2170,671 2357,671 2357,730 2396,730 2396,774 2101,774" fill="none" stroke="#0000ff" stroke-width="4"/>
+<text x="2256.0" y="700.0" font-size="36" fill="#0000ff">s2-b2</text>
+<polygon points="2353,383 2556,383 2556,437 2353,437" fill="none" stroke="#0000ff" stroke-width="4"/>
+<text x="2454.5" y="410.0" font-size="36" fill="#0000ff">s2-b4a</text>
+<polygon points="2476,443 2550,443 2582,540 2582,578 2560,605 2520,614 2477,614 2447,550" fill="none" stroke="#0000ff" stroke-width="4"/>
+<text x="2524.2" y="548.4" font-size="36" fill="#0000ff">s2-b4b</text>
+<polygon points="1984,1472 2091,1470 2091,1491 1984,1493" fill="none" stroke="#ff0000" stroke-width="4"/>
+<text x="2037.5" y="1481.5" font-size="36" fill="#ff0000">cam-053</text>
+</svg>

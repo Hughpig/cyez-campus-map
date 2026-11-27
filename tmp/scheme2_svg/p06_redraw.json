@@ -1,0 +1,242 @@
+{
+  "source": "docs/方案二 PDF p06 rendered at 300 dpi + white-roof connected components (threshold 225) + DeepSeek review deepseek-v4.1-flash-1017",
+  "source_commit": "4c2a5540a6809411bde94556248a38badae0431b",
+  "page_p06": [
+    3309,
+    2339
+  ],
+  "m_per_px_p06": 0.1466,
+  "m_per_px_basis": "scheme3 0.2413 m/px divided by H x-scale 1.6455",
+  "note": "Redrawn items only. The other 19 transfer sites from p06.json are unchanged and are not duplicated here; see p06_redraw_compare.md for the full comparison.",
+  "unchanged_from_projection": [
+    "cam-001",
+    "cam-003",
+    "cam-006",
+    "cam-007",
+    "cam-008",
+    "cam-009",
+    "cam-010",
+    "cam-011",
+    "cam-013",
+    "cam-014",
+    "cam-015",
+    "cam-018",
+    "cam-019",
+    "cam-020",
+    "cam-021",
+    "cam-051",
+    "cam-052",
+    "cam-054",
+    "cam-055"
+  ],
+  "east_road_strip": {
+    "note": "Long white strip x[2627,2849] y[392,799], area 14533 px2, treated as covered walkway/colonnade along east road, not part of building 4. DeepSeek agreed.",
+    "polygon_p06": null
+  },
+  "sites": [
+    {
+      "id": "s2-b3",
+      "name": "国际教学部 ③号楼 5F",
+      "kind": "building",
+      "source": "p06 white roof, bbox x[1895,2177] y[351,454], area 24858 px2",
+      "status": "redrawn",
+      "status_reason": "cam-002 投影把 ③② 两栋楼加中间球场连成一块，实测分开；本条为 ③ 单栋",
+      "polygon_p06": [
+        [
+          1895,
+          351
+        ],
+        [
+          2128,
+          351
+        ],
+        [
+          2177,
+          366
+        ],
+        [
+          2177,
+          435
+        ],
+        [
+          2129,
+          454
+        ],
+        [
+          1944,
+          454
+        ],
+        [
+          1895,
+          425
+        ]
+      ],
+      "area_px2": 27512.0,
+      "area_m2": 591.6,
+      "centroid_p06": [
+        2049.3,
+        405.1
+      ]
+    },
+    {
+      "id": "s2-b2",
+      "name": "国际教学部 ②号楼 3F",
+      "kind": "building",
+      "source": "p06 white roof, bbox x[2101,2396] y[625,774], area 30767 px2; DeepSeek corrected east step 717 to 730",
+      "status": "redrawn",
+      "status_reason": "cam-002 投影把 ③② 两栋楼加中间球场连成一块，实测分开；本条为 ② 单栋，西端北伸",
+      "polygon_p06": [
+        [
+          2101,
+          625
+        ],
+        [
+          2170,
+          625
+        ],
+        [
+          2170,
+          671
+        ],
+        [
+          2357,
+          671
+        ],
+        [
+          2357,
+          730
+        ],
+        [
+          2396,
+          730
+        ],
+        [
+          2396,
+          774
+        ],
+        [
+          2101,
+          774
+        ]
+      ],
+      "area_px2": 31258.0,
+      "area_m2": 672.2,
+      "centroid_p06": [
+        2256.0,
+        700.0
+      ]
+    },
+    {
+      "id": "s2-b4a",
+      "name": "国际教学部 ④号楼 5F 顶横条",
+      "kind": "building",
+      "source": "p06 white roof, bbox x[2353,2556] y[381,437], area 9971 px2",
+      "status": "redrawn",
+      "status_reason": "cam-022 投影只盖住 ④ 上半截；本条为 ④ 顶横条，与 4b 同一栋楼",
+      "polygon_p06": [
+        [
+          2353,
+          383
+        ],
+        [
+          2556,
+          383
+        ],
+        [
+          2556,
+          437
+        ],
+        [
+          2353,
+          437
+        ]
+      ],
+      "area_px2": 10962.0,
+      "area_m2": 235.7,
+      "centroid_p06": [
+        2454.5,
+        410.0
+      ]
+    },
+    {
+      "id": "s2-b4b",
+      "name": "国际教学部 ④号楼 斜向圆端",
+      "kind": "building",
+      "source": "p06 white roof, bbox x[2447,2582] y[443,614], area 12066 px2; DeepSeek corrected round end to x=2582 at y 540-578",
+      "status": "redrawn",
+      "status_reason": "cam-022 投影只盖住 ④ 上半截；本条为 ④ 斜向腿加圆端",
+      "polygon_p06": [
+        [
+          2476,
+          443
+        ],
+        [
+          2550,
+          443
+        ],
+        [
+          2582,
+          540
+        ],
+        [
+          2582,
+          578
+        ],
+        [
+          2560,
+          605
+        ],
+        [
+          2520,
+          614
+        ],
+        [
+          2477,
+          614
+        ],
+        [
+          2447,
+          550
+        ]
+      ],
+      "area_px2": 18346.5,
+      "area_m2": 394.5,
+      "centroid_p06": [
+        2524.2,
+        548.4
+      ]
+    },
+    {
+      "id": "cam-053",
+      "name": "地下自行车库出入口",
+      "kind": "entrance",
+      "source": "projection p06.json, centre pixel light beige paving, red sign nearby; no white roof",
+      "status": "marker",
+      "status_reason": "无屋顶，保留为出入口标牌小矩形，不当建筑多边形；DeepSeek 同意",
+      "polygon_p06": [
+        [
+          1984,
+          1472
+        ],
+        [
+          2091,
+          1470
+        ],
+        [
+          2091,
+          1491
+        ],
+        [
+          1984,
+          1493
+        ]
+      ],
+      "area_px2": 2247.0,
+      "area_m2": 48.3,
+      "centroid_p06": [
+        2037.5,
+        1481.5
+      ]
+    }
+  ]
+}

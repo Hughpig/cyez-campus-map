@@ -1,0 +1,10 @@
+s2-b3: pts=7 area_px2=27512.0 area_m2=591.6 centroid=[2049.3, 405.1] self_intersections=0 out_of_bounds=0 zero_length_edges=0
+s2-b2: pts=8 area_px2=31258.0 area_m2=672.2 centroid=[2256.0, 700.0] self_intersections=0 out_of_bounds=0 zero_length_edges=0
+s2-b4a: pts=4 area_px2=10962.0 area_m2=235.7 centroid=[2454.5, 410.0] self_intersections=0 out_of_bounds=0 zero_length_edges=0
+s2-b4b: pts=8 area_px2=18346.5 area_m2=394.5 centroid=[2524.2, 548.4] self_intersections=0 out_of_bounds=0 zero_length_edges=0
+cam-053: pts=4 area_px2=2247.0 area_m2=48.3 centroid=[2037.5, 1481.5] self_intersections=0 out_of_bounds=0 zero_length_edges=0
+compare cam-002: projection area_m2=1951.1 redrawn sum area_m2=1263.8 diff=-687.3
+compare cam-022: projection area_m2=509.9 redrawn sum area_m2=630.2 diff=120.3
+compare cam-053: projection area_m2=49.2 redrawn sum area_m2=48.3 diff=-0.9
+total self_intersections=0
+SVG/XML and JSON parse checks are run by the caller after writing the files.
