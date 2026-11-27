@@ -46,5 +46,5 @@ tmp/**/*.npy
 tmp/pdf_scheme2_renders/
 tmp/inventory/pg*.png
 
-# 方案二 PDF 原件（44MB，版权资料，与 资料/ 同一口径不入库）
-docs/*.pdf
+# 注：docs/ 下的方案二 PDF（42MB）按用户 2026-11-27 决定入库，不再忽略。
+# 代价：仓库每个克隆要多拉 42MB，GitHub Pages 站点也会带上它。
