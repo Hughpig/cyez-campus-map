@@ -37,3 +37,14 @@ chk*.png
 zoom_*.png
 viewerlike_*.png
 intl_*.png
+
+# ===== 方案二转录（tmp/）：只入库文本产物，图/数组中间件不入库 =====
+# 页面渲染（每页 ~2MB × 40 页）、叠加图、OCR 用的大图、numpy 中间件
+tmp/**/*.png
+tmp/**/*.jpg
+tmp/**/*.npy
+tmp/pdf_scheme2_renders/
+tmp/inventory/pg*.png
+
+# 方案二 PDF 原件（44MB，版权资料，与 资料/ 同一口径不入库）
+docs/*.pdf

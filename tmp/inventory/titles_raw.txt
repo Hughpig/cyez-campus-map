@@ -1,0 +1,9 @@
+
+---STDERR---
+ʹ�á�3�����������á�WriteAllLines��ʱ�����쳣:��·���о��зǷ��ַ�����
+����λ�� C:\code\test\school_exploration\tmp\inventory\ocr_titles.ps1:30 �ַ�: 1
++ [System.IO.File]::WriteAllLines('C:\code\test\school_exploration    m ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], MethodInvocationException
+    + FullyQualifiedErrorId : ArgumentException
+ 

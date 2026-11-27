@@ -1,0 +1,15 @@
+{
+ "page": 33,
+ "dpi": 300,
+ "params": {
+  "page": 33,
+  "dpi": 300,
+  "line_len": 45,
+  "close_len": 80,
+  "dilate": 3,
+  "min_area": 1000,
+  "force": false,
+  "debug": false
+ },
+ "rooms": []
+}
