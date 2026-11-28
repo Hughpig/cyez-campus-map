@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="3309" height="2339" viewBox="0 0 3309 2339">
+<rect x="0" y="0" width="3309" height="2339" fill="white"/>
+<polygon points="1874.91,955.84 2367.11,945.93 2370.13,1091.46 1877.93,1101.36" fill="none" stroke="#bbbbbb" stroke-width="3" stroke-dasharray="12,8"/>
+<polygon points="1170.73,1303.23 1197.06,1302.7 1196.9,1294.62 1297.3,1292.6 1297.67,1310.38 1430.99,1307.7 1430.62,1289.92 1531.03,1287.9 1531.2,1295.98 1557.54,1295.45 1560.05,1416.73 1173.23,1424.5" fill="none" stroke="#bbbbbb" stroke-width="3" stroke-dasharray="12,8"/>
+<polygon points="1170.73,1542.64 1570.72,1534.61 1573.13,1651.04 1173.14,1659.07" fill="none" stroke="#bbbbbb" stroke-width="3" stroke-dasharray="12,8"/>
+<polygon points="882.38,974.2 1153.94,968.74 1154.71,1005.92 1212.31,1004.76 1214.15,1093.69 1156.54,1094.85 1157.61,1146.59 886.05,1152.05" fill="none" stroke="#bbbbbb" stroke-width="3" stroke-dasharray="12,8"/>
+<polygon points="1600.4,1297.83 1738.67,1295.05 1738.3,1277.26 1781.1,1276.4 1783.85,1409.0 1602.78,1412.64" fill="none" stroke="#bbbbbb" stroke-width="3" stroke-dasharray="12,8"/>
+<polygon points="2012.91,1098.65 2370.13,1091.46 2372.79,1219.21 2177.65,1418.88 2019.62,1422.05" fill="none" stroke="#bbbbbb" stroke-width="3" stroke-dasharray="12,8"/>
+<polygon points="1824,1010 2395,1010 2395,1128 1824,1128" fill="none" stroke="#0000ff" stroke-width="4"/>
+<text x="2109.5" y="1069.0" font-size="36" fill="#0000ff">s2-c1</text>
+<polygon points="1824,958 1870,958 1870,920 1968,920 1968,993 1824,993" fill="none" stroke="#0000ff" stroke-width="4"/>
+<text x="1887.3" y="957.0" font-size="36" fill="#0000ff">s2-c1n</text>
+<polygon points="1177,1301 1210,1301 1210,1291 1358,1291 1358,1281 1375,1281 1375,1301 1552,1301 1552,1412 1180,1412" fill="none" stroke="#0000ff" stroke-width="4"/>
+<text x="1334.7" y="1317.2" font-size="36" fill="#0000ff">s2-b8</text>
+<polygon points="1174,1554 1567,1554 1567,1650 1174,1650" fill="none" stroke="#0000ff" stroke-width="4"/>
+<text x="1370.5" y="1602.0" font-size="36" fill="#0000ff">s2-b6</text>
+<polygon points="889,1002 896,979 1141,979 1141,1157 889,1157" fill="none" stroke="#0000ff" stroke-width="4"/>
+<text x="991.2" y="1054.8" font-size="36" fill="#0000ff">s2-gym</text>
+<polygon points="1604,1302 1741,1302 1741,1278 1778,1278 1778,1410 1608,1410" fill="none" stroke="#0000ff" stroke-width="4"/>
+<text x="1708.3" y="1330.0" font-size="36" fill="#0000ff">s2-b7</text>
+<polygon points="2338,1207 2332,1235 2314,1258 2287,1274 2256,1279 2225,1274 2198,1258 2180,1235 2174,1207 2180,1179 2198,1156 2225,1140 2256,1135 2287,1140 2314,1156 2332,1179" fill="none" stroke="#0000ff" stroke-width="4"/>
+<text x="2256.0" y="1207.0" font-size="36" fill="#0000ff">s2-hall</text>
+</svg>

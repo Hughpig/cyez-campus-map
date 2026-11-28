@@ -1,0 +1,352 @@
+{
+  "source": "docs/方案二 PDF p06 rendered at 300 dpi + white-roof connected components (threshold 225) + green-roof segmentation for cam-008 + DeepSeek drafting deepseek-v4.1-flash-1017",
+  "source_commit": "4c2a5540a6809411bde94556248a38badae0431b",
+  "page_p06": [
+    3309,
+    2339
+  ],
+  "m_per_px_p06": 0.1466,
+  "m_per_px_basis": "scheme3 0.2413 m/px divided by H x-scale 1.6455",
+  "note": "Redrawn items only for cam-001/cam-007/cam-009/cam-011/cam-019/cam-008. See p06_redraw2_compare.md for the full comparison. Polygon areas are shoelace areas; DeepSeek quoted white-pixel component areas, which are smaller (outline/label/shading pixels are not white).",
+  "unchanged_from_projection": [
+    "cam-003",
+    "cam-006",
+    "cam-010",
+    "cam-013",
+    "cam-014",
+    "cam-015",
+    "cam-018",
+    "cam-020",
+    "cam-021",
+    "cam-051",
+    "cam-052",
+    "cam-053",
+    "cam-054",
+    "cam-055"
+  ],
+  "sites": [
+    {
+      "id": "s2-c1",
+      "name": "文理综合楼 ①号楼 7F 主楼",
+      "kind": "building",
+      "proj_id": "cam-001",
+      "source": "p06 white roof, bbox x[1824,2395] y[1010,1128], component 66629 px2; DeepSeek Q1",
+      "status": "redrawn",
+      "status_reason": "投影偏北约 50px、偏东约 50px；实测为 571x118 矩形",
+      "polygon_p06": [
+        [
+          1824,
+          1010
+        ],
+        [
+          2395,
+          1010
+        ],
+        [
+          2395,
+          1128
+        ],
+        [
+          1824,
+          1128
+        ]
+      ],
+      "area_px2": 67378.0,
+      "area_m2": 1448.9,
+      "centroid_p06": [
+        2109.5,
+        1069.0
+      ]
+    },
+    {
+      "id": "s2-c1n",
+      "name": "文理综合楼 5F 北翼",
+      "kind": "building",
+      "proj_id": "cam-001",
+      "source": "p06 white roof, bbox x[1824,1968] y[920,993], component 8713 px2; DeepSeek Q1 corrected polygon",
+      "status": "redrawn",
+      "status_reason": "与主楼隔 17px 空隙的独立屋顶，方案三 cam-001 矩形里没有它；是否并入文理综合楼待核",
+      "polygon_p06": [
+        [
+          1824,
+          958
+        ],
+        [
+          1870,
+          958
+        ],
+        [
+          1870,
+          920
+        ],
+        [
+          1968,
+          920
+        ],
+        [
+          1968,
+          993
+        ],
+        [
+          1824,
+          993
+        ]
+      ],
+      "area_px2": 8764.0,
+      "area_m2": 188.5,
+      "centroid_p06": [
+        1887.3,
+        957.0
+      ]
+    },
+    {
+      "id": "s2-b8",
+      "name": "文杰楼 ⑧号楼 7F",
+      "kind": "building",
+      "proj_id": "cam-007",
+      "source": "p06 white roof (RGB~231), bbox x[1177,1552] y[1281,1418], component 40496 px2; DeepSeek Q2 simplified 10-pt polygon",
+      "status": "redrawn",
+      "status_reason": "基本确认投影，北缘带中央小凸起，南缘约 y1412；面积以多边形鞋带面积计，DeepSeek 引的 871 m2 是白像素计数，偏小",
+      "polygon_p06": [
+        [
+          1177,
+          1301
+        ],
+        [
+          1210,
+          1301
+        ],
+        [
+          1210,
+          1291
+        ],
+        [
+          1358,
+          1291
+        ],
+        [
+          1358,
+          1281
+        ],
+        [
+          1375,
+          1281
+        ],
+        [
+          1375,
+          1301
+        ],
+        [
+          1552,
+          1301
+        ],
+        [
+          1552,
+          1412
+        ],
+        [
+          1180,
+          1412
+        ]
+      ],
+      "area_px2": 43278.5,
+      "area_m2": 930.7,
+      "centroid_p06": [
+        1334.7,
+        1317.2
+      ]
+    },
+    {
+      "id": "s2-b6",
+      "name": "文瑞楼 ⑥号楼 3F",
+      "kind": "building",
+      "proj_id": "cam-009",
+      "source": "p06 white roof (RGB~232), bbox x[1173,1567] y[1545,1650], component 35214 px2; DeepSeek Q3 rectangle",
+      "status": "redrawn",
+      "status_reason": "投影高 124px，实测高约 100px；DeepSeek 判为真实尺寸差，但北侧蓝色走廊是否计入仍待核",
+      "polygon_p06": [
+        [
+          1174,
+          1554
+        ],
+        [
+          1567,
+          1554
+        ],
+        [
+          1567,
+          1650
+        ],
+        [
+          1174,
+          1650
+        ]
+      ],
+      "area_px2": 37728.0,
+      "area_m2": 811.3,
+      "centroid_p06": [
+        1370.5,
+        1602.0
+      ]
+    },
+    {
+      "id": "s2-gym",
+      "name": "体育馆 ⑩号楼 4F",
+      "kind": "building",
+      "proj_id": "cam-011",
+      "source": "p06 white roof (RGB~231), bbox x[889,1141] y[979,1157], component 39498 px2; DeepSeek Q4",
+      "status": "redrawn",
+      "status_reason": "主屋顶到 x1141 为止；投影东伸到 x1214 的部分无白屋顶，疑为楼梯/雨篷，不并入",
+      "polygon_p06": [
+        [
+          889,
+          1002
+        ],
+        [
+          896,
+          979
+        ],
+        [
+          1141,
+          979
+        ],
+        [
+          1141,
+          1157
+        ],
+        [
+          889,
+          1157
+        ]
+      ],
+      "area_px2": 44775.5,
+      "area_m2": 962.8,
+      "centroid_p06": [
+        991.2,
+        1054.8
+      ]
+    },
+    {
+      "id": "s2-b7",
+      "name": "文心楼 ⑦号楼 7F",
+      "kind": "building",
+      "proj_id": "cam-019",
+      "source": "p06 white roof (RGB~231), bbox x[1604,1778] y[1278,1410], component 16794 px2; DeepSeek Q5",
+      "status": "redrawn",
+      "status_reason": "主体 y1300-1410，东北角升到 y1278；南侧 6F 白楼属 cam-010 公寓楼，不并入",
+      "polygon_p06": [
+        [
+          1604,
+          1302
+        ],
+        [
+          1741,
+          1302
+        ],
+        [
+          1741,
+          1278
+        ],
+        [
+          1778,
+          1278
+        ],
+        [
+          1778,
+          1410
+        ],
+        [
+          1608,
+          1410
+        ]
+      ],
+      "area_px2": 19464.0,
+      "area_m2": 418.6,
+      "centroid_p06": [
+        1708.3,
+        1330.0
+      ]
+    },
+    {
+      "id": "s2-hall",
+      "name": "综合楼·图书馆&小剧场厅 1F 椭圆厅",
+      "kind": "building",
+      "proj_id": "cam-008",
+      "source": "p06 green roof segmentation, bbox x[2174,2338] y[1135,1279], component 19299 px2, centre (2256,1207), axes 82x72; DeepSeek Q6 verdict (polygon truncated at max_tokens, 16-pt ellipse drafted locally)",
+      "status": "redrawn",
+      "status_reason": "cam-008 投影 2100.8 m2 是厅+广场场地块，不是屋顶；实测屋顶只有这个绿椭圆厅，约 400 m2，其余 y1280-1422 是露天广场；场地块是否另保留待核",
+      "polygon_p06": [
+        [
+          2338,
+          1207
+        ],
+        [
+          2332,
+          1235
+        ],
+        [
+          2314,
+          1258
+        ],
+        [
+          2287,
+          1274
+        ],
+        [
+          2256,
+          1279
+        ],
+        [
+          2225,
+          1274
+        ],
+        [
+          2198,
+          1258
+        ],
+        [
+          2180,
+          1235
+        ],
+        [
+          2174,
+          1207
+        ],
+        [
+          2180,
+          1179
+        ],
+        [
+          2198,
+          1156
+        ],
+        [
+          2225,
+          1140
+        ],
+        [
+          2256,
+          1135
+        ],
+        [
+          2287,
+          1140
+        ],
+        [
+          2314,
+          1156
+        ],
+        [
+          2332,
+          1179
+        ]
+      ],
+      "area_px2": 18170.0,
+      "area_m2": 390.7,
+      "centroid_p06": [
+        2256.0,
+        1207.0
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+s2-b9: pts=10 area_px2=20769.0 area_m2=446.6 centroid=[1022.4, 1293.2] self_intersections=0 out_of_bounds=0 zero_length_edges=0
+s2-dorm: pts=23 area_px2=36661.0 area_m2=788.4 centroid=[1682.6, 1696.9] self_intersections=0 out_of_bounds=0 zero_length_edges=0
+cam-013: pts=4 area_px2=20800.0 area_m2=447.3 centroid=[2160.0, 888.0] self_intersections=0 out_of_bounds=0 zero_length_edges=0
+cam-014: pts=4 area_px2=62100.0 area_m2=1335.5 centroid=[1655.0, 1061.5] self_intersections=0 out_of_bounds=0 zero_length_edges=0
+cam-015: pts=4 area_px2=158424.0 area_m2=3407.0 centroid=[2126.0, 1261.0] self_intersections=0 out_of_bounds=0 zero_length_edges=0
+cam-021: pts=4 area_px2=39788.0 area_m2=855.7 centroid=[1358.5, 1067.0] self_intersections=0 out_of_bounds=0 zero_length_edges=0
+cam-018: pts=50 area_px2=494729.4 area_m2=10639.3 centroid=[1403.6, 646.6] self_intersections=0 out_of_bounds=0 zero_length_edges=0
+cam-020: pts=28 area_px2=37389.5 area_m2=804.1 centroid=[1370.9, 1783.7] self_intersections=0 out_of_bounds=0 zero_length_edges=0
+cam-051: pts=4 area_px2=447.3 area_m2=9.6 centroid=[1977.4, 337.5] self_intersections=0 out_of_bounds=0 zero_length_edges=0
+cam-052: pts=4 area_px2=447.1 area_m2=9.6 centroid=[848.9, 1188.4] self_intersections=0 out_of_bounds=0 zero_length_edges=0
+cam-054: pts=4 area_px2=1523.2 area_m2=32.8 centroid=[1911.9, 1548.8] self_intersections=0 out_of_bounds=0 zero_length_edges=0
+cam-055: pts=4 area_px2=522.1 area_m2=11.2 centroid=[2424.2, 1234.3] self_intersections=0 out_of_bounds=0 zero_length_edges=0
+total self_intersections=0
+total out_of_bounds=0
+total zero_length_edges=0
+cam-006 篮球场：无多边形。投影区 x[2439,2815] y[646,1082] 实测为绿化草坪、树木、蓝色水池、橙顶小亭，无球场线；不画假球场。
+SVG/XML and JSON parse checks are run by the caller after writing the files.

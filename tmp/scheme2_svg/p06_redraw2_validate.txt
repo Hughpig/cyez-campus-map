@@ -1,0 +1,16 @@
+s2-c1: pts=4 area_px2=67378.0 area_m2=1448.9 centroid=[2109.5, 1069.0] self_intersections=0 out_of_bounds=0 zero_length_edges=0
+s2-c1n: pts=6 area_px2=8764.0 area_m2=188.5 centroid=[1887.3, 957.0] self_intersections=0 out_of_bounds=0 zero_length_edges=0
+s2-b8: pts=10 area_px2=43278.5 area_m2=930.7 centroid=[1334.7, 1317.2] self_intersections=0 out_of_bounds=0 zero_length_edges=0
+s2-b6: pts=4 area_px2=37728.0 area_m2=811.3 centroid=[1370.5, 1602.0] self_intersections=0 out_of_bounds=0 zero_length_edges=0
+s2-gym: pts=5 area_px2=44775.5 area_m2=962.8 centroid=[991.2, 1054.8] self_intersections=0 out_of_bounds=0 zero_length_edges=0
+s2-b7: pts=6 area_px2=19464.0 area_m2=418.6 centroid=[1708.3, 1330.0] self_intersections=0 out_of_bounds=0 zero_length_edges=0
+s2-hall: pts=16 area_px2=18170.0 area_m2=390.7 centroid=[2256.0, 1207.0] self_intersections=0 out_of_bounds=0 zero_length_edges=0
+compare cam-001: projection area_m2=1566.9 redrawn sum area_m2=1448.9 diff=-118.0 (-7.5%)
+compare cam-007: projection area_m2=1033.4 redrawn sum area_m2=930.7 diff=-102.7 (-9.9%)
+compare cam-009: projection area_m2=1018.7 redrawn sum area_m2=811.3 diff=-207.4 (-20.4%)
+compare cam-011: projection area_m2=1168.9 redrawn sum area_m2=962.8 diff=-206.1 (-17.6%)
+compare cam-019: projection area_m2=471.4 redrawn sum area_m2=418.6 diff=-52.8 (-11.2%)
+compare cam-008: projection area_m2=2100.8 redrawn sum area_m2=390.7 diff=-1710.1 (-81.4%)
+compare cam-001 with 5F wing: s2-c1 + s2-c1n = 1637.4 m2 vs projection 1566.9 m2
+total self_intersections=0
+SVG/XML and JSON parse checks are run by the caller after writing the files.
