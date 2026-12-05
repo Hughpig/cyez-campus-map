@@ -1,0 +1,334 @@
+[
+  {
+    "id": "garage",
+    "title": "地下汽车库",
+    "status": "已定位到建筑，边界待核",
+    "summary": "第12页用蓝色点线在①号建筑标出地下车库。第15页基地剖面 B–B 在文理综合楼（今称文萃楼）下标出“停车场”。第16页为历史方案中的150辆地下汽车库。",
+    "openQuestion": "专项平面和总图的比例与配准仍待核对，地下边界、出入口对应和现状容量暂缺实证。",
+    "panels": [
+      {
+        "label": "第12页 · 总图中的车库符号",
+        "image": "sources/garage-map.png",
+        "original": "../../pdf_scheme2_renders/originals/p12.jpg",
+        "description": "蓝色点线围在①号建筑处。",
+        "page": 12,
+        "box": [
+          1500,
+          970,
+          2170,
+          1215
+        ],
+        "sourceSha256": "7743b59986cee03337f83d11ea41b83757a87ed019ee5c388edf98221d3faa76",
+        "cropSha256": "afd2422d863ba5d1fc4d7968ae33e17331e5db32e6eb898c53edf2dcac80519b"
+      },
+      {
+        "label": "第12页 · 图例",
+        "image": "sources/garage-legend.png",
+        "original": "../../pdf_scheme2_renders/originals/p12.jpg",
+        "description": "实心色块表示地面停车，点线表示地下车库。",
+        "page": 12,
+        "box": [
+          2730,
+          1855,
+          3290,
+          2085
+        ],
+        "sourceSha256": "7743b59986cee03337f83d11ea41b83757a87ed019ee5c388edf98221d3faa76",
+        "cropSha256": "fb918c15ea902c71f71df686e024eac508d5e9adae476ac21716db088902775e"
+      },
+      {
+        "label": "第15页 · 地下停车剖面",
+        "image": "sources/garage-section.png",
+        "original": "../../pdf_scheme2_renders/originals/p15.jpg",
+        "description": "文理综合楼与地下“停车场”出现在同一剖面。",
+        "page": 15,
+        "box": [
+          1340,
+          1250,
+          1790,
+          1695
+        ],
+        "sourceSha256": "f32034c76af8a3a435babbbb764fae5b38ffe513bff1a4770592020f3420f468",
+        "cropSha256": "8e5e8a964455629d0b994b4c75431bae8d603dd1f3abb29838490893bcfcdd4f"
+      },
+      {
+        "label": "第16页 · 专项图题",
+        "image": "sources/garage-title.png",
+        "original": "../../pdf_scheme2_renders/originals/p16.jpg",
+        "description": "可从专项平面查看原始图纸。",
+        "page": 16,
+        "box": [
+          250,
+          120,
+          1490,
+          320
+        ],
+        "sourceSha256": "509e13b2fc5c7e83ed70274269334d5fe5241177fb07eb696d4f423d0c15bf05",
+        "cropSha256": "153684cd3acb0e6644603abc01d45c31e7a74a7b10640d903394146e4eb135d0"
+      }
+    ],
+    "floorLinks": [
+      {
+        "label": "打开车库平面",
+        "href": "viewer.html#dataset=scheme2&building=garage&floor=0"
+      }
+    ],
+    "compareHref": null
+  },
+  {
+    "id": "plaza",
+    "title": "下沉广场及展示厅",
+    "status": "位置待核",
+    "summary": "第17页有下沉广场、展示厅一层、展示厅二层和器械库四张平面，另附一张广场剖面。页首写“作业展示楼”，展示厅内写“作品展示”。",
+    "openQuestion": "第15页 A–A 和第17页剖面都出现 −1.200 的高差注记，可供对照。两张图缺少明确的广场名称与切线对应。四个平面在校园中的位置仍待核。",
+    "panels": [
+      {
+        "label": "第17页 · 四张平面和一张剖面",
+        "image": "sources/plaza-overview.png",
+        "original": "../../pdf_scheme2_renders/originals/p17.jpg",
+        "description": "各小图按图纸标题分开阅读。",
+        "page": 17,
+        "box": [
+          300,
+          350,
+          2875,
+          1870
+        ],
+        "sourceSha256": "589c830e155da21cebe0be0bc5508d181722be0a669f46273a44c2f8e989f85a",
+        "cropSha256": "32afaf8db36a45900002aad70dd65774eff9046038ef1ceba6a5e34baf9159c2"
+      },
+      {
+        "label": "第17页 · 下沉广场剖面",
+        "image": "sources/plaza-section.png",
+        "original": "../../pdf_scheme2_renders/originals/p17.jpg",
+        "description": "台阶和标高描述广场本身。",
+        "page": 17,
+        "box": [
+          318,
+          1390,
+          1865,
+          1840
+        ],
+        "sourceSha256": "589c830e155da21cebe0be0bc5508d181722be0a669f46273a44c2f8e989f85a",
+        "cropSha256": "6e2295a290ae9efbf65f7c707cc041c2096404d0079e8997c062913b677d0d7a"
+      },
+      {
+        "label": "第15页 · 基地剖面 A–A 局部",
+        "image": "sources/plaza-context.png",
+        "original": "../../pdf_scheme2_renders/originals/p15.jpg",
+        "description": "文理教学楼附近有地面高差，该处未写“下沉广场”。",
+        "page": 15,
+        "box": [
+          1330,
+          583,
+          1685,
+          945
+        ],
+        "sourceSha256": "f32034c76af8a3a435babbbb764fae5b38ffe513bff1a4770592020f3420f468",
+        "cropSha256": "fc865e3cc7d0040116705584623a55fa2d2461729165c461610c9c894ce681ef"
+      }
+    ],
+    "floorLinks": [
+      {
+        "label": "广场平面",
+        "href": "viewer.html#dataset=scheme2&building=plaza&floor=0"
+      },
+      {
+        "label": "展示厅一层",
+        "href": "viewer.html#dataset=scheme2&building=plaza&floor=1"
+      },
+      {
+        "label": "展示厅二层",
+        "href": "viewer.html#dataset=scheme2&building=plaza&floor=2"
+      },
+      {
+        "label": "器械库平面",
+        "href": "viewer.html#dataset=scheme2&building=plaza&floor=3"
+      }
+    ],
+    "compareHref": null
+  },
+  {
+    "id": "auxiliary",
+    "title": "文景楼 · 总图④",
+    "status": "历史楼号已核",
+    "summary": "第2页编号表将“国际教育中心辅助楼”列作4#。第6页的④落在斜翼圆端。第34页图题是“国际教学部辅助楼（原附校综合楼）”，与楼层组对应。",
+    "openQuestion": "④号所在的斜翼圆端可打开文景楼楼层。北侧条形屋顶没有独立圈号，其归属和两翼的楼层高度仍待核。",
+    "panels": [
+      {
+        "label": "第2页 · 国际教育中心辅助楼 4#",
+        "image": "sources/id4.png",
+        "original": "../../pdf_scheme2_renders/originals/p02.jpg",
+        "description": "编号表原文和号码。",
+        "page": 2,
+        "box": [
+          189,
+          365,
+          600,
+          404
+        ],
+        "sourceSha256": "632a0b240ca762dd94b1fc7cfd8321c613a82b887e18aed9d5d8862a991f58b4",
+        "cropSha256": "d958617dc237f1054260ce17e67e887793063a3f6b17d74781faded56c3f123a"
+      },
+      {
+        "label": "第6页 · 圈号④及北侧屋顶",
+        "image": "sources/roof4.png",
+        "original": "../../pdf_scheme2_renders/originals/p06.jpg",
+        "description": "圈号直接印在圆端内。",
+        "page": 6,
+        "box": [
+          2322,
+          344,
+          2666,
+          645
+        ],
+        "sourceSha256": "7e8828b6f653867aea4f1b8eb9f8cc7aa237ea95a4d8093caf78ea5ffafc6b54",
+        "cropSha256": "9f023d12d3dc114c3d90b1502e2536cf8e8e7e7fb2a1b4fa44e5596ee5928d29"
+      },
+      {
+        "label": "第34页 · 辅助楼图题",
+        "image": "sources/title4.png",
+        "original": "../../pdf_scheme2_renders/originals/p34.jpg",
+        "description": "保留原图所用楼名。",
+        "page": 34,
+        "box": [
+          475,
+          151,
+          1840,
+          286
+        ],
+        "sourceSha256": "8308b7d7d239fa9fde8b7ce9448d78c484876d42772a5717620ecdf72116011a",
+        "cropSha256": "9d76a202159a6fd17945492fd6aefe9a066f73c63bd22c3304c5f297526da9be"
+      }
+    ],
+    "floorLinks": [
+      {
+        "label": "打开文景楼楼层",
+        "href": "viewer.html#dataset=scheme2&building=auxiliary&floor=1"
+      }
+    ],
+    "compareHref": "correspondence.html#case=auxiliary"
+  },
+  {
+    "id": "administration",
+    "title": "行政办公楼 · 总图⑦",
+    "status": "历史楼号已核",
+    "summary": "编号表的“行政办公楼 7#”与第58页楼层图题同名。第6页有标⑦的七层屋顶，第60页为三至七层共用图。楼层目录沿用“文瑞楼”。",
+    "openQuestion": "这次核对的是历史图纸的编号。今天的楼名和使用情况可在现场审核时另行记录。",
+    "panels": [
+      {
+        "label": "第2页 · 行政办公楼 7#",
+        "image": "sources/id7.png",
+        "original": "../../pdf_scheme2_renders/originals/p02.jpg",
+        "description": "编号表的建筑名称与楼层图题一致。",
+        "page": 2,
+        "box": [
+          190,
+          444,
+          598,
+          487
+        ],
+        "sourceSha256": "632a0b240ca762dd94b1fc7cfd8321c613a82b887e18aed9d5d8862a991f58b4",
+        "cropSha256": "87447b9364710b8d72c4318da6083e8eaf8edc4d649e2ab4af3f7393da6e6838"
+      },
+      {
+        "label": "第6页 · 圈号⑦",
+        "image": "sources/roof7.png",
+        "original": "../../pdf_scheme2_renders/originals/p06.jpg",
+        "description": "源总图在屋顶上印有圈号和层数。",
+        "page": 6,
+        "box": [
+          1560,
+          1227,
+          1815,
+          1440
+        ],
+        "sourceSha256": "7e8828b6f653867aea4f1b8eb9f8cc7aa237ea95a4d8093caf78ea5ffafc6b54",
+        "cropSha256": "024c0fb60bb5b340193276b42f5a7785609a7a4911262c97f0ea7d930efc539c"
+      },
+      {
+        "label": "第58页 · 行政办公楼图题",
+        "image": "sources/title7.png",
+        "original": "../../pdf_scheme2_renders/originals/p58.jpg",
+        "description": "采用图题定位楼层资料。",
+        "page": 58,
+        "box": [
+          410,
+          148,
+          1070,
+          292
+        ],
+        "sourceSha256": "31c1d85d7a6dd23fba69a38ce0ea70742735086170b5aec9f85ff9a04aec31a0",
+        "cropSha256": "557e13c896a23116f3b269a09d5788571ab03c8cfff954636cc9ee2d149d34ee"
+      }
+    ],
+    "floorLinks": [
+      {
+        "label": "打开行政办公楼楼层",
+        "href": "viewer.html#dataset=scheme2&building=wenrui&floor=1"
+      }
+    ],
+    "compareHref": "correspondence.html#case=administration"
+  },
+  {
+    "id": "old-teaching",
+    "title": "原老教学楼 · 总图⑥候选",
+    "status": "名称关系待核",
+    "summary": "第2页的6#写作“国内部教学辅助楼”，第39至42页的图题为“原老教学楼”。三层和长条轮廓相符。",
+    "openQuestion": "还需要能把这两个名称直接对应起来的图纸或记录。",
+    "panels": [
+      {
+        "label": "第2页 · 国内部教学辅助楼 6#",
+        "image": "sources/id6.png",
+        "original": "../../pdf_scheme2_renders/originals/p02.jpg",
+        "description": "编号表使用的名称。",
+        "page": 2,
+        "box": [
+          190,
+          408,
+          600,
+          459
+        ],
+        "sourceSha256": "632a0b240ca762dd94b1fc7cfd8321c613a82b887e18aed9d5d8862a991f58b4",
+        "cropSha256": "29fa2e7e452e919ecbe3ce2fa8e6e5c29a293d87e5508d6a0ada4b8ff93a8ab3"
+      },
+      {
+        "label": "第6页 · 圈号⑥",
+        "image": "sources/roof6.png",
+        "original": "../../pdf_scheme2_renders/originals/p06.jpg",
+        "description": "总图标为三层长条建筑。",
+        "page": 6,
+        "box": [
+          1125,
+          1500,
+          1600,
+          1690
+        ],
+        "sourceSha256": "7e8828b6f653867aea4f1b8eb9f8cc7aa237ea95a4d8093caf78ea5ffafc6b54",
+        "cropSha256": "e634aecfb0946a8c8946053d46a06ec115d3559ee6e16de62a11036040b1b480"
+      },
+      {
+        "label": "第39页 · 原老教学楼图题",
+        "image": "sources/title6.png",
+        "original": "../../pdf_scheme2_renders/originals/p39.jpg",
+        "description": "楼层图使用的名称。",
+        "page": 39,
+        "box": [
+          505,
+          155,
+          1303,
+          290
+        ],
+        "sourceSha256": "ec0bf65da1489f335870a2acf2e2f0744ebae6e0207663f62c0190bbb9df8076",
+        "cropSha256": "421e242e02c1f9980a360c21cdb22ad7d503f5e101a29cb57b10474eb8ce3516"
+      }
+    ],
+    "floorLinks": [
+      {
+        "label": "打开原老教学楼楼层",
+        "href": "viewer.html#dataset=scheme2&building=old_teaching&floor=1"
+      }
+    ],
+    "compareHref": "correspondence.html#case=old-teaching"
+  }
+]

@@ -1,0 +1,326 @@
+{
+  "schemaVersion": "campus-source-map/1",
+  "sourceOnly": true,
+  "currentCampusMapping": null,
+  "routeConfirmed": false,
+  "targets": {
+    "s2-b8": {
+      "buildingId": "wenjie",
+      "targetFloor": "1",
+      "displayName": "文杰楼",
+      "qualification": "同套历史图纸的资料对照 · 现状位置与通行待核",
+      "evidence": [
+        {
+          "path": ".work/ds_loop/campus_source_map/evidence_audit.json",
+          "note": "p54图题为国内教学部教学楼（原文杰楼），尺寸链约58.5/59.0m×19.5m；p54–57共七层。 p06⑧标7F，是带端部和北缘小变化的东西向长条；相邻总图候选中，形状、层数与此组相符。 楼层图未印⑧的跨页编号；本链接只用于同套历史方案内的图纸比较，不能确认现状名称/位置。"
+        }
+      ],
+      "currentCampusMapping": null,
+      "routeConfirmed": false
+    },
+    "s2-gym": {
+      "buildingId": "sports",
+      "targetFloor": "1",
+      "displayName": "体育馆、实验楼",
+      "qualification": "同套历史图纸的资料对照 · 现状位置与通行待核",
+      "evidence": [
+        {
+          "path": ".work/ds_loop/campus_source_map/evidence_audit.json",
+          "note": "p50图题国内教学部体育馆、实验楼，尺寸42.9m×28.5m；p50–53为一至四层。 p06⑩标4F，主屋顶为近矩形体育馆轮廓；东侧条板/台阶不算白屋顶，也未并入该源多边形。 链接代表候选体育馆、实验楼整体资料，不代表另一个legacy体育馆附楼，也不证明东侧露台是附楼。"
+        }
+      ],
+      "currentCampusMapping": null,
+      "routeConfirmed": false
+    },
+    "s2-dorm": {
+      "buildingId": "dormitory",
+      "targetFloor": "1",
+      "displayName": "国内教学部宿舍楼",
+      "qualification": "同套历史图纸的资料对照 · 现状位置与通行待核",
+      "evidence": [
+        {
+          "path": ".work/ds_loop/campus_source_map/evidence_audit.json",
+          "note": "p47图题国内教学部宿舍楼，平面为折翼、转角弧形的宿舍；p49三至六层共用图。 p06⑤标6F，为相同的南部折翼/弧角轮廓。重描报告独立叠图确认23点源轮廓与白屋顶偏差约3–7px，不能只凭cam-010推断。 沿用的源多边形仍是历史图纸草稿精度，未确认现状建筑边界、宿舍用途和通路。"
+        }
+      ],
+      "currentCampusMapping": null,
+      "routeConfirmed": false
+    },
+    "s2-c1": {
+      "buildingId": "wencui",
+      "targetFloor": "1",
+      "displayName": "文萃楼",
+      "qualification": "同套历史图纸的资料对照 · 现状位置与通行待核",
+      "evidence": [
+        {
+          "path": ".work/ds_loop/campus_source_map/evidence_audit.json",
+          "note": "p24图题文理综合楼；用户已确认正式显示名文萃楼。p24主跨度84.5m，东南侧附椭圆形报告厅；p30七层主楼是长条。 p06①标7F长条主屋顶，东南相邻绿色椭圆标1F；这两个分开的源组件可打开同一组楼层资料。 s2-c1n是与主楼隔17px的独立5F屋顶；p28五层有西北翼，存在形态关联，但原重描报告仍将归属标为待核。 s2-c1n本轮不随c1自动绑定；三个屋顶之间不生成可通行连接。 报告厅屋顶与中央铺装地块cam-015重叠，不能将二者面积相加。"
+        }
+      ],
+      "currentCampusMapping": null,
+      "routeConfirmed": false
+    },
+    "s2-hall": {
+      "buildingId": "wencui",
+      "targetFloor": "1",
+      "displayName": "文萃楼",
+      "qualification": "同套历史图纸的资料对照 · 现状位置与通行待核",
+      "evidence": [
+        {
+          "path": ".work/ds_loop/campus_source_map/evidence_audit.json",
+          "note": "p24图题文理综合楼；用户已确认正式显示名文萃楼。p24主跨度84.5m，东南侧附椭圆形报告厅；p30七层主楼是长条。 p06①标7F长条主屋顶，东南相邻绿色椭圆标1F；这两个分开的源组件可打开同一组楼层资料。 s2-c1n是与主楼隔17px的独立5F屋顶；p28五层有西北翼，存在形态关联，但原重描报告仍将归属标为待核。 s2-c1n本轮不随c1自动绑定；三个屋顶之间不生成可通行连接。 报告厅屋顶与中央铺装地块cam-015重叠，不能将二者面积相加。"
+        }
+      ],
+      "currentCampusMapping": null,
+      "routeConfirmed": false
+    },
+    "s2-b9": {
+      "buildingId": "pingpong",
+      "targetFloor": "1",
+      "displayName": "教工食堂、乒乓球训练中心（原实验楼）",
+      "qualification": "同套历史图纸的资料对照 · 现状位置与通行待核",
+      "evidence": [
+        {
+          "path": ".work/ds_loop/campus_source_map/evidence_audit.json",
+          "note": "p43图题教工食堂、乒乓球训练中心（原实验楼）；四层组轮廓带西南台阶和东侧小凸。 独立campus_location_evidence.json明确sourceBuildingId=s2-b9、sourceBuildingNumber=⑨，源多边形与重描3逐点相等；p06⑨标4F，位于⑩南侧、⑧西侧。 currentCampusMapping=null；不能连接现状东北教工食堂，也不能采用被拒绝投影cam-003。"
+        }
+      ],
+      "currentCampusMapping": null,
+      "routeConfirmed": false
+    },
+    "s2-b3": {
+      "buildingId": "international_dorm",
+      "targetFloor": "1",
+      "displayName": "国际教学部宿舍楼（图纸名称）",
+      "qualification": "同套历史图纸的资料对照 · 现状位置与通行待核",
+      "evidence": [
+        {
+          "path": ".work/ds_loop/campus_source_map/evidence_audit.json",
+          "note": "p18图题国际教学部宿舍楼、教学楼；上方宿舍尺寸45.0m×16.4m，为长条、端部阶状轮廓，宿舍一至五层，另有五层屋顶视图。 p06③标5F，为东北上方长条屋顶；与②已在原重描中拆开，形状/楼层与上方宿舍相符。 屋顶视图作为组内证据，不当作额外第六层；不能把旧投影cam-002合并覆盖的球场计入宿舍。"
+        }
+      ],
+      "currentCampusMapping": null,
+      "routeConfirmed": false
+    },
+    "s2-b2": {
+      "buildingId": "international_teaching",
+      "targetFloor": "1",
+      "displayName": "国际教学部教学楼（图纸名称）",
+      "qualification": "同套历史图纸的资料对照 · 现状位置与通行待核",
+      "evidence": [
+        {
+          "path": ".work/ds_loop/campus_source_map/evidence_audit.json",
+          "note": "p18下方教学楼尺寸46.9m×24.6m，西北有伸出翼，三层教学平面；p21仅有屋顶楼梯视图。 p06②标3F，长条主体西端北伸，与p18下方教学轮廓相符；源重描已与③分开。 p21屋顶楼梯不是完整第四层教学楼；总图中的蓝色连廊未构成确认路线。"
+        }
+      ],
+      "currentCampusMapping": null,
+      "routeConfirmed": false
+    },
+    "s2-b7": {
+      "buildingId": "wenrui",
+      "targetFloor": "1",
+      "displayName": "行政办公楼",
+      "qualification": "同套图纸的历史楼号 · 现状待核",
+      "evidence": [
+        {
+          "path": "tmp/scheme2_review/location_review/location_evidence.json",
+          "note": "编号表的“行政办公楼 7#”与第58页楼层图题同名。第6页有标⑦的七层屋顶，第60页为三至七层共用图。楼层目录沿用“文瑞楼”。"
+        }
+      ],
+      "currentCampusMapping": null,
+      "routeConfirmed": false
+    },
+    "s2-b4b": {
+      "buildingId": "auxiliary",
+      "targetFloor": "1",
+      "displayName": "文景楼",
+      "qualification": "同套图纸的历史楼号 · 现状待核",
+      "evidence": [
+        {
+          "path": "tmp/scheme2_review/location_review/location_evidence.json",
+          "note": "第2页编号表将“国际教育中心辅助楼”列作4#。第6页的④落在斜翼圆端。第34页图题是“国际教学部辅助楼（原附校综合楼）”，与楼层组对应。"
+        }
+      ],
+      "currentCampusMapping": null,
+      "routeConfirmed": false
+    }
+  },
+  "groupCoverage": [
+    {
+      "buildingId": "wenjie",
+      "status": "linked",
+      "siteIds": [
+        "s2-b8"
+      ],
+      "note": "历史图纸资料对照，现状待核。",
+      "candidateSiteIds": [],
+      "rejectedSiteIds": []
+    },
+    {
+      "buildingId": "wenrui",
+      "status": "linked",
+      "siteIds": [
+        "s2-b7"
+      ],
+      "note": "历史楼号⑦，图题为行政办公楼。",
+      "candidateSiteIds": [],
+      "rejectedSiteIds": [
+        "s2-b6"
+      ]
+    },
+    {
+      "buildingId": "sports",
+      "status": "linked",
+      "siteIds": [
+        "s2-gym"
+      ],
+      "note": "历史图纸资料对照，现状待核。",
+      "candidateSiteIds": [],
+      "rejectedSiteIds": []
+    },
+    {
+      "buildingId": "dormitory",
+      "status": "linked",
+      "siteIds": [
+        "s2-dorm"
+      ],
+      "note": "历史图纸资料对照，现状待核。",
+      "candidateSiteIds": [],
+      "rejectedSiteIds": []
+    },
+    {
+      "buildingId": "wencui",
+      "status": "linked",
+      "siteIds": [
+        "s2-c1",
+        "s2-hall"
+      ],
+      "note": "历史图纸资料对照，现状待核。",
+      "candidateSiteIds": [
+        "s2-c1n"
+      ],
+      "rejectedSiteIds": []
+    },
+    {
+      "buildingId": "pingpong",
+      "status": "linked",
+      "siteIds": [
+        "s2-b9"
+      ],
+      "note": "历史图纸资料对照，现状待核。",
+      "candidateSiteIds": [],
+      "rejectedSiteIds": []
+    },
+    {
+      "buildingId": "international_dorm",
+      "status": "linked",
+      "siteIds": [
+        "s2-b3"
+      ],
+      "note": "历史图纸资料对照，现状待核。",
+      "candidateSiteIds": [],
+      "rejectedSiteIds": []
+    },
+    {
+      "buildingId": "international_teaching",
+      "status": "linked",
+      "siteIds": [
+        "s2-b2"
+      ],
+      "note": "历史图纸资料对照，现状待核。",
+      "candidateSiteIds": [],
+      "rejectedSiteIds": []
+    },
+    {
+      "buildingId": "auxiliary",
+      "status": "linked",
+      "siteIds": [
+        "s2-b4b"
+      ],
+      "note": "历史楼号④，圈号所在的斜翼圆端可查。",
+      "candidateSiteIds": [
+        "s2-b4a"
+      ],
+      "rejectedSiteIds": []
+    },
+    {
+      "buildingId": "old_teaching",
+      "status": "review_only",
+      "siteIds": [],
+      "note": "⑥原表名称与“原老教学楼”的关系待核。",
+      "candidateSiteIds": [
+        "s2-b6"
+      ],
+      "rejectedSiteIds": []
+    },
+    {
+      "buildingId": "garage",
+      "status": "unlocated",
+      "siteIds": [],
+      "note": "①号文理综合楼下方有停车场，地下边界待核。",
+      "candidateSiteIds": [],
+      "rejectedSiteIds": [
+        "cam-053"
+      ]
+    },
+    {
+      "buildingId": "plaza",
+      "status": "unlocated",
+      "siteIds": [],
+      "note": "第17页有四张平面，校园位置待核。",
+      "candidateSiteIds": [
+        "cam-021"
+      ],
+      "rejectedSiteIds": [
+        "cam-013",
+        "cam-015"
+      ]
+    }
+  ],
+  "siteLabels": {
+    "s2-b3": "③ 国际宿舍楼\n5层",
+    "s2-b2": "② 历史规划教学楼\n现状：教师宿舍楼",
+    "s2-b4a": "北侧条形屋顶\n组件归属待核",
+    "s2-b4b": "④ 历史辅助楼\n斜翼圆端",
+    "cam-053": "自行车入口标记",
+    "s2-c1": "① 文萃楼\n主楼",
+    "s2-c1n": "北翼屋顶\n归属待核",
+    "s2-b8": "⑧ 文杰楼",
+    "s2-b6": "⑥ 国内部教学辅助楼\n与原老教学楼对应待核",
+    "s2-gym": "⑩ 体育馆、实验楼",
+    "s2-b7": "⑦ 行政办公楼\n历史图号 · 7层",
+    "s2-hall": "规划椭圆厅\n非现状文萃楼轮廓",
+    "s2-b9": "⑨ 教工食堂\n乒乓中心",
+    "s2-dorm": "⑤ 国内宿舍楼",
+    "cam-013": "下沉场地",
+    "cam-014": "中央花园",
+    "cam-015": "中央铺装",
+    "cam-021": "北侧场地",
+    "cam-018": "田径场",
+    "cam-020": "草坪",
+    "cam-051": "北入口标记",
+    "cam-052": "西入口标记",
+    "cam-054": "南入口标记",
+    "cam-055": "东入口标记"
+  },
+  "overlaps": [
+    {
+      "a": "s2-c1",
+      "b": "cam-015",
+      "areaPx": 13776.0
+    },
+    {
+      "a": "s2-hall",
+      "b": "cam-015",
+      "areaPx": 18170.0
+    }
+  ],
+  "namePolicy": "SourceSite retains old redraw names as provenance. Display labels use source number/scope; conflicted names are not adopted as verified identities.",
+  "siteLabelPoints": {
+    "s2-dorm": [
+      1684.409,
+      1759.656
+    ]
+  },
+  "labelPlacementPolicy": "Domestic dormitory display label uses an interior point computed by a 100x100 search for maximum edge clearance; no source polygon is modified."
+}

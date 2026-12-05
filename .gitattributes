@@ -1,0 +1,2 @@
+# Runtime manifest checksums are calculated from the exact distributed bytes.
+campus/** -text

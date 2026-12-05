@@ -1,0 +1,7 @@
+#sidebar[role="dialog"]:focus-visible,#detail:focus-visible {
+  outline:2px solid var(--accent);outline-offset:-2px;
+}
+#svg:focus-visible {outline:2px solid var(--accent);outline-offset:-2px;}
+.bldBtn:focus-visible,.flBtn:focus-visible,.roomItem:focus-visible {
+  outline:2px solid var(--accent);outline-offset:-2px;
+}

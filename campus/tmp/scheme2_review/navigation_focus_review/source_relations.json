@@ -1,0 +1,143 @@
+{
+  "schemaVersion": "source-relations/1",
+  "uiVersion": "campus-site-20261202-b38-source-relations",
+  "sourceOnly": true,
+  "currentCampusMapping": null,
+  "routeConfirmed": false,
+  "relations": [
+    {
+      "id": "garage-under-wencui",
+      "kind": "historical-section-context",
+      "buildingId": "garage",
+      "contextBuildingId": "wencui",
+      "contextSiteId": "s2-c1",
+      "parcelRegistered": false,
+      "entranceMatched": false,
+      "currentCampusMapping": null,
+      "routeConfirmed": false
+    }
+  ],
+  "entries": [
+    {
+      "id": "campus-wencui-garage",
+      "relationId": "garage-under-wencui",
+      "match": {
+        "buildingId": "scheme2-campus",
+        "siteId": "s2-c1"
+      },
+      "title": "① 文萃楼 · 地下相关图纸",
+      "summary": "历史方案第12页在①号建筑标出地下车库，第15页剖面在文理综合楼（文萃楼）下标出停车场。",
+      "limitation": "地下边界未配准；出入口对应与现状通行待核。",
+      "evidence": [
+        {
+          "page": 12,
+          "label": "第12页 · 地下车库图例",
+          "href": "positions.html#garage"
+        },
+        {
+          "page": 15,
+          "label": "第15页 · 文理综合楼下的停车场",
+          "href": "positions.html#garage"
+        },
+        {
+          "page": 16,
+          "label": "第16页 · 地下汽车库专项平面",
+          "href": "../../pdf_scheme2_renders/originals/p16.jpg"
+        }
+      ],
+      "actions": [
+        {
+          "id": "open-garage",
+          "label": "查看车库专项平面",
+          "target": {
+            "buildingId": "garage",
+            "floor": "0"
+          }
+        }
+      ]
+    },
+    {
+      "id": "wencui-garage",
+      "relationId": "garage-under-wencui",
+      "match": {
+        "buildingId": "wencui"
+      },
+      "title": "文萃楼 · 地下相关图纸",
+      "summary": "历史方案第12页在①号建筑标出地下车库，第15页剖面在文理综合楼（文萃楼）下标出停车场。",
+      "limitation": "地下边界未配准；出入口对应与现状通行待核。",
+      "evidence": [
+        {
+          "page": 12,
+          "label": "第12页 · 地下车库图例",
+          "href": "positions.html#garage"
+        },
+        {
+          "page": 15,
+          "label": "第15页 · 文理综合楼下的停车场",
+          "href": "positions.html#garage"
+        },
+        {
+          "page": 16,
+          "label": "第16页 · 地下汽车库专项平面",
+          "href": "../../pdf_scheme2_renders/originals/p16.jpg"
+        }
+      ],
+      "actions": [
+        {
+          "id": "open-garage",
+          "label": "查看车库专项平面",
+          "target": {
+            "buildingId": "garage",
+            "floor": "0"
+          }
+        }
+      ]
+    },
+    {
+      "id": "garage-wencui",
+      "relationId": "garage-under-wencui",
+      "match": {
+        "buildingId": "garage"
+      },
+      "title": "车库 · 关联建筑图纸",
+      "summary": "历史方案第12页在①号建筑标出地下车库，第15页剖面在文理综合楼（文萃楼）下标出停车场。",
+      "limitation": "地下边界未配准；出入口对应与现状通行待核。",
+      "evidence": [
+        {
+          "page": 12,
+          "label": "第12页 · 地下车库图例",
+          "href": "positions.html#garage"
+        },
+        {
+          "page": 15,
+          "label": "第15页 · 文理综合楼下的停车场",
+          "href": "positions.html#garage"
+        },
+        {
+          "page": 16,
+          "label": "第16页 · 地下汽车库专项平面",
+          "href": "../../pdf_scheme2_renders/originals/p16.jpg"
+        }
+      ],
+      "actions": [
+        {
+          "id": "show-building-one",
+          "label": "查看关联建筑①",
+          "target": {
+            "buildingId": "scheme2-campus",
+            "floor": "campus",
+            "siteId": "s2-c1"
+          }
+        },
+        {
+          "id": "open-wencui",
+          "label": "查看文萃楼楼层",
+          "target": {
+            "buildingId": "wencui",
+            "floor": "1"
+          }
+        }
+      ]
+    }
+  ]
+}

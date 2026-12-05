@@ -1,0 +1,268 @@
+/* Campus lookup dialog — dark native dialog styles */
+
+#campusLookupDialog,
+#campusLookupDialog * {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+#campusLookupDialog {
+  padding: 0;
+  border: 1px solid #354051;
+  border-radius: 10px;
+  background: #1b1f27;
+  color: #e3e7ee;
+  font: inherit;
+  width: min(760px, calc(100vw - 24px));
+  max-width: none;
+  max-height: calc(100vh - 24px);
+  margin: 12px auto;
+  overflow: hidden;
+}
+
+#campusLookupDialog::backdrop {
+  background: rgba(0, 0, 0, 0.6);
+}
+
+#campusLookupDialog[open] {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100vh - 24px);
+  overflow: hidden;
+  padding: 16px;
+  gap: 10px;
+}
+
+#campusLookupDialog .campus-lookup-dialog *,
+#campusLookupDialog .campus-lookup-dialog *::before,
+#campusLookupDialog .campus-lookup-dialog *::after {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+#campusLookupDialog .campus-lookup-topbar {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+#campusLookupDialog .campus-lookup-title {
+  margin: 0;
+  flex: 1 1 160px;
+  font-size: 1.15rem;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+#campusLookupDialog .campus-lookup-close {
+  flex: 0 0 auto;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid #354051;
+  border-radius: 8px;
+  background: #232936;
+  color: #e3e7ee;
+  font: inherit;
+  cursor: pointer;
+}
+
+#campusLookupDialog .campus-lookup-close:hover {
+  border-color: #91cfef;
+}
+
+#campusLookupDialog .campus-lookup-close:focus-visible,
+#campusLookupDialog .campus-lookup-page-btn:focus-visible,
+#campusLookupDialog .campus-lookup-link:focus-visible,
+#campusLookupDialog .campus-lookup-input:focus-visible,
+#campusLookupDialog .campus-lookup-select:focus-visible {
+  outline: 2px solid #91cfef;
+  outline-offset: 2px;
+}
+
+#campusLookupDialog .campus-lookup-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+#campusLookupDialog .campus-lookup-filters {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+#campusLookupDialog .campus-lookup-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+#campusLookupDialog .campus-lookup-label {
+  font-size: 0.85rem;
+  color: #aab3c2;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+#campusLookupDialog .campus-lookup-input,
+#campusLookupDialog .campus-lookup-select {
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 10px;
+  font: inherit;
+  color: #e3e7ee;
+  background: #232936;
+  border: 1px solid #354051;
+  border-radius: 8px;
+}
+
+#campusLookupDialog .campus-lookup-input::placeholder {
+  color: #aab3c2;
+}
+
+#campusLookupDialog .campus-lookup-status {
+  font-size: 0.9rem;
+  color: #aab3c2;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+#campusLookupDialog .campus-lookup-results {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+#campusLookupDialog .campus-lookup-result {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px 10px;
+  border: 1px solid #354051;
+  border-radius: 8px;
+  background: #232936;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+#campusLookupDialog .campus-lookup-link {
+  display: block;
+  color: #91cfef;
+  font-weight: 600;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+#campusLookupDialog .campus-lookup-link:hover {
+  text-decoration: underline;
+}
+
+#campusLookupDialog .campus-lookup-meta {
+  font-size: 0.8rem;
+  color: #aab3c2;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+#campusLookupDialog .campus-lookup-id {
+  font-size: 0.75rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  color: #aab3c2;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+#campusLookupDialog .campus-lookup-pager {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+#campusLookupDialog .campus-lookup-page-btn {
+  flex: 0 1 auto;
+  min-height: 44px;
+  padding: 8px 14px;
+  font: inherit;
+  color: #e3e7ee;
+  background: #232936;
+  border: 1px solid #354051;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+#campusLookupDialog .campus-lookup-page-btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+#campusLookupDialog .campus-lookup-disclaimer {
+  font-size: 0.75rem;
+  color: #aab3c2;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+#campusLookupOpen {
+  min-height: 44px;
+  padding: 8px 14px;
+  font: inherit;
+  color: #e3e7ee;
+  background: #232936;
+  border: 1px solid #354051;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+#campusLookupOpen:hover {
+  border-color: #91cfef;
+}
+
+#campusLookupOpen:focus-visible {
+  outline: 2px solid #91cfef;
+  outline-offset: 2px;
+}
+
+@media (max-width: 520px) {
+  #campusLookupDialog .campus-lookup-filters {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  #campusLookupDialog .campus-lookup-input,
+  #campusLookupDialog .campus-lookup-select,
+  #campusLookupDialog .campus-lookup-close,
+  #campusLookupDialog .campus-lookup-page-btn,
+  #campusLookupOpen {
+    min-height: 44px;
+  }
+
+  #campusLookupDialog .campus-lookup-close {
+    min-width: 44px;
+  }
+}
+
+/* Reviewed flow sizing: keep controls visible while the result list scrolls. */
+#campusLookupDialog > * { flex-shrink: 0; }
+#campusLookupDialog .campus-lookup-results { flex: 1 1 auto; min-height: 0; }
+#campusLookupDialog .campus-lookup-status,
+#campusLookupDialog .campus-lookup-disclaimer { margin: 0; line-height: 1.5; }
+#campusLookupDialog .campus-lookup-link { min-height: 28px; display: flex; align-items: center; }
+#campusLookupOpen { min-height: 36px; padding: 4px 9px; font-size: 12px; }
+@media(max-width:520px) {
+  #campusLookupDialog[open] { padding: 12px; gap: 8px; }
+  #campusLookupDialog .campus-lookup-title { flex-basis: 130px; }
+  #campusLookupOpen { min-height: 44px; }
+  #campusLookupDialog .campus-lookup-link { min-height: 44px; }
+}

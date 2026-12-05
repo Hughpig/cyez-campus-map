@@ -1,0 +1,21 @@
+#browseControls {
+  position:absolute; right:10px; bottom:30px; z-index:5;
+  display:flex; gap:4px; padding:4px;
+  background:rgba(30,33,40,.94); border:1px solid var(--border); border-radius:8px;
+}
+#browseControls button {
+  min-width:40px; min-height:40px; padding:4px 10px;
+  color:var(--text); background:var(--panel2); border:1px solid var(--border);
+  border-radius:5px; font:inherit; font-size:13px; cursor:pointer;
+}
+#browseControls #browseZoomIn,#browseControls #browseZoomOut {font-size:21px;}
+#browseControls button:disabled {opacity:.45;cursor:default;}
+#browseControls button:hover:not(:disabled) {border-color:var(--accent);}
+#browseControls button:focus-visible,#campusReturnButton:focus-visible {
+  outline:2px solid var(--accent);outline-offset:2px;
+}
+#campusReturnButton[hidden] {display:none!important;}
+@media(max-width:700px) {
+  #browseControls {right:8px;bottom:27px;}
+  #browseControls button {min-width:44px;min-height:44px;}
+}

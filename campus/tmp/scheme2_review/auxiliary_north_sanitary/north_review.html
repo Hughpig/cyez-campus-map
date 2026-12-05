@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>国际教学部辅助楼 · 北翼细部核对稿 v3</title>
+<!-- audit inputs: north_draft.json sha256=0b96b6128e0cd2fcf5737b6b0820e6a1547fb24c019a3926877bb62de4f32b6b ; viewer.html sha256=57c5c704ec2bed3a8fc2164113018869dcef6a644e80e7c0c31d4c0cefaed6c8 -->
+<style>
+  :root {
+    --bg: #14161a; --panel: #1d2026; --panel2: #242830; --border: #333945;
+    --text: #d8dce4; --dim: #8b93a3; --accent: #4f9cf9; --sel: #ffb02e;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font: 13px/1.5 "Segoe UI", "Microsoft YaHei", sans-serif; background: var(--bg); color: var(--text); height: 100vh; display: flex; overflow: hidden; }
+
+  /* ===== 侧栏 ===== */
+  #sidebar { width: 285px; min-width: 285px; background: var(--panel); border-right: 1px solid var(--border); display: flex; flex-direction: column; }
+  #sidebar h1 { font-size: 15px; padding: 12px 14px 4px; }
+  #sidebar .sub { color: var(--dim); font-size: 11px; padding: 0 14px 10px; border-bottom: 1px solid var(--border); }
+  #bldList { padding: 8px; display: flex; flex-direction: column; gap: 4px; }
+  .bldBtn { text-align: left; padding: 7px 10px; border-radius: 7px; border: 1px solid transparent; background: none; color: var(--text); cursor: pointer; font-size: 13px; display: flex; justify-content: space-between; align-items: center; }
+  .bldBtn:hover { background: var(--panel2); }
+  .bldBtn.active { background: #2a364a; border-color: var(--accent); }
+  .bldBtn .cnt { color: var(--dim); font-size: 11px; }
+  #floorBar { display: flex; flex-wrap: wrap; gap: 5px; padding: 10px 12px; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+  .flBtn { padding: 4px 10px; border-radius: 6px; border: 1px solid var(--border); background: var(--panel2); color: var(--text); cursor: pointer; font-size: 12px; }
+  .flBtn:hover { border-color: var(--accent); }
+  .flBtn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+  #searchWrap { padding: 10px 12px; border-bottom: 1px solid var(--border); }
+  #search { width: 100%; padding: 6px 9px; border-radius: 7px; border: 1px solid var(--border); background: var(--panel2); color: var(--text); outline: none; }
+  #search:focus { border-color: var(--accent); }
+  #roomList { flex: 1; overflow-y: auto; padding: 6px; }
+  .roomItem { padding: 5px 9px; border-radius: 6px; cursor: pointer; display: flex; gap: 8px; align-items: center; font-size: 12.5px; }
+  .roomItem:hover { background: var(--panel2); }
+  .roomItem.sel { background: #3a3a22; outline: 1px solid var(--sel); }
+  .dot { width: 10px; height: 10px; border-radius: 3px; flex: none; border: 1px solid rgba(255,255,255,.25); }
+  .roomItem .rid { color: var(--dim); font-size: 10.5px; margin-left: auto; }
+  #detail { border-top: 1px solid var(--border); padding: 10px 14px; min-height: 118px; max-height: 200px; overflow-y: auto; background: var(--panel); }
+  #detail h3 { font-size: 13.5px; margin-bottom: 4px; }
+  #detail .kv { color: var(--dim); font-size: 12px; margin: 1px 0; }
+  #detail .kv b { color: var(--text); font-weight: 500; }
+  #detail .note { margin-top: 5px; padding: 6px 8px; background: var(--panel2); border-radius: 6px; font-size: 12px; color: #c9cfd9; }
+  .link { color: var(--accent); cursor: pointer; text-decoration: underline; }
+
+  /* ===== 主区 ===== */
+  #main { flex: 1; display: flex; flex-direction: column; position: relative; }
+  #topbar { display: flex; align-items: center; gap: 14px; padding: 8px 16px; background: var(--panel); border-bottom: 1px solid var(--border); flex-wrap: wrap; }
+  #topbar .title { font-weight: 600; font-size: 14px; }
+  #topbar .meta { color: var(--dim); font-size: 12px; }
+  #topbar label { color: var(--dim); font-size: 12px; display: flex; align-items: center; gap: 4px; cursor: pointer; user-select: none; }
+  #topbar input[type=range] { width: 90px; }
+  #topbar input[type=checkbox] { accent-color: var(--accent); }
+  #canvasWrap { flex: 1; position: relative; overflow: hidden; background: #0e1013; }
+  svg { width: 100%; height: 100%; display: block; cursor: grab; }
+  svg.dragging { cursor: grabbing; }
+  #hint { position: absolute; left: 12px; bottom: 10px; color: #6c7484; font-size: 11px; pointer-events: none; }
+  #tooltip { position: absolute; pointer-events: none; background: rgba(20,23,28,.94); border: 1px solid var(--border); border-radius: 7px; padding: 6px 10px; font-size: 12px; display: none; z-index: 10; max-width: 260px; }
+  #tooltip .tt-name { font-weight: 600; }
+  #tooltip .tt-sub { color: var(--dim); font-size: 11px; }
+
+  /* 弹性配色 */
+  .r-classroom { fill: #e8c56a; }
+  .r-lab  { fill: #d9b35a; } .r-lecture { fill: #dcae54; }
+  .r-music, .r-art { fill: #e39aa4; }
+  .r-library, .r-reading { fill: #e8a3b4; } .r-auditorium { fill: #d98f9f; }
+  .r-office, .r-meeting, .r-admin { fill: #8fb4d9; }
+  .r-dorm { fill: #e8a06a; } .r-dorm_utility { fill: #d98f5e; }
+  .r-dining { fill: #d97b6c; } .r-kitchen { fill: #c96a5e; }
+  .r-gym { fill: #7fc98a; }
+  .r-hall { fill: #b9bec7; } .r-corridor { fill: #a8adb6; }
+  .r-stairs, .r-elevator { fill: #6a9fe8; }
+  .r-entrance { fill: #74c4c0; }
+  .r-toilet { fill: #e07a8b; }
+  .r-storage { fill: #b09a7a; } .r-equipment { fill: #9c8874; }
+  .r-parking { fill: #6d727c; } .r-circulation_helper { fill: #7d828c; }
+  .r-courtyard { fill: #8fca9c; } .r-other { fill: #c5c0ae; }
+  .room { stroke: #2a2d33; stroke-width: .8; }
+  .room:hover, .room.hl { filter: brightness(1.15); stroke: #fff; stroke-width: 1.6; }
+  .room.sel { stroke: var(--sel); stroke-width: 2.2; filter: brightness(1.1); }
+  .room.dim { opacity: .18; }
+  .room.linked { stroke: #6db3ff; stroke-width: 1.8; stroke-dasharray: 5 3; cursor: pointer; }
+  .room.linked:hover { filter: brightness(1.2); stroke-width: 2.6; }
+  .lbl { font-size: 9.5px; fill: #1c1e22; paint-order: stroke; stroke: rgba(255,255,255,.55); stroke-width: .6; pointer-events: none; text-anchor: middle; user-select: none; }
+  .lbl.big { font-size: 12px; }
+  .lbl.onDark { fill: #f2f4f8; stroke: rgba(0,0,0,.6); }
+  .outline { fill: none; stroke: #565d6a; stroke-width: 1.4; }
+  .gridln { stroke: #4f9cf955; stroke-width: .7; stroke-dasharray: 5 4; }
+  .gridlb { font-size: 9px; fill: #4f9cf9; text-anchor: middle; }
+  .open { fill: #ff8c2e; }
+  .open.line { stroke: #ff8c2e; stroke-width: 2.4; }
+  .open.selrel { fill: #ffd23e; }
+  .axis { stroke: #ff5d5d88; stroke-width: .6; }
+
+  /* ===== X-Y 坐标网格 ===== */
+  .xyG { pointer-events: none; }
+  .xyG .mn  { stroke: #8fb8ef; stroke-opacity: .17; }
+  .xyG .mjh { stroke: #ffffff; stroke-opacity: .16; }
+  .xyG .mj  { stroke: #5d97e6; stroke-opacity: .55; }
+  .xyG .ax  { stroke: #ff7b7b; stroke-opacity: .75; }
+  .xyG text { fill: #d9e7ff; paint-order: stroke; stroke: rgba(8,10,14,.80); stroke-linejoin: round; text-anchor: middle; user-select: none; }
+  .xyG .sbl { stroke: #eaf1ff; fill: none; }
+  .xyG .sbt { fill: #eaf1ff; }
+</style>
+<style>
+html,body{margin:0;padding:0;height:100%;width:100%;overflow:hidden}
+.layout{display:flex;flex-direction:row;width:100vw;height:100vh}
+#sidebar{width:285px;flex:0 0 285px;height:100%;overflow-y:auto;box-sizing:border-box;padding:0 12px}
+#main{flex:1 1 auto;min-width:0;height:100%;display:flex;flex-direction:column}
+#stage{flex:1 1 auto;min-height:0;position:relative;width:100%;overflow:hidden}
+#svg{width:100%;height:100%;display:block}
+#sidebar>*{flex-shrink:0}
+button{font:inherit;cursor:pointer}
+#floorBar{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+#floorBar .flBtn.active,#roomList button.active{outline:2px solid #29b6f6;background:#123a4a}
+#roomG path.room{fill:#8fb4d9;stroke:#2a2d33;stroke-width:1.5;cursor:pointer}
+#roomG path.room[data-role="stair_zone"]{fill:#6a9fe8}
+#roomG path.room[data-role="open_circulation"]{fill:#a8adb6}
+#roomG path.room:hover{filter:brightness(1.12)}
+#roomG path.room.sel{stroke:#ffb02e;stroke-width:3;filter:brightness(1.12)}
+#svg.with-source #roomG path.room{fill-opacity:.3}
+#roomG text{fill:#17202b;font-family:sans-serif;font-size:11px}
+#roomList{display:flex;flex-direction:column;gap:5px;overflow:visible}
+#roomList button,.neighbors button,.controls button{background:var(--panel2);color:var(--text);border:1px solid var(--border);border-radius:6px;padding:5px 8px;text-align:left}
+#roomList button.active{border-color:var(--sel)}
+.orig-title{font-size:11px;color:var(--dim);margin:6px 0 12px}
+.boxh{margin:10px 0 4px;color:var(--dim);font-size:12px}
+.controls{display:flex;flex-wrap:wrap;gap:7px;padding:12px 0}
+.controls label{width:100%;color:var(--dim)}
+#openG line.active{stroke:#ff9800}
+#openG line.inactive{stroke:#4caf50}
+#stairG circle{fill:#29b6f6}
+#detail .kv{color:#9fb0c3}
+#detail .warn{color:#ffb86b}
+.neighbors{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.legend{font-size:12px;color:#9fb0c3;line-height:1.8}
+.legend i{display:inline-block;width:14px;height:10px;margin-right:6px;vertical-align:middle}
+.notice{background:#3a2a12;border:1px solid #b8862f;color:#ffd98a;padding:10px 14px;border-radius:6px;margin:0 0 12px;font-size:14px;line-height:1.5}
+#stageMeta{font-size:12px;color:#9fb0c3;margin:6px 0;line-height:1.6}
+@media (max-width:760px){
+.layout{flex-direction:column}
+#sidebar{width:100%;flex:0 0 auto;max-height:45vh;overflow-y:auto}
+#main{flex:1 1 auto;height:55vh}
+}
+
+.feature-panel select,.feature-panel button{background:var(--panel2);color:var(--text);border:1px solid var(--border);border-radius:6px;padding:5px 7px;min-width:0}.feature-panel h4{margin:8px 0}.feature-panel p{margin:7px 0}.feature-panel img{border-radius:5px}.feature-panel select{width:100%;margin:4px 0}
+</style>
+<link rel="icon" href="data:,"></head><body>
+<div class="layout">
+<aside id="sidebar">
+<h1>国际教学部辅助楼 · 北翼细部核对稿 v3</h1>
+<div class="orig-title">国际教学部辅助楼（原附校综合楼）· 北翼阶段稿</div>
+<div class="notice">北翼核对稿 v3：新增五层卫浴候选轮廓、门洞与设施符号。默认纯矢量；点“放大细部”查看。南侧圆厅、斜翼仍待补全，未并入正式地图。</div>
+<div id="stageMeta">阶段数据：5 个楼层视图 / 27 个区域 / 8 个楼梯匹配候选（未确认）/ 10 个可见楼梯位置；楼层间连接为空，不做跨层路径。</div>
+<div id="floorBar"></div>
+<div class="box"><div class="boxh">房间</div><div id="roomList"></div></div>
+<div class="box"><div class="boxh">详情</div><div id="detail"></div></div>
+<div class="box legend">
+<div><i style="background:#4caf50"></i>候选门段</div>
+<div><i style="background:#ff9800"></i>开敞分区（虚线）</div>
+
+<div><i style="background:#29b6f6;border-radius:50%"></i>楼梯候补位置</div>
+<div>10 个楼梯候补位置，8 个匹配候选，均未确认。</div>
+</div>
+<div class="controls">
+<label><input type="checkbox" id="ckImg"> 叠加来源图（可选）</label>
+<button id="zin">＋</button><button id="zout">－</button><button id="fit">适配</button>
+</div>
+</aside>
+<main id="main"><div id="stage"><svg id="svg" preserveAspectRatio="xMidYMid meet"><g id="content">
+<image id="sourceImage" style="display:none" opacity="0.55"></image>
+<g id="excludedG"></g><g id="roomG"></g><g id="openG"></g><g id="stairG"></g>
+</g></svg></div></main>
+</div>
+<script>
+const DATA = {"schemaVersion": "auxiliary-north-draft/1", "title": "国际教学部辅助楼（原附校综合楼）· 北翼阶段稿", "currentName": null, "campusMappingStatus": "unresolved", "status": "partial_draft_not_integrated", "sourceInputs": {".work/ds_loop/auxiliary/north_survey.json": "d41366c04de63fdc678bc34af341a491a4e4692862e473de05cd2ff813a637d1", ".work/ds_loop/auxiliary/north_registrations.json": "5dfb16f6a9e5dfa50d1720a8d24936550ae0e688a1e09e3a6bc15efea589323c"}, "overlayCropPx": {"box": [990, 550, 1940, 860], "offsetsAreOriginalPixels": true}, "floors": [{"page": 34, "level": 1, "scope": "north_wing_partial", "image": "tmp/pdf_scheme2_renders/originals/p34.jpg", "imageSha256": "8308b7d7d239fa9fde8b7ce9448d78c484876d42772a5717620ecdf72116011a", "imageSize": [3309, 2339], "areaM2PerPixel2": 0.0012986975213822814, "pixelToMetersAffine2x2": {"rows": [[0.036222175766444584, 0.0019141800201779658], [-0.0011223311913180212, 0.035794348351678315]], "note": "row-major inverse of pixel basis ((NE-NW)/32.4,(SW-NW)/8.82) about NW origin", "detPx2": 770.0022395789592}, "registrationStatus": "candidate_requires_geometry_review", "outlinePx": [[1022, 567], [1118, 571], [1369, 579], [1618, 587], [1735, 590], [1915, 595], [1909, 782], [1909, 842], [1009, 813], [1012, 755]], "spaces": [{"id": "s2-p34-aux-west-stair", "polygonPx": [[1022, 567], [1118, 571], [1113, 758], [1012, 755]], "labelPointPx": [1065, 680], "sourceLabel": null, "sourceBox": null, "name": null, "kind": null, "geometryRole": "stair_zone", "uncertaintyPx": 3, "boundaryBasis": "supervisor-read source wall centerlines; open zoning edges identified separately", "areaPx2": 18495.0, "candidateAreaM2": 24.019410657965295, "bboxPx": [1012.0, 567.0, 1118.0, 758.0]}, {"id": "s2-p34-aux-room1", "polygonPx": [[1118, 571], [1369, 579], [1364, 765], [1113, 758]], "labelPointPx": [1240, 675], "sourceLabel": "桌球", "sourceBox": [1150, 635, 1360, 700], "name": null, "kind": null, "geometryRole": "room", "uncertaintyPx": 3, "boundaryBasis": "supervisor-read source wall centerlines; open zoning edges identified separately", "evidenceCrop": ".work/ds_loop/auxiliary/p34_room1_label.png", "evidenceCropSha256": "feace0a752ff3a33b3d005fbb5102907cbf4df85fa5f4b17a372e853a8103540", "areaPx2": 46849.0, "candidateAreaM2": 60.842680179238506, "bboxPx": [1113.0, 571.0, 1369.0, 765.0]}, {"id": "s2-p34-aux-room2", "polygonPx": [[1369, 579], [1618, 587], [1612, 773], [1364, 765]], "labelPointPx": [1490, 678], "sourceLabel": "乒乓球", "sourceBox": [1380, 640, 1608, 700], "name": null, "kind": null, "geometryRole": "room", "uncertaintyPx": 3, "boundaryBasis": "supervisor-read source wall centerlines; open zoning edges identified separately", "evidenceCrop": ".work/ds_loop/auxiliary/p34_room2_label.png", "evidenceCropSha256": "cd3b3107dd5eadcfb9746487496598d4971c68678f2c0d76f76a3b7a31d76390", "areaPx2": 46265.0, "candidateAreaM2": 60.08424082675125, "bboxPx": [1364.0, 579.0, 1618.0, 773.0]}, {"id": "s2-p34-aux-east-stair", "polygonPx": [[1618, 587], [1735, 590], [1729, 776], [1612, 773]], "labelPointPx": [1673, 680], "sourceLabel": null, "sourceBox": null, "name": null, "kind": null, "geometryRole": "stair_zone", "uncertaintyPx": 3, "boundaryBasis": "supervisor-read source wall centerlines; open zoning edges identified separately", "areaPx2": 21780.0, "candidateAreaM2": 28.28563201570609, "bboxPx": [1612.0, 587.0, 1735.0, 776.0]}, {"id": "s2-p34-aux-corridor", "polygonPx": [[1012, 755], [1113, 758], [1364, 765], [1612, 773], [1729, 776], [1909, 782], [1909, 842], [1009, 813]], "labelPointPx": [1300, 793], "sourceLabel": null, "sourceBox": null, "name": null, "kind": null, "geometryRole": "open_circulation", "uncertaintyPx": 3, "boundaryBasis": "supervisor-read source wall centerlines; open zoning edges identified separately", "areaPx2": 53306.5, "candidateAreaM2": 69.22901942356458, "bboxPx": [1009.0, 755.0, 1909.0, 842.0]}], "excludedRegions": [{"id": "s2-p34-aux-sanitary-pending", "polygonPx": [[1735, 590], [1915, 595], [1909, 782], [1729, 776]], "label": "卫浴及设备细部待核", "geometryRole": "unresolved_sanitary_details", "navigable": false, "reason": "Fixtures and compartments visible; not yet surveyed individually. Do not infer shaft/lift access or treat fixture lines as rooms."}], "openings": [{"id": "s2-p34-aux-o01", "key": "west-open", "linePx": [[1012, 755], [1113, 758]], "spaceIds": ["s2-p34-aux-west-stair", "s2-p34-aux-corridor"], "openingKind": "open_zoning", "uncertaintyPx": 3, "basis": "navigation partition across an open area; NOT a physical door or wall", "externalTarget": null}, {"id": "s2-p34-aux-o02", "key": "room1", "linePx": [[1124, 758], [1147, 759]], "spaceIds": ["s2-p34-aux-room1", "s2-p34-aux-corridor"], "openingKind": "door_observation", "uncertaintyPx": 3, "basis": "visible door leaf/swing; endpoint reading approximate, not clear width", "externalTarget": null}, {"id": "s2-p34-aux-o03", "key": "room1", "linePx": [[1331, 764], [1358, 765]], "spaceIds": ["s2-p34-aux-room1", "s2-p34-aux-corridor"], "openingKind": "door_observation", "uncertaintyPx": 3, "basis": "visible door leaf/swing; endpoint reading approximate, not clear width", "externalTarget": null}, {"id": "s2-p34-aux-o04", "key": "room2", "linePx": [[1378, 766], [1402, 766]], "spaceIds": ["s2-p34-aux-room2", "s2-p34-aux-corridor"], "openingKind": "door_observation", "uncertaintyPx": 3, "basis": "visible door leaf/swing; endpoint reading approximate, not clear width", "externalTarget": null}, {"id": "s2-p34-aux-o05", "key": "room2", "linePx": [[1577, 772], [1602, 773]], "spaceIds": ["s2-p34-aux-room2", "s2-p34-aux-corridor"], "openingKind": "door_observation", "uncertaintyPx": 3, "basis": "visible door leaf/swing; endpoint reading approximate, not clear width", "externalTarget": null}, {"id": "s2-p34-aux-o06", "key": "east-open", "linePx": [[1612, 773], [1729, 776]], "spaceIds": ["s2-p34-aux-east-stair", "s2-p34-aux-corridor"], "openingKind": "open_zoning", "uncertaintyPx": 3, "basis": "navigation partition across open stair landing; NOT a physical door or wall", "externalTarget": null}], "stairSites": [{"key": "west", "spaceId": "s2-p34-aux-west-stair", "pointPx": [1065, 680], "confirmedCrossFloor": false}, {"key": "north_east", "spaceId": "s2-p34-aux-east-stair", "pointPx": [1673, 680], "confirmedCrossFloor": false}], "scopeBoundaries": [{"linePx": [[1362, 824], [1909, 842]], "kind": "partial_scope_cut", "target": null, "navigableExit": false}], "unresolved": ["North wing draft only; south circular/slanted wings not included.", "Sanitary block intentionally excluded until compartments/shafts surveyed.", "Western external corridor and ground entrance are not included in internal graph.", "Open zoning boundaries are navigation partitions, not walls.", "Observed openings are candidate endpoints with +/-3px uncertainty; not net door widths.", "No approved cross-floor connections, no site mapping, elevations unknown."], "adjacency": {"s2-p34-aux-west-stair": ["s2-p34-aux-corridor"], "s2-p34-aux-room1": ["s2-p34-aux-corridor"], "s2-p34-aux-room2": ["s2-p34-aux-corridor"], "s2-p34-aux-east-stair": ["s2-p34-aux-corridor"], "s2-p34-aux-corridor": ["s2-p34-aux-east-stair", "s2-p34-aux-room1", "s2-p34-aux-room2", "s2-p34-aux-west-stair"]}}, {"page": 35, "level": 2, "scope": "north_wing_partial", "image": "tmp/pdf_scheme2_renders/originals/p35.jpg", "imageSha256": "3413b4f64437f0c15ba8ad4fac4ce43b0cd0e6de29ae310dc0e2cca7bf3365d2", "imageSize": [3309, 2339], "areaM2PerPixel2": 0.0012986975213822814, "pixelToMetersAffine2x2": {"rows": [[0.036222175766444584, 0.0019141800201779658], [-0.0011223311913180212, 0.035794348351678315]], "note": "row-major inverse of pixel basis ((NE-NW)/32.4,(SW-NW)/8.82) about NW origin", "detPx2": 770.0022395789592}, "registrationStatus": "candidate_requires_geometry_review", "outlinePx": [[1022, 567], [1118, 571], [1369, 579], [1618, 587], [1735, 590], [1915, 595], [1909, 782], [1909, 842], [1009, 813], [1012, 755]], "spaces": [{"id": "s2-p35-aux-west-stair", "polygonPx": [[1022, 567], [1118, 571], [1113, 758], [1012, 755]], "labelPointPx": [1065, 680], "sourceLabel": null, "sourceBox": null, "name": null, "kind": null, "geometryRole": "stair_zone", "uncertaintyPx": 3, "boundaryBasis": "supervisor-read source wall centerlines; open zoning edges identified separately", "areaPx2": 18495.0, "candidateAreaM2": 24.019410657965295, "bboxPx": [1012.0, 567.0, 1118.0, 758.0]}, {"id": "s2-p35-aux-room1", "polygonPx": [[1118, 571], [1369, 579], [1364, 765], [1113, 758]], "labelPointPx": [1240, 675], "sourceLabel": "团队活动室", "sourceBox": [1150, 635, 1360, 700], "name": null, "kind": null, "geometryRole": "room", "uncertaintyPx": 3, "boundaryBasis": "supervisor-read source wall centerlines; open zoning edges identified separately", "evidenceCrop": ".work/ds_loop/auxiliary/p35_room1_label.png", "evidenceCropSha256": "a2d62a6d7e5af9f1e2eb38aedf594243a89cc52f14cd3e018125d9ca1a8a152a", "areaPx2": 46849.0, "candidateAreaM2": 60.842680179238506, "bboxPx": [1113.0, 571.0, 1369.0, 765.0]}, {"id": "s2-p35-aux-room2", "polygonPx": [[1369, 579], [1618, 587], [1612, 773], [1364, 765]], "labelPointPx": [1490, 678], "sourceLabel": "团队活动室", "sourceBox": [1380, 640, 1608, 700], "name": null, "kind": null, "geometryRole": "room", "uncertaintyPx": 3, "boundaryBasis": "supervisor-read source wall centerlines; open zoning edges identified separately", "evidenceCrop": ".work/ds_loop/auxiliary/p35_room2_label.png", "evidenceCropSha256": "966a0bfcf9ca29fab50dfe2b2caecf338a5d66208ae9c836136eb0e134bbac3c", "areaPx2": 46265.0, "candidateAreaM2": 60.08424082675125, "bboxPx": [1364.0, 579.0, 1618.0, 773.0]}, {"id": "s2-p35-aux-east-stair", "polygonPx": [[1618, 587], [1735, 590], [1729, 776], [1612, 773]], "labelPointPx": [1673, 680], "sourceLabel": null, "sourceBox": null, "name": null, "kind": null, "geometryRole": "stair_zone", "uncertaintyPx": 3, "boundaryBasis": "supervisor-read source wall centerlines; open zoning edges identified separately", "areaPx2": 21780.0, "candidateAreaM2": 28.28563201570609, "bboxPx": [1612.0, 587.0, 1735.0, 776.0]}, {"id": "s2-p35-aux-corridor", "polygonPx": [[1012, 755], [1113, 758], [1364, 765], [1612, 773], [1729, 776], [1909, 782], [1909, 842], [1009, 813]], "labelPointPx": [1300, 793], "sourceLabel": null, "sourceBox": null, "name": null, "kind": null, "geometryRole": "open_circulation", "uncertaintyPx": 3, "boundaryBasis": "supervisor-read source wall centerlines; open zoning edges identified separately", "areaPx2": 53306.5, "candidateAreaM2": 69.22901942356458, "bboxPx": [1009.0, 755.0, 1909.0, 842.0]}], "excludedRegions": [{"id": "s2-p35-aux-sanitary-pending", "polygonPx": [[1735, 590], [1915, 595], [1909, 782], [1729, 776]], "label": "卫浴及设备细部待核", "geometryRole": "unresolved_sanitary_details", "navigable": false, "reason": "Fixtures and compartments visible; not yet surveyed individually. Do not infer shaft/lift access or treat fixture lines as rooms."}], "openings": [{"id": "s2-p35-aux-o01", "key": "west-open", "linePx": [[1012, 755], [1113, 758]], "spaceIds": ["s2-p35-aux-west-stair", "s2-p35-aux-corridor"], "openingKind": "open_zoning", "uncertaintyPx": 3, "basis": "navigation partition across an open area; NOT a physical door or wall", "externalTarget": null}, {"id": "s2-p35-aux-o02", "key": "room1", "linePx": [[1124, 758], [1147, 759]], "spaceIds": ["s2-p35-aux-room1", "s2-p35-aux-corridor"], "openingKind": "door_observation", "uncertaintyPx": 3, "basis": "visible door leaf/swing; endpoint reading approximate, not clear width", "externalTarget": null}, {"id": "s2-p35-aux-o03", "key": "room1", "linePx": [[1331, 764], [1358, 765]], "spaceIds": ["s2-p35-aux-room1", "s2-p35-aux-corridor"], "openingKind": "door_observation", "uncertaintyPx": 3, "basis": "visible door leaf/swing; endpoint reading approximate, not clear width", "externalTarget": null}, {"id": "s2-p35-aux-o04", "key": "room2", "linePx": [[1378, 766], [1402, 766]], "spaceIds": ["s2-p35-aux-room2", "s2-p35-aux-corridor"], "openingKind": "door_observation", "uncertaintyPx": 3, "basis": "visible door leaf/swing; endpoint reading approximate, not clear width", "externalTarget": null}, {"id": "s2-p35-aux-o05", "key": "room2", "linePx": [[1577, 772], [1602, 773]], "spaceIds": ["s2-p35-aux-room2", "s2-p35-aux-corridor"], "openingKind": "door_observation", "uncertaintyPx": 3, "basis": "visible door leaf/swing; endpoint reading approximate, not clear width", "externalTarget": null}, {"id": "s2-p35-aux-o06", "key": "east-open", "linePx": [[1612, 773], [1729, 776]], "spaceIds": ["s2-p35-aux-east-stair", "s2-p35-aux-corridor"], "openingKind": "open_zoning", "uncertaintyPx": 3, "basis": "navigation partition across open stair landing; NOT a physical door or wall", "externalTarget": null}], "stairSites": [{"key": "west", "spaceId": "s2-p35-aux-west-stair", "pointPx": [1065, 680], "confirmedCrossFloor": false}, {"key": "north_east", "spaceId": "s2-p35-aux-east-stair", "pointPx": [1673, 680], "confirmedCrossFloor": false}], "scopeBoundaries": [{"linePx": [[1362, 824], [1909, 842]], "kind": "partial_scope_cut", "target": null, "navigableExit": false}], "unresolved": ["North wing draft only; south circular/slanted wings not included.", "Sanitary block intentionally excluded until compartments/shafts surveyed.", "Western external corridor and ground entrance are not included in internal graph.", "Open zoning boundaries are navigation partitions, not walls.", "Observed openings are candidate endpoints with +/-3px uncertainty; not net door widths.", "No approved cross-floor connections, no site mapping, elevations unknown."], "adjacency": {"s2-p35-aux-west-stair": ["s2-p35-aux-corridor"], "s2-p35-aux-room1": ["s2-p35-aux-corridor"], "s2-p35-aux-room2": ["s2-p35-aux-corridor"], "s2-p35-aux-east-stair": ["s2-p35-aux-corridor"], "s2-p35-aux-corridor": ["s2-p35-aux-east-stair", "s2-p35-aux-room1", "s2-p35-aux-room2", "s2-p35-aux-west-stair"]}}, {"page": 36, "level": 3, "scope": "north_wing_partial", "image": "tmp/pdf_scheme2_renders/originals/p36.jpg", "imageSha256": "daa6605f822766130b74ba489d4fb547c70db5a25ce6f4eecbd2555304dfb99b", "imageSize": [3309, 2339], "areaM2PerPixel2": 0.0012986975213822814, "pixelToMetersAffine2x2": {"rows": [[0.036222175766444584, 0.0019141800201779658], [-0.0011223311913180212, 0.035794348351678315]], "note": "row-major inverse of pixel basis ((NE-NW)/32.4,(SW-NW)/8.82) about NW origin", "detPx2": 770.0022395789592}, "registrationStatus": "candidate_requires_geometry_review", "outlinePx": [[1022, 567], [1118, 571], [1244, 575], [1369, 579], [1493, 583], [1618, 587], [1735, 590], [1915, 595], [1909, 782], [1909, 842], [1009, 813], [1012, 755]], "spaces": [{"id": "s2-p36-aux-west-stair", "polygonPx": [[1022, 567], [1118, 571], [1113, 758], [1012, 755]], "labelPointPx": [1065, 680], "sourceLabel": null, "sourceBox": null, "name": null, "kind": null, "geometryRole": "stair_zone", "uncertaintyPx": 3, "boundaryBasis": "supervisor-read source wall centerlines; open zoning edges identified separately", "areaPx2": 18495.0, "candidateAreaM2": 24.019410657965295, "bboxPx": [1012.0, 567.0, 1118.0, 758.0]}, {"id": "s2-p36-aux-room1", "polygonPx": [[1118, 571], [1244, 575], [1238, 762], [1113, 758]], "labelPointPx": [1170, 675], "sourceLabel": "教师办公", "sourceBox": [1115, 635, 1240, 700], "name": null, "kind": null, "geometryRole": "room", "uncertaintyPx": 3, "boundaryBasis": "supervisor-read source wall centerlines; open zoning edges identified separately", "evidenceCrop": ".work/ds_loop/auxiliary/p36_room1_label.png", "evidenceCropSha256": "d5c41745b0aeb126d732c2c3c44846f036a07f324c52847150553875837c57ce", "areaPx2": 23490.5, "candidateAreaM2": 30.507054126030482, "bboxPx": [1113.0, 571.0, 1244.0, 762.0]}, {"id": "s2-p36-aux-room2", "polygonPx": [[1244, 575], [1369, 579], [1364, 765], [1238, 762]], "labelPointPx": [1295, 675], "sourceLabel": "教师办公", "sourceBox": [1240, 635, 1365, 700], "name": null, "kind": null, "geometryRole": "room", "uncertaintyPx": 3, "boundaryBasis": "supervisor-read source wall centerlines; open zoning edges identified separately", "evidenceCrop": ".work/ds_loop/auxiliary/p36_room2_label.png", "evidenceCropSha256": "0d1ccb2724de333eb303a6f82108e0f354cdd97551bb0b3ccc7cc84b4033bd63", "areaPx2": 23425.0, "candidateAreaM2": 30.421989438379942, "bboxPx": [1238.0, 575.0, 1369.0, 765.0]}, {"id": "s2-p36-aux-room3", "polygonPx": [[1369, 579], [1493, 583], [1488, 769], [1364, 765]], "labelPointPx": [1420, 675], "sourceLabel": "教师办公", "sourceBox": [1365, 635, 1490, 700], "name": null, "kind": null, "geometryRole": "room", "uncertaintyPx": 3, "boundaryBasis": "supervisor-read source wall centerlines; open zoning edges identified separately", "evidenceCrop": ".work/ds_loop/auxiliary/p36_room3_label.png", "evidenceCropSha256": "d9244e1293c5b609028041b4e70ab3d0a433c92ad5577952ef70859b9b2f589c", "areaPx2": 23084.0, "candidateAreaM2": 29.979133583588585, "bboxPx": [1364.0, 579.0, 1493.0, 769.0]}, {"id": "s2-p36-aux-room4", "polygonPx": [[1493, 583], [1618, 587], [1612, 773], [1488, 769]], "labelPointPx": [1545, 675], "sourceLabel": "教师办公", "sourceBox": [1490, 635, 1615, 700], "name": null, "kind": null, "geometryRole": "room", "uncertaintyPx": 3, "boundaryBasis": "supervisor-read source wall centerlines; open zoning edges identified separately", "evidenceCrop": ".work/ds_loop/auxiliary/p36_room4_label.png", "evidenceCropSha256": "d5559a101186bf28e51bf5e15153d73bb0899b15f096ed482902c5ff32a32c4e", "areaPx2": 23179.0, "candidateAreaM2": 30.1025098481199, "bboxPx": [1488.0, 583.0, 1618.0, 773.0]}, {"id": "s2-p36-aux-east-stair", "polygonPx": [[1618, 587], [1735, 590], [1729, 776], [1612, 773]], "labelPointPx": [1673, 680], "sourceLabel": null, "sourceBox": null, "name": null, "kind": null, "geometryRole": "stair_zone", "uncertaintyPx": 3, "boundaryBasis": "supervisor-read source wall centerlines; open zoning edges identified separately", "areaPx2": 21780.0, "candidateAreaM2": 28.28563201570609, "bboxPx": [1612.0, 587.0, 1735.0, 776.0]}, {"id": "s2-p36-aux-corridor", "polygonPx": [[1012, 755], [1113, 758], [1238, 762], [1364, 765], [1488, 769], [1612, 773], [1729, 776], [1909, 782], [1909, 842], [1009, 813]], "labelPointPx": [1300, 793], "sourceLabel": null, "sourceBox": null, "name": null, "kind": null, "geometryRole": "open_circulation", "uncertaintyPx": 3, "boundaryBasis": "supervisor-read source wall centerlines; open zoning edges identified separately", "areaPx2": 53242.0, "candidateAreaM2": 69.14525343343543, "bboxPx": [1009.0, 755.0, 1909.0, 842.0]}], "excludedRegions": [{"id": "s2-p36-aux-sanitary-pending", "polygonPx": [[1735, 590], [1915, 595], [1909, 782], [1729, 776]], "label": "卫浴及设备细部待核", "geometryRole": "unresolved_sanitary_details", "navigable": false, "reason": "Fixtures and compartments visible; not yet surveyed individually. Do not infer shaft/lift access or treat fixture lines as rooms."}], "openings": [{"id": "s2-p36-aux-o01", "key": "west-open", "linePx": [[1012, 755], [1113, 758]], "spaceIds": ["s2-p36-aux-west-stair", "s2-p36-aux-corridor"], "openingKind": "open_zoning", "uncertaintyPx": 3, "basis": "navigation partition across an open area; NOT a physical door or wall", "externalTarget": null}, {"id": "s2-p36-aux-o02", "key": "room1", "linePx": [[1208, 761], [1234, 762]], "spaceIds": ["s2-p36-aux-room1", "s2-p36-aux-corridor"], "openingKind": "door_observation", "uncertaintyPx": 3, "basis": "visible door leaf/swing; endpoint reading approximate, not clear width", "externalTarget": null}, {"id": "s2-p36-aux-o03", "key": "room2", "linePx": [[1331, 764], [1358, 765]], "spaceIds": ["s2-p36-aux-room2", "s2-p36-aux-corridor"], "openingKind": "door_observation", "uncertaintyPx": 3, "basis": "visible door leaf/swing; endpoint reading approximate, not clear width", "externalTarget": null}, {"id": "s2-p36-aux-o04", "key": "room3", "linePx": [[1455, 768], [1483, 769]], "spaceIds": ["s2-p36-aux-room3", "s2-p36-aux-corridor"], "openingKind": "door_observation", "uncertaintyPx": 3, "basis": "visible door leaf/swing; endpoint reading approximate, not clear width", "externalTarget": null}, {"id": "s2-p36-aux-o05", "key": "room4", "linePx": [[1577, 772], [1602, 773]], "spaceIds": ["s2-p36-aux-room4", "s2-p36-aux-corridor"], "openingKind": "door_observation", "uncertaintyPx": 3, "basis": "visible door leaf/swing; endpoint reading approximate, not clear width", "externalTarget": null}, {"id": "s2-p36-aux-o06", "key": "east-open", "linePx": [[1612, 773], [1729, 776]], "spaceIds": ["s2-p36-aux-east-stair", "s2-p36-aux-corridor"], "openingKind": "open_zoning", "uncertaintyPx": 3, "basis": "navigation partition across open stair landing; NOT a physical door or wall", "externalTarget": null}], "stairSites": [{"key": "west", "spaceId": "s2-p36-aux-west-stair", "pointPx": [1065, 680], "confirmedCrossFloor": false}, {"key": "north_east", "spaceId": "s2-p36-aux-east-stair", "pointPx": [1673, 680], "confirmedCrossFloor": false}], "scopeBoundaries": [{"linePx": [[1362, 824], [1909, 842]], "kind": "partial_scope_cut", "target": null, "navigableExit": false}], "unresolved": ["North wing draft only; south circular/slanted wings not included.", "Sanitary block intentionally excluded until compartments/shafts surveyed.", "Western external corridor and ground entrance are not included in internal graph.", "Open zoning boundaries are navigation partitions, not walls.", "Observed openings are candidate endpoints with +/-3px uncertainty; not net door widths.", "No approved cross-floor connections, no site mapping, elevations unknown."], "adjacency": {"s2-p36-aux-west-stair": ["s2-p36-aux-corridor"], "s2-p36-aux-room1": ["s2-p36-aux-corridor"], "s2-p36-aux-room2": ["s2-p36-aux-corridor"], "s2-p36-aux-room3": ["s2-p36-aux-corridor"], "s2-p36-aux-room4": ["s2-p36-aux-corridor"], "s2-p36-aux-east-stair": ["s2-p36-aux-corridor"], "s2-p36-aux-corridor": ["s2-p36-aux-east-stair", "s2-p36-aux-room1", "s2-p36-aux-room2", "s2-p36-aux-room3", "s2-p36-aux-room4", "s2-p36-aux-west-stair"]}}, {"page": 37, "level": 4, "scope": "north_wing_partial", "image": "tmp/pdf_scheme2_renders/originals/p37.jpg", "imageSha256": "de06ed8b33b4c2630941336c246dc827416f32ead638caf37c1da6163f87002e", "imageSize": [3309, 2339], "areaM2PerPixel2": 0.0012986975213822814, "pixelToMetersAffine2x2": {"rows": [[0.036222175766444584, 0.0019141800201779658], [-0.0011223311913180212, 0.035794348351678315]], "note": "row-major inverse of pixel basis ((NE-NW)/32.4,(SW-NW)/8.82) about NW origin", "detPx2": 770.0022395789592}, "registrationStatus": "candidate_requires_geometry_review", "outlinePx": [[1022, 567], [1118, 571], [1493, 583], [1618, 587], [1735, 590], [1915, 595], [1909, 782], [1909, 842], [1486, 829], [1106, 817], [1009, 813]], "spaces": [{"id": "s2-p37-aux-west-stair", "polygonPx": [[1022, 567], [1118, 571], [1106, 817], [1009, 813]], "labelPointPx": [1065, 680], "sourceLabel": null, "sourceBox": null, "name": null, "kind": null, "geometryRole": "stair_zone", "uncertaintyPx": 3, "boundaryBasis": "supervisor-read source wall centerlines; open zoning edges identified separately", "areaPx2": 23789.0, "candidateAreaM2": 30.89471533616309, "bboxPx": [1009.0, 567.0, 1118.0, 817.0]}, {"id": "s2-p37-aux-room1", "polygonPx": [[1118, 571], [1493, 583], [1488, 769], [1486, 829], [1106, 817]], "labelPointPx": [1285, 675], "sourceLabel": "陶艺教室", "sourceBox": [1190, 645, 1390, 710], "name": null, "kind": null, "geometryRole": "room", "uncertaintyPx": 3, "boundaryBasis": "supervisor-read source wall centerlines; open zoning edges identified separately", "evidenceCrop": ".work/ds_loop/auxiliary/p37_room1_label.png", "evidenceCropSha256": "7694a8d3535de4c0d6c8f3018453f37b84c2e5b0d5518232ffd78b0b1ad0f127", "areaPx2": 93015.0, "candidateAreaM2": 120.79834995137291, "bboxPx": [1106.0, 571.0, 1493.0, 829.0]}, {"id": "s2-p37-aux-room2", "polygonPx": [[1493, 583], [1618, 587], [1612, 773], [1488, 769]], "labelPointPx": [1555, 680], "sourceLabel": "教具室", "sourceBox": [1495, 650, 1610, 705], "name": null, "kind": null, "geometryRole": "room", "uncertaintyPx": 3, "boundaryBasis": "supervisor-read source wall centerlines; open zoning edges identified separately", "evidenceCrop": ".work/ds_loop/auxiliary/p37_room2_label.png", "evidenceCropSha256": "6d098ff952a9eb9702f1da41d8900f53f0ae0d21c8ffff314d85ff19ed18286a", "areaPx2": 23179.0, "candidateAreaM2": 30.1025098481199, "bboxPx": [1488.0, 583.0, 1618.0, 773.0]}, {"id": "s2-p37-aux-east-stair", "polygonPx": [[1618, 587], [1735, 590], [1729, 776], [1612, 773]], "labelPointPx": [1673, 680], "sourceLabel": null, "sourceBox": null, "name": null, "kind": null, "geometryRole": "stair_zone", "uncertaintyPx": 3, "boundaryBasis": "supervisor-read source wall centerlines; open zoning edges identified separately", "areaPx2": 21780.0, "candidateAreaM2": 28.28563201570609, "bboxPx": [1612.0, 587.0, 1735.0, 776.0]}, {"id": "s2-p37-aux-corridor", "polygonPx": [[1488, 769], [1612, 773], [1729, 776], [1909, 782], [1909, 842], [1486, 829]], "labelPointPx": [1530, 803], "sourceLabel": null, "sourceBox": null, "name": null, "kind": null, "geometryRole": "open_circulation", "uncertaintyPx": 3, "boundaryBasis": "supervisor-read source wall centerlines; open zoning edges identified separately", "areaPx2": 25378.0, "candidateAreaM2": 32.95834569763954, "bboxPx": [1486.0, 769.0, 1909.0, 842.0]}], "excludedRegions": [{"id": "s2-p37-aux-sanitary-pending", "polygonPx": [[1735, 590], [1915, 595], [1909, 782], [1729, 776]], "label": "卫浴及设备细部待核", "geometryRole": "unresolved_sanitary_details", "navigable": false, "reason": "Fixtures and compartments visible; not yet surveyed individually. Do not infer shaft/lift access or treat fixture lines as rooms."}], "openings": [{"id": "s2-p37-aux-o01", "key": "west-room", "linePx": [[1108, 765], [1106, 810]], "spaceIds": ["s2-p37-aux-west-stair", "s2-p37-aux-room1"], "openingKind": "door_observation", "uncertaintyPx": 3, "basis": "visible door leaf/swing; endpoint reading approximate, not clear width", "externalTarget": null}, {"id": "s2-p37-aux-o02", "key": "room1-room2", "linePx": [[1492, 600], [1491, 622]], "spaceIds": ["s2-p37-aux-room1", "s2-p37-aux-room2"], "openingKind": "door_observation", "uncertaintyPx": 3, "basis": "visible door leaf/swing; endpoint reading approximate, not clear width", "externalTarget": null}, {"id": "s2-p37-aux-o03", "key": "room1-corridor", "linePx": [[1488, 778], [1486, 821]], "spaceIds": ["s2-p37-aux-room1", "s2-p37-aux-corridor"], "openingKind": "door_observation", "uncertaintyPx": 3, "basis": "visible door leaf/swing; endpoint reading approximate, not clear width", "externalTarget": null}, {"id": "s2-p37-aux-o04", "key": "room2-corridor", "linePx": [[1577, 772], [1602, 773]], "spaceIds": ["s2-p37-aux-room2", "s2-p37-aux-corridor"], "openingKind": "door_observation", "uncertaintyPx": 3, "basis": "visible door leaf/swing; endpoint reading approximate, not clear width", "externalTarget": null}, {"id": "s2-p37-aux-o05", "key": "east-open", "linePx": [[1612, 773], [1729, 776]], "spaceIds": ["s2-p37-aux-east-stair", "s2-p37-aux-corridor"], "openingKind": "open_zoning", "uncertaintyPx": 3, "basis": "navigation partition across open stair landing; NOT a physical door or wall", "externalTarget": null}], "stairSites": [{"key": "west", "spaceId": "s2-p37-aux-west-stair", "pointPx": [1065, 680], "confirmedCrossFloor": false}, {"key": "north_east", "spaceId": "s2-p37-aux-east-stair", "pointPx": [1673, 680], "confirmedCrossFloor": false}], "scopeBoundaries": [{"linePx": [[1486, 829], [1909, 842]], "kind": "partial_scope_cut", "target": null, "navigableExit": false}], "unresolved": ["North wing draft only; south circular/slanted wings not included.", "Sanitary block intentionally excluded until compartments/shafts surveyed.", "Western external corridor and ground entrance are not included in internal graph.", "Open zoning boundaries are navigation partitions, not walls.", "Observed openings are candidate endpoints with +/-3px uncertainty; not net door widths.", "No approved cross-floor connections, no site mapping, elevations unknown."], "adjacency": {"s2-p37-aux-west-stair": ["s2-p37-aux-room1"], "s2-p37-aux-room1": ["s2-p37-aux-corridor", "s2-p37-aux-room2", "s2-p37-aux-west-stair"], "s2-p37-aux-room2": ["s2-p37-aux-corridor", "s2-p37-aux-room1"], "s2-p37-aux-east-stair": ["s2-p37-aux-corridor"], "s2-p37-aux-corridor": ["s2-p37-aux-east-stair", "s2-p37-aux-room1", "s2-p37-aux-room2"]}}, {"page": 38, "level": 5, "scope": "north_wing_partial", "image": "tmp/pdf_scheme2_renders/originals/p38.jpg", "imageSha256": "32d80778f321e7cfef78df474bf6ebcd02db00eb703d9585e68ea8ec835880aa", "imageSize": [3309, 2339], "areaM2PerPixel2": 0.0012986975213822814, "pixelToMetersAffine2x2": {"rows": [[0.036222175766444584, 0.0019141800201779658], [-0.0011223311913180212, 0.035794348351678315]], "note": "row-major inverse of pixel basis ((NE-NW)/32.4,(SW-NW)/8.82) about NW origin", "detPx2": 770.0022395789592}, "registrationStatus": "candidate_requires_geometry_review", "outlinePx": [[1024, 565], [1120, 569], [1495, 581], [1620, 585], [1737, 588], [1917, 593], [1911, 780], [1911, 840], [1488, 827], [1108, 815], [1011, 811]], "spaces": [{"id": "s2-p38-aux-west-stair", "polygonPx": [[1024, 565], [1120, 569], [1108, 815], [1011, 811]], "labelPointPx": [1067, 678], "sourceLabel": null, "sourceBox": null, "name": null, "kind": null, "geometryRole": "stair_zone", "uncertaintyPx": 3, "boundaryBasis": "supervisor-read source wall centerlines; open zoning edges identified separately", "areaPx2": 23789.0, "candidateAreaM2": 30.89471533616309, "bboxPx": [1011.0, 565.0, 1120.0, 815.0]}, {"id": "s2-p38-aux-room1", "polygonPx": [[1120, 569], [1495, 581], [1490, 767], [1488, 827], [1108, 815]], "labelPointPx": [1287, 673], "sourceLabel": "美术教室", "sourceBox": [1192, 643, 1392, 708], "name": null, "kind": null, "geometryRole": "room", "uncertaintyPx": 3, "boundaryBasis": "supervisor-read source wall centerlines; open zoning edges identified separately", "evidenceCrop": ".work/ds_loop/auxiliary/p38_room1_label.png", "evidenceCropSha256": "26b07172a023d9f9d40b97595a91a727653bd1a8ed68625b4bb3e417673bfda8", "areaPx2": 93015.0, "candidateAreaM2": 120.79834995137291, "bboxPx": [1108.0, 569.0, 1495.0, 827.0]}, {"id": "s2-p38-aux-room2", "polygonPx": [[1495, 581], [1620, 585], [1614, 771], [1490, 767]], "labelPointPx": [1557, 678], "sourceLabel": "教具室", "sourceBox": [1497, 648, 1612, 703], "name": null, "kind": null, "geometryRole": "room", "uncertaintyPx": 3, "boundaryBasis": "supervisor-read source wall centerlines; open zoning edges identified separately", "evidenceCrop": ".work/ds_loop/auxiliary/p38_room2_label.png", "evidenceCropSha256": "4943dea33cd136d6b746e318013c61a7a619c62706e333ed26cc5b0479836e83", "areaPx2": 23179.0, "candidateAreaM2": 30.1025098481199, "bboxPx": [1490.0, 581.0, 1620.0, 771.0]}, {"id": "s2-p38-aux-east-stair", "polygonPx": [[1620, 585], [1737, 588], [1731, 774], [1614, 771]], "labelPointPx": [1675, 678], "sourceLabel": null, "sourceBox": null, "name": null, "kind": null, "geometryRole": "stair_zone", "uncertaintyPx": 3, "boundaryBasis": "supervisor-read source wall centerlines; open zoning edges identified separately", "areaPx2": 21780.0, "candidateAreaM2": 28.28563201570609, "bboxPx": [1614.0, 585.0, 1737.0, 774.0]}, {"id": "s2-p38-aux-corridor", "polygonPx": [[1490, 767], [1614, 771], [1731, 774], [1911, 780], [1911, 840], [1488, 827]], "labelPointPx": [1532, 801], "sourceLabel": null, "sourceBox": null, "name": null, "kind": null, "geometryRole": "open_circulation", "uncertaintyPx": 3, "boundaryBasis": "supervisor-read source wall centerlines; open zoning edges identified separately", "areaPx2": 25378.0, "candidateAreaM2": 32.95834569763954, "bboxPx": [1488.0, 767.0, 1911.0, 840.0]}], "excludedRegions": [{"id": "s2-p38-aux-sanitary-pending", "polygonPx": [[1737, 588], [1917, 593], [1911, 780], [1731, 774]], "label": "卫浴及设备细部待核", "geometryRole": "unresolved_sanitary_details", "navigable": false, "reason": "Fixtures and compartments visible; not yet surveyed individually. Do not infer shaft/lift access or treat fixture lines as rooms."}], "openings": [{"id": "s2-p38-aux-o01", "key": "west-room", "linePx": [[1110, 763], [1108, 808]], "spaceIds": ["s2-p38-aux-west-stair", "s2-p38-aux-room1"], "openingKind": "door_observation", "uncertaintyPx": 3, "basis": "visible door leaf/swing; endpoint reading approximate, not clear width", "externalTarget": null}, {"id": "s2-p38-aux-o02", "key": "room1-room2", "linePx": [[1494, 598], [1493, 620]], "spaceIds": ["s2-p38-aux-room1", "s2-p38-aux-room2"], "openingKind": "door_observation", "uncertaintyPx": 3, "basis": "visible door leaf/swing; endpoint reading approximate, not clear width", "externalTarget": null}, {"id": "s2-p38-aux-o03", "key": "room1-corridor", "linePx": [[1490, 776], [1488, 819]], "spaceIds": ["s2-p38-aux-room1", "s2-p38-aux-corridor"], "openingKind": "door_observation", "uncertaintyPx": 3, "basis": "visible door leaf/swing; endpoint reading approximate, not clear width", "externalTarget": null}, {"id": "s2-p38-aux-o04", "key": "room2-corridor", "linePx": [[1579, 770], [1604, 771]], "spaceIds": ["s2-p38-aux-room2", "s2-p38-aux-corridor"], "openingKind": "door_observation", "uncertaintyPx": 3, "basis": "visible door leaf/swing; endpoint reading approximate, not clear width", "externalTarget": null}, {"id": "s2-p38-aux-o05", "key": "east-open", "linePx": [[1614, 771], [1731, 774]], "spaceIds": ["s2-p38-aux-east-stair", "s2-p38-aux-corridor"], "openingKind": "open_zoning", "uncertaintyPx": 3, "basis": "navigation partition across open stair landing; NOT a physical door or wall", "externalTarget": null}], "stairSites": [{"key": "west", "spaceId": "s2-p38-aux-west-stair", "pointPx": [1067, 678], "confirmedCrossFloor": false}, {"key": "north_east", "spaceId": "s2-p38-aux-east-stair", "pointPx": [1675, 678], "confirmedCrossFloor": false}], "scopeBoundaries": [{"linePx": [[1488, 827], [1911, 840]], "kind": "south_edge_unresolved", "target": null, "navigableExit": false}], "unresolved": ["North wing draft only; south circular/slanted wings not included.", "Sanitary block intentionally excluded until compartments/shafts surveyed.", "Western external corridor and ground entrance are not included in internal graph.", "Open zoning boundaries are navigation partitions, not walls.", "Observed openings are candidate endpoints with +/-3px uncertainty; not net door widths.", "No approved cross-floor connections, no site mapping, elevations unknown."], "adjacency": {"s2-p38-aux-west-stair": ["s2-p38-aux-room1"], "s2-p38-aux-room1": ["s2-p38-aux-corridor", "s2-p38-aux-room2", "s2-p38-aux-west-stair"], "s2-p38-aux-room2": ["s2-p38-aux-corridor", "s2-p38-aux-room1"], "s2-p38-aux-east-stair": ["s2-p38-aux-corridor"], "s2-p38-aux-corridor": ["s2-p38-aux-east-stair", "s2-p38-aux-room1", "s2-p38-aux-room2"]}}], "openings": [{"page": 34, "openingId": "s2-p34-aux-o01", "spaceIds": ["s2-p34-aux-west-stair", "s2-p34-aux-corridor"], "endpointDiagnostics": [{"endpointPx": [1012, 755], "toA_px": 0.0, "toB_px": 0.0}, {"endpointPx": [1113, 758], "toA_px": 0.0, "toB_px": 0.0}], "uncertaintyPx": 3}, {"page": 34, "openingId": "s2-p34-aux-o02", "spaceIds": ["s2-p34-aux-room1", "s2-p34-aux-corridor"], "endpointDiagnostics": [{"endpointPx": [1124, 758], "toA_px": 0.3066536792294079, "toB_px": 0.3066536792294079}, {"endpointPx": [1147, 759], "toA_px": 0.051772699090679254, "toB_px": 0.051772699090679254}], "uncertaintyPx": 3}, {"page": 34, "openingId": "s2-p34-aux-o03", "spaceIds": ["s2-p34-aux-room1", "s2-p34-aux-corridor"], "endpointDiagnostics": [{"endpointPx": [1331, 764], "toA_px": 0.07965030629335271, "toB_px": 0.07965030629335271}, {"endpointPx": [1358, 765], "toA_px": 0.16726564321604065, "toB_px": 0.16726564321604065}], "uncertaintyPx": 3}, {"page": 34, "openingId": "s2-p34-aux-o04", "spaceIds": ["s2-p34-aux-room2", "s2-p34-aux-corridor"], "endpointDiagnostics": [{"endpointPx": [1378, 766], "toA_px": 0.5481019981862869, "toB_px": 0.5481019981862869}, {"endpointPx": [1402, 766], "toA_px": 0.2256890580767064, "toB_px": 0.2256890580767064}], "uncertaintyPx": 3}, {"page": 34, "openingId": "s2-p34-aux-o05", "spaceIds": ["s2-p34-aux-room2", "s2-p34-aux-corridor"], "endpointDiagnostics": [{"endpointPx": [1577, 772], "toA_px": 0.12896517604383223, "toB_px": 0.12896517604383223}, {"endpointPx": [1602, 773], "toA_px": 0.32241294010958055, "toB_px": 0.32241294010958055}], "uncertaintyPx": 3}, {"page": 34, "openingId": "s2-p34-aux-o06", "spaceIds": ["s2-p34-aux-east-stair", "s2-p34-aux-corridor"], "endpointDiagnostics": [{"endpointPx": [1612, 773], "toA_px": 0.0, "toB_px": 0.0}, {"endpointPx": [1729, 776], "toA_px": 0.0, "toB_px": 0.0}], "uncertaintyPx": 3}, {"page": 35, "openingId": "s2-p35-aux-o01", "spaceIds": ["s2-p35-aux-west-stair", "s2-p35-aux-corridor"], "endpointDiagnostics": [{"endpointPx": [1012, 755], "toA_px": 0.0, "toB_px": 0.0}, {"endpointPx": [1113, 758], "toA_px": 0.0, "toB_px": 0.0}], "uncertaintyPx": 3}, {"page": 35, "openingId": "s2-p35-aux-o02", "spaceIds": ["s2-p35-aux-room1", "s2-p35-aux-corridor"], "endpointDiagnostics": [{"endpointPx": [1124, 758], "toA_px": 0.3066536792294079, "toB_px": 0.3066536792294079}, {"endpointPx": [1147, 759], "toA_px": 0.051772699090679254, "toB_px": 0.051772699090679254}], "uncertaintyPx": 3}, {"page": 35, "openingId": "s2-p35-aux-o03", "spaceIds": ["s2-p35-aux-room1", "s2-p35-aux-corridor"], "endpointDiagnostics": [{"endpointPx": [1331, 764], "toA_px": 0.07965030629335271, "toB_px": 0.07965030629335271}, {"endpointPx": [1358, 765], "toA_px": 0.16726564321604065, "toB_px": 0.16726564321604065}], "uncertaintyPx": 3}, {"page": 35, "openingId": "s2-p35-aux-o04", "spaceIds": ["s2-p35-aux-room2", "s2-p35-aux-corridor"], "endpointDiagnostics": [{"endpointPx": [1378, 766], "toA_px": 0.5481019981862869, "toB_px": 0.5481019981862869}, {"endpointPx": [1402, 766], "toA_px": 0.2256890580767064, "toB_px": 0.2256890580767064}], "uncertaintyPx": 3}, {"page": 35, "openingId": "s2-p35-aux-o05", "spaceIds": ["s2-p35-aux-room2", "s2-p35-aux-corridor"], "endpointDiagnostics": [{"endpointPx": [1577, 772], "toA_px": 0.12896517604383223, "toB_px": 0.12896517604383223}, {"endpointPx": [1602, 773], "toA_px": 0.32241294010958055, "toB_px": 0.32241294010958055}], "uncertaintyPx": 3}, {"page": 35, "openingId": "s2-p35-aux-o06", "spaceIds": ["s2-p35-aux-east-stair", "s2-p35-aux-corridor"], "endpointDiagnostics": [{"endpointPx": [1612, 773], "toA_px": 0.0, "toB_px": 0.0}, {"endpointPx": [1729, 776], "toA_px": 0.0, "toB_px": 0.0}], "uncertaintyPx": 3}, {"page": 36, "openingId": "s2-p36-aux-o01", "spaceIds": ["s2-p36-aux-west-stair", "s2-p36-aux-corridor"], "endpointDiagnostics": [{"endpointPx": [1012, 755], "toA_px": 0.0, "toB_px": 0.0}, {"endpointPx": [1113, 758], "toA_px": 0.0, "toB_px": 0.0}], "uncertaintyPx": 3}, {"page": 36, "openingId": "s2-p36-aux-o02", "spaceIds": ["s2-p36-aux-room1", "s2-p36-aux-corridor"], "endpointDiagnostics": [{"endpointPx": [1208, 761], "toA_px": 0.03997953571523025, "toB_px": 0.03997953571523025}, {"endpointPx": [1234, 762], "toA_px": 0.12793451428873676, "toB_px": 0.12793451428873676}], "uncertaintyPx": 3}, {"page": 36, "openingId": "s2-p36-aux-o03", "spaceIds": ["s2-p36-aux-room2", "s2-p36-aux-corridor"], "endpointDiagnostics": [{"endpointPx": [1331, 764], "toA_px": 0.21422500151660062, "toB_px": 0.21422500151660062}, {"endpointPx": [1358, 765], "toA_px": 0.14281666767773374, "toB_px": 0.14281666767773374}], "uncertaintyPx": 3}, {"page": 36, "openingId": "s2-p36-aux-o04", "spaceIds": ["s2-p36-aux-room3", "s2-p36-aux-corridor"], "endpointDiagnostics": [{"endpointPx": [1455, 768], "toA_px": 0.06448258802191612, "toB_px": 0.06448258802191612}, {"endpointPx": [1483, 769], "toA_px": 0.16120647005479027, "toB_px": 0.16120647005479027}], "uncertaintyPx": 3}, {"page": 36, "openingId": "s2-p36-aux-o05", "spaceIds": ["s2-p36-aux-room4", "s2-p36-aux-corridor"], "endpointDiagnostics": [{"endpointPx": [1577, 772], "toA_px": 0.12896517604383223, "toB_px": 0.12896517604383223}, {"endpointPx": [1602, 773], "toA_px": 0.32241294010958055, "toB_px": 0.32241294010958055}], "uncertaintyPx": 3}, {"page": 36, "openingId": "s2-p36-aux-o06", "spaceIds": ["s2-p36-aux-east-stair", "s2-p36-aux-corridor"], "endpointDiagnostics": [{"endpointPx": [1612, 773], "toA_px": 0.0, "toB_px": 0.0}, {"endpointPx": [1729, 776], "toA_px": 0.0, "toB_px": 0.0}], "uncertaintyPx": 3}, {"page": 37, "openingId": "s2-p37-aux-o01", "spaceIds": ["s2-p37-aux-west-stair", "s2-p37-aux-room1"], "endpointDiagnostics": [{"endpointPx": [1108, 765], "toA_px": 0.5359480908475056, "toB_px": 0.5359480908475056}, {"endpointPx": [1106, 810], "toA_px": 0.34105787599386717, "toB_px": 0.34105787599386717}], "uncertaintyPx": 3}, {"page": 37, "openingId": "s2-p37-aux-o02", "spaceIds": ["s2-p37-aux-room1", "s2-p37-aux-room2"], "endpointDiagnostics": [{"endpointPx": [1492, 600], "toA_px": 0.5428146618705313, "toB_px": 0.5428146618705313}, {"endpointPx": [1491, 622], "toA_px": 0.9512692589216242, "toB_px": 0.9512692589216242}], "uncertaintyPx": 3}, {"page": 37, "openingId": "s2-p37-aux-o03", "spaceIds": ["s2-p37-aux-room1", "s2-p37-aux-corridor"], "endpointDiagnostics": [{"endpointPx": [1488, 778], "toA_px": 0.29983347209374633, "toB_px": 0.29983347209374633}, {"endpointPx": [1486, 821], "toA_px": 0.26651864186110785, "toB_px": 0.26651864186110785}], "uncertaintyPx": 3}, {"page": 37, "openingId": "s2-p37-aux-o04", "spaceIds": ["s2-p37-aux-room2", "s2-p37-aux-corridor"], "endpointDiagnostics": [{"endpointPx": [1577, 772], "toA_px": 0.12896517604383223, "toB_px": 0.12896517604383223}, {"endpointPx": [1602, 773], "toA_px": 0.32241294010958055, "toB_px": 0.32241294010958055}], "uncertaintyPx": 3}, {"page": 37, "openingId": "s2-p37-aux-o05", "spaceIds": ["s2-p37-aux-east-stair", "s2-p37-aux-corridor"], "endpointDiagnostics": [{"endpointPx": [1612, 773], "toA_px": 0.0, "toB_px": 0.0}, {"endpointPx": [1729, 776], "toA_px": 0.0, "toB_px": 0.0}], "uncertaintyPx": 3}, {"page": 38, "openingId": "s2-p38-aux-o01", "spaceIds": ["s2-p38-aux-west-stair", "s2-p38-aux-room1"], "endpointDiagnostics": [{"endpointPx": [1110, 763], "toA_px": 0.5359480908475056, "toB_px": 0.5359480908475056}, {"endpointPx": [1108, 808], "toA_px": 0.34105787599386717, "toB_px": 0.34105787599386717}], "uncertaintyPx": 3}, {"page": 38, "openingId": "s2-p38-aux-o02", "spaceIds": ["s2-p38-aux-room1", "s2-p38-aux-room2"], "endpointDiagnostics": [{"endpointPx": [1494, 598], "toA_px": 0.5428146618705313, "toB_px": 0.5428146618705313}, {"endpointPx": [1493, 620], "toA_px": 0.9512692589216242, "toB_px": 0.9512692589216242}], "uncertaintyPx": 3}, {"page": 38, "openingId": "s2-p38-aux-o03", "spaceIds": ["s2-p38-aux-room1", "s2-p38-aux-corridor"], "endpointDiagnostics": [{"endpointPx": [1490, 776], "toA_px": 0.29983347209374633, "toB_px": 0.29983347209374633}, {"endpointPx": [1488, 819], "toA_px": 0.26651864186110785, "toB_px": 0.26651864186110785}], "uncertaintyPx": 3}, {"page": 38, "openingId": "s2-p38-aux-o04", "spaceIds": ["s2-p38-aux-room2", "s2-p38-aux-corridor"], "endpointDiagnostics": [{"endpointPx": [1579, 770], "toA_px": 0.12896517604383223, "toB_px": 0.12896517604383223}, {"endpointPx": [1604, 771], "toA_px": 0.32241294010958055, "toB_px": 0.32241294010958055}], "uncertaintyPx": 3}, {"page": 38, "openingId": "s2-p38-aux-o05", "spaceIds": ["s2-p38-aux-east-stair", "s2-p38-aux-corridor"], "endpointDiagnostics": [{"endpointPx": [1614, 771], "toA_px": 0.0, "toB_px": 0.0}, {"endpointPx": [1731, 774], "toA_px": 0.0, "toB_px": 0.0}], "uncertaintyPx": 3}], "connections": [], "matchingCandidates": [{"key": "west", "supportingPages": [34, 35], "sourceCentersPx": {"34": [1066.0, 675.0], "35": [1066.0, 675.0]}, "normalizedCentersM": {"lo": [1.800507175902782, 3.816407049563265], "hi": [1.800507175902782, 3.816407049563265]}, "displacementM": {"x": 0.0, "y": 0.0}, "confirmation": false, "navigationLink": false, "status": "candidate_requires_geometry_review"}, {"key": "north_east", "supportingPages": [34, 35], "sourceCentersPx": {"34": [1674.5, 689.0], "35": [1674.5, 689.0]}, "normalizedCentersM": {"lo": [23.868499650066802, 3.634589396569746], "hi": [23.868499650066802, 3.634589396569746]}, "displacementM": {"x": 0.0, "y": 0.0}, "confirmation": false, "navigationLink": false, "status": "candidate_requires_geometry_review"}, {"key": "west", "supportingPages": [35, 36], "sourceCentersPx": {"35": [1066.0, 675.0], "36": [1066.0, 675.0]}, "normalizedCentersM": {"lo": [1.800507175902782, 3.816407049563265], "hi": [1.800507175902782, 3.816407049563265]}, "displacementM": {"x": 0.0, "y": 0.0}, "confirmation": false, "navigationLink": false, "status": "candidate_requires_geometry_review"}, {"key": "north_east", "supportingPages": [35, 36], "sourceCentersPx": {"35": [1674.5, 689.0], "36": [1674.5, 689.0]}, "normalizedCentersM": {"lo": [23.868499650066802, 3.634589396569746], "hi": [23.868499650066802, 3.634589396569746]}, "displacementM": {"x": 0.0, "y": 0.0}, "confirmation": false, "navigationLink": false, "status": "candidate_requires_geometry_review"}, {"key": "west", "supportingPages": [36, 37], "sourceCentersPx": {"36": [1066.0, 675.0], "37": [1066.0, 675.0]}, "normalizedCentersM": {"lo": [1.800507175902782, 3.816407049563265], "hi": [1.800507175902782, 3.816407049563265]}, "displacementM": {"x": 0.0, "y": 0.0}, "confirmation": false, "navigationLink": false, "status": "candidate_requires_geometry_review"}, {"key": "north_east", "supportingPages": [36, 37], "sourceCentersPx": {"36": [1674.5, 689.0], "37": [1674.5, 689.0]}, "normalizedCentersM": {"lo": [23.868499650066802, 3.634589396569746], "hi": [23.868499650066802, 3.634589396569746]}, "displacementM": {"x": 0.0, "y": 0.0}, "confirmation": false, "navigationLink": false, "status": "candidate_requires_geometry_review"}, {"key": "west", "supportingPages": [37, 38], "sourceCentersPx": {"37": [1066.0, 675.0], "38": [1068.0, 673.0]}, "normalizedCentersM": {"lo": [1.800507175902782, 3.816407049563265], "hi": [1.800507175902782, 3.816407049563265]}, "displacementM": {"x": 0.0, "y": 0.0}, "confirmation": false, "navigationLink": false, "status": "candidate_requires_geometry_review"}, {"key": "north_east", "supportingPages": [37, 38], "sourceCentersPx": {"37": [1674.5, 689.0], "38": [1676.5, 687.0]}, "normalizedCentersM": {"lo": [23.868499650066802, 3.634589396569746], "hi": [23.868499650066802, 3.634589396569746]}, "displacementM": {"x": 0.0, "y": 0.0}, "confirmation": false, "navigationLink": false, "status": "candidate_requires_geometry_review"}], "limitations": ["仅北翼阶段稿，不含南侧弧形/斜翼。", "卫浴及设备细部待核，未纳入导航。", "无已确认的跨楼层导航连接。", "源平面图读数不是现场实测真值，几何未经审核接受。"]};
+const IMG_BASE = {"tmp/pdf_scheme2_renders/originals/p34.jpg": "../../pdf_scheme2_renders/originals/p34.jpg", "tmp/pdf_scheme2_renders/originals/p35.jpg": "../../pdf_scheme2_renders/originals/p35.jpg", "tmp/pdf_scheme2_renders/originals/p36.jpg": "../../pdf_scheme2_renders/originals/p36.jpg", "tmp/pdf_scheme2_renders/originals/p37.jpg": "../../pdf_scheme2_renders/originals/p37.jpg", "tmp/pdf_scheme2_renders/originals/p38.jpg": "../../pdf_scheme2_renders/originals/p38.jpg"};
+const SVG_NS = "http://www.w3.org/2000/svg";
+const W = 1440, H = 900;
+let floorIdx = 0, selected = null, view = {scale: 1, tx: 0, ty: 0};
+const ROLE_NAMES = {stair_zone: "楼梯分区", open_circulation: "通道", room: "待核分区"};
+const STATUS_NAMES = {"partial_draft_not_integrated": "阶段稿，未并入正式地图", draft: "草稿", partial: "部分完成", verified: "已核实"};
+const CAMPUS_NAMES = {unresolved: "在现状总图中的位置待核", partial: "部分区域已映射", unmapped: "尚未映射", mapped: "已映射"};
+const KIND_NAMES = {door_observation: "候选门段", open_zoning: "开敞分区（候选）"};
+
+function el(tag, attrs, parent) {
+  const n = document.createElementNS(SVG_NS, tag);
+  for (const k in attrs) n.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(n);
+  return n;
+}
+function floorName(level) { return level === 5 ? "五层" : level + "层"; }
+function statusName(v) { return STATUS_NAMES[v] || "状态未注明"; }
+function campusName(v) { return CAMPUS_NAMES[v] || "映射状态未注明"; }
+function kindName(v) { return KIND_NAMES[v] || "开洞（候选）"; }
+function pts(poly) { return poly.map(p => p[0] + "," + p[1]).join(" "); }
+
+function roleLabels(spaces) {
+  const used = {}, out = {};
+  spaces.forEach(sp => {
+    const base = sp.sourceLabel || (sp.id.endsWith('west-stair')?'西侧楼梯':sp.id.endsWith('east-stair')?'东侧楼梯':ROLE_NAMES[sp.geometryRole] || "待核分区");
+    used[base] = (used[base] || 0) + 1;
+    out[sp.id] = used[base] > 1 ? base + " " + used[base] : base;
+  });
+  return out;
+}
+
+function buildFloors() {
+  const floorBar = document.getElementById("floorBar");
+  floorBar.textContent = "";
+  DATA.floors.forEach((f, i) => {
+    const b = document.createElement("button");
+    b.className = "flBtn";
+    b.dataset.idx = String(i);
+    b.dataset.level = String(f.level);
+    b.textContent = floorName(f.level) + "（第 " + f.page + " 页）";
+    b.addEventListener("click", () => { floorIdx = i; selected = null; draw(); });
+    floorBar.appendChild(b);
+  });
+}
+
+function draw() {
+  const f = DATA.floors[floorIdx];
+  document.querySelectorAll("#floorBar .flBtn").forEach(b => b.classList.toggle("active", +b.dataset.idx === floorIdx));
+  ["roomG", "openG", "stairG", "excludedG"].forEach(id => document.getElementById(id).textContent = "");
+  const exG = document.getElementById("excludedG");
+  (f.excludedRegions || []).forEach(r => {
+    const p = el("path", {d: "M" + pts(r.polygonPx) + " Z", fill: "url(#hatch)", stroke: "#888", "stroke-dasharray": "4 3", "pointer-events": "none"}, exG);
+    el("title", {}, p).textContent = (r.label || "排除区域") + "（不导航）";
+    const xs=r.polygonPx.map(p=>p[0]),ys=r.polygonPx.map(p=>p[1]);
+    el('text',{x:(Math.min(...xs)+Math.max(...xs))/2,y:(Math.min(...ys)+Math.max(...ys))/2,'text-anchor':'middle',fill:'#d8dce4','font-size':10,'pointer-events':'none'},exG).textContent='卫浴详见细部';
+  });
+  const spaces = f.spaces || [];
+  const eff = roleLabels(spaces);
+  const roomG = document.getElementById("roomG");
+  spaces.forEach(sp => {
+    const x = sp.labelPointPx ? sp.labelPointPx[0] : (sp.bboxPx[0] + sp.bboxPx[2]) / 2;
+    const y = sp.labelPointPx ? sp.labelPointPx[1] : (sp.bboxPx[1] + sp.bboxPx[3]) / 2;
+    const p = el("path", {d: "M" + pts(sp.polygonPx) + " Z", "class": "room", "data-space": sp.id, "data-role": sp.geometryRole, tabindex: "0", role: "button", "aria-label": eff[sp.id]}, roomG);
+    el("title", {}, p).textContent = eff[sp.id];
+    p.addEventListener("click", () => select(sp.id));
+    p.addEventListener("keydown", onSpaceActivate);
+    const t = el("text", {x: x, y: y+(sp.geometryRole==='stair_zone'?20:0), "text-anchor": "middle", "font-size": 12, "pointer-events": "none"}, roomG);
+    t.textContent = eff[sp.id];
+  });
+  const openG = document.getElementById("openG");
+  (f.openings || []).forEach(o => {
+    const zoned = o.openingKind === "open_zoning";
+    const line = el("line", {x1: o.linePx[0][0], y1: o.linePx[0][1], x2: o.linePx[1][0], y2: o.linePx[1][1], "class": zoned ? "active" : "inactive", "stroke-dasharray": zoned ? "6 4" : "none", "stroke-width": 4, "stroke-linecap": "round", "pointer-events": "none"}, openG);
+    el("title", {}, line).textContent = kindName(o.openingKind);
+  });
+  const stairG = document.getElementById("stairG");
+  (f.stairSites || []).forEach(s => {
+    const c = el("circle", {cx: s.pointPx[0], cy: s.pointPx[1], r: 7, "pointer-events": "none"}, stairG);
+    el("title", {}, c).textContent = "楼梯候补位置（未确认）";
+  });
+  if (selected && !spaces.some(s => s.id === selected)) selected = null;
+  renderRooms(spaces, eff);
+  paintSel();
+  showDetail(f);
+  fit();
+  loadImage(f);
+}
+
+function renderRooms(spaces, eff) {
+  const list = document.getElementById("roomList");
+  list.textContent = "";
+  spaces.forEach(sp => {
+    const b = document.createElement("button");
+    b.dataset.space = sp.id;
+    b.textContent = eff[sp.id];
+    b.addEventListener("click", () => select(sp.id));
+    list.appendChild(b);
+  });
+}
+function select(id) { selected = id; paintSel(); showDetail(DATA.floors[floorIdx]); }
+function onSpaceActivate(e) {
+  if (e.key !== "Enter" && e.key !== " ") return;
+  if (!e.target || !e.target.dataset || !e.target.dataset.space) return;
+  e.preventDefault();
+  select(e.target.dataset.space);
+}
+function paintSel() {
+  document.querySelectorAll("#roomG path.room").forEach(p => p.classList.toggle("sel", p.dataset.space === selected));
+  document.querySelectorAll("#roomList button").forEach(b => b.classList.toggle("active", b.dataset.space === selected));
+}
+function kv(label, val) {
+  const d = document.createElement("div");
+  const s = document.createElement("span");
+  s.className = "kv";
+  s.textContent = label + "：";
+  d.appendChild(s);
+  d.appendChild(document.createTextNode(val));
+  return d;
+}
+function showDetail(f) {
+  const box = document.getElementById("detail");
+  box.textContent = "";
+  box.appendChild(kv("楼层", floorName(f.level) + "（第 " + f.page + " 页）"));
+  box.appendChild(kv("图纸来源", "辅助楼第 " + f.level + " 层平面"));
+  box.appendChild(kv("阶段状态", statusName(DATA.status)));
+  box.appendChild(kv("校区映射", campusName(DATA.campusMappingStatus)));
+  const sp = (f.spaces || []).find(s => s.id === selected);
+  const unresolved = ["南侧圆厅和斜翼尚未转录，本页只展示北翼。","卫浴细部已有候选线稿，仍需现场核对；连廊、外门只作来源观察，不加入导航。","楼梯跨层关系、现状楼名与位置、各层标高仍待确认。"];
+  const pending=document.createElement('details');const summary=document.createElement('summary');summary.textContent='本层待核事项';pending.appendChild(summary);
+  unresolved.forEach(text=>{const row=document.createElement('p');row.textContent=text;pending.appendChild(row);});box.appendChild(pending);
+  if (!sp) {
+    const p = document.createElement("p");
+    p.textContent = "点选房间可查看详情；空间名称均为待现场核实。";
+    box.appendChild(p);
+    if (unresolved.length) {
+      const d = document.createElement("div"); d.className = "warn";
+      d.textContent = "本层尚有 " + unresolved.length + " 处待核实事项。";
+      box.appendChild(d);
+    }
+    return;
+  }
+  const h = document.createElement("h3");
+  h.textContent = roleLabels(f.spaces)[sp.id];
+  box.appendChild(h);
+  if (sp.sourceLabel) box.appendChild(kv("来源标注", sp.sourceLabel));
+  box.appendChild(kv("现状名称", "待现场核实"));
+  box.appendChild(kv("几何角色", ROLE_NAMES[sp.geometryRole] || "待核分区"));
+  const area = sp.candidateAreaM2 != null ? sp.candidateAreaM2.toFixed(1) + " 平方米" : "未估算";
+  box.appendChild(kv("候选面积", area));
+  const est = document.createElement("div"); est.className = "warn";
+  est.textContent = "面积为来源中心线估算，非实测；位置不确定性约 " + (sp.uncertaintyPx != null ? sp.uncertaintyPx : "未知") + " 像素。";
+  box.appendChild(est);
+  const nb = (f.adjacency && f.adjacency[sp.id]) || [];
+  const nh = document.createElement("div"); nh.textContent = "同层相邻区域："; box.appendChild(nh);
+  if (!nb.length) {
+    box.appendChild(document.createTextNode("无记录"));
+  } else {
+    const wrap = document.createElement("div"); wrap.className = "neighbors";
+    nb.forEach(id => {
+      const t = (f.spaces || []).find(s => s.id === id);
+      const b = document.createElement("button");
+      b.dataset.neighbor = id;
+      b.textContent = t ? roleLabels(f.spaces)[id] : "待核分区";
+      b.addEventListener("click", () => select(id));
+      wrap.appendChild(b);
+    });
+    box.appendChild(wrap);
+  }
+  if (unresolved.length) {
+    const d = document.createElement("div"); d.className = "warn";
+    d.textContent = "本层尚有 " + unresolved.length + " 处待核实事项。";
+    box.appendChild(d);
+  }
+}
+
+function applyView() {
+  document.getElementById("content").setAttribute("transform", "translate(" + view.tx + "," + view.ty + ") scale(" + view.scale + ")");
+}
+function fit() {
+  const f = DATA.floors[floorIdx];
+  let bb = [Infinity, Infinity, -Infinity, -Infinity];
+  (f.spaces || []).forEach(s => {
+    bb = [Math.min(bb[0], s.bboxPx[0]), Math.min(bb[1], s.bboxPx[1]), Math.max(bb[2], s.bboxPx[2]), Math.max(bb[3], s.bboxPx[3])];
+  });
+  if (!isFinite(bb[0])) bb = [0, 0, W, H];
+  const w = Math.max(1, bb[2] - bb[0]), h = Math.max(1, bb[3] - bb[1]);
+  const sc = Math.min(W / w, H / h) * 0.82;
+  view = {scale: sc, tx: (W - (bb[0] + bb[2]) * sc) / 2, ty: (H - (bb[1] + bb[3]) * sc) / 2};
+  applyView();
+}
+function zoomAt(k, cx, cy) {
+  const ns = Math.min(40, Math.max(0.05, view.scale * k));
+  view.tx = cx - (cx - view.tx) * (ns / view.scale);
+  view.ty = cy - (cy - view.ty) * (ns / view.scale);
+  view.scale = ns;
+  applyView();
+}
+function clientToSvg(e) {
+  const svg = document.getElementById("svg");
+  const m = svg.getScreenCTM();
+  return m ? new DOMPoint(e.clientX, e.clientY).matrixTransform(m.inverse()) : {x: W / 2, y: H / 2};
+}
+function loadImage(f) {
+  const img = document.getElementById("sourceImage");
+  document.getElementById("svg").classList.toggle('with-source',document.getElementById("ckImg").checked);
+  if (!document.getElementById("ckImg").checked) { img.style.display = "none"; return; }
+  const rel = IMG_BASE[f.image] || f.image;
+  if (img.getAttribute("href") !== rel) {
+    img.setAttribute("href", rel);
+    img.setAttribute("width", f.imageSize ? f.imageSize[0] : W);
+    img.setAttribute("height", f.imageSize ? f.imageSize[1] : H);
+  }
+  img.style.display = "";
+}
+
+function init() {
+  const svg = document.getElementById("svg");
+  svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+  const defs = el("defs", {}, svg);
+  const pat = el("pattern", {id: "hatch", width: 6, height: 6, patternUnits: "userSpaceOnUse"}, defs);
+  el("line", {x1: 0, y1: 0, x2: 6, y2: 6, stroke: "#999", "stroke-width": 1}, pat);
+  buildFloors();
+  document.getElementById("ckImg").addEventListener("change", () => loadImage(DATA.floors[floorIdx]));
+  document.getElementById("zin").addEventListener("click", () => zoomAt(1.2, W / 2, H / 2));
+  document.getElementById("zout").addEventListener("click", () => zoomAt(1 / 1.2, W / 2, H / 2));
+  document.getElementById("fit").addEventListener("click", fit);
+  svg.addEventListener("wheel", (e) => {
+    e.preventDefault();
+    const p = clientToSvg(e);
+    zoomAt(e.deltaY < 0 ? 1.1 : 0.9, p.x, p.y);
+  }, {passive: false});
+  let drag = null;
+  svg.addEventListener("pointerdown", (e) => {
+    if (e.button !== 0) return;
+    drag = {x: e.clientX, y: e.clientY, tx: view.tx, ty: view.ty, moved: false, id: e.pointerId};
+  });
+  svg.addEventListener("pointermove", (e) => {
+    if (!drag) return;
+    const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+    if (!drag.moved && Math.hypot(dx, dy) < 5) return;
+    if (!drag.moved) { drag.moved = true; try { svg.setPointerCapture(drag.id); } catch (_) {} }
+    const m = svg.getScreenCTM();
+    const s = m ? Math.hypot(m.a, m.b) || 1 : 1;
+    view.tx = drag.tx + dx / s;
+    view.ty = drag.ty + dy / s;
+    applyView();
+  });
+  const endDrag = () => {
+    if (drag && drag.moved) {
+      const block = (ev) => { ev.stopPropagation(); ev.preventDefault(); svg.removeEventListener("click", block, true); };
+      svg.addEventListener("click", block, true);
+    }
+    drag = null;
+  };
+  svg.addEventListener("pointerup", endDrag);
+  svg.addEventListener("pointercancel", endDrag);
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") { selected = null; paintSel(); showDetail(DATA.floors[floorIdx]); }
+  });
+  draw();
+}
+document.addEventListener("DOMContentLoaded", init);
+</script>
+<script>const DETAIL_DATA={"schemaVersion": "auxiliary-north-detail-observations/1", "reviewMethod": "Supervisor inspected p34–38 enlarged originals separately on 2026-11-29; DS receives these readings, not invented source observations.", "limitations": ["仅来源图细部证据，非现状确认。", "定位框允许重叠，不是空间分区，不计算面积或创建邻接。", "保留北翼27分区阶段包，卫浴尚未加入导航。", "南侧圆厅和斜翼不在范围内。"], "pages": [{"page": 34, "level": 1, "image": "tmp/pdf_scheme2_renders/originals/p34.jpg", "imageSha256": "8308b7d7d239fa9fde8b7ce9448d78c484876d42772a5717620ecdf72116011a", "imageSize": [3309, 2339], "features": [{"id": "aux-p34-sanitary-west", "title": "西组卫浴（图示）", "category": "sanitary_group", "bboxPx": [1730, 590, 1836, 780], "linePx": null, "observation": "可见三格便器隔间及洗手设施；无明确男女文字，不推断现状用途。", "sourceLabel": null, "name": null, "kind": null, "navigable": false, "externalTarget": null, "status": "source_observation_not_site_verified", "uncertaintyPx": 3, "geometryMeaning": "bbox is evidence extent, NOT space polygon; overlapping extents are intentional", "evidenceCrop": ".work/ds_loop/auxiliary_detail/p34_sanitary-west.png", "evidenceCropSha256": "bb2511889e06deefa98b9985689b644981bb646a42368eb9e43e3201089f6ba7"}, {"id": "aux-p34-sanitary-east", "title": "东组卫浴（图示）", "category": "sanitary_group", "bboxPx": [1776, 590, 1916, 782], "linePx": null, "observation": "可见五格便器隔间及洗手设施；范围框只定位图示，不代表房间边界。", "sourceLabel": null, "name": null, "kind": null, "navigable": false, "externalTarget": null, "status": "source_observation_not_site_verified", "uncertaintyPx": 3, "geometryMeaning": "bbox is evidence extent, NOT space polygon; overlapping extents are intentional", "evidenceCrop": ".work/ds_loop/auxiliary_detail/p34_sanitary-east.png", "evidenceCropSha256": "d4b8a07f4b38013e1015a3e5e55c877ce83641123d3c2455a09b11ebb444666c"}, {"id": "aux-p34-shaft-west", "title": "西组方框交叉符号", "category": "shaft_symbol", "bboxPx": [1809, 687, 1830, 711], "linePx": null, "observation": "交叉方框符号，疑似井道；具体设备、用途与可进入性待核。", "sourceLabel": null, "name": null, "kind": null, "navigable": false, "externalTarget": null, "status": "source_observation_not_site_verified", "uncertaintyPx": 3, "geometryMeaning": "bbox is evidence extent, NOT space polygon; overlapping extents are intentional", "evidenceCrop": ".work/ds_loop/auxiliary_detail/p34_shaft-west.png", "evidenceCropSha256": "1ec62bb9f59c2ae420ff9e8c026f3fd24ef2ce106e0ae92029fb54ecbb8f49ad"}, {"id": "aux-p34-shaft-east", "title": "东组方框交叉符号", "category": "shaft_symbol", "bboxPx": [1831, 600, 1853, 625], "linePx": null, "observation": "交叉方框符号，疑似井道；不能当作电梯或导航节点。", "sourceLabel": null, "name": null, "kind": null, "navigable": false, "externalTarget": null, "status": "source_observation_not_site_verified", "uncertaintyPx": 3, "geometryMeaning": "bbox is evidence extent, NOT space polygon; overlapping extents are intentional", "evidenceCrop": ".work/ds_loop/auxiliary_detail/p34_shaft-east.png", "evidenceCropSha256": "251a9c7339bcdb5658bfce5b55809dc005509d7d8d6f8cfd36580b6642c783ac"}, {"id": "aux-p34-cabinet-west", "title": "南侧西柜体符号", "category": "cabinet_symbol", "bboxPx": [1820, 750, 1868, 788], "linePx": null, "observation": "双折线柜门符号；不作为可进入的普通房间。", "sourceLabel": null, "name": null, "kind": null, "navigable": false, "externalTarget": null, "status": "source_observation_not_site_verified", "uncertaintyPx": 3, "geometryMeaning": "bbox is evidence extent, NOT space polygon; overlapping extents are intentional", "evidenceCrop": ".work/ds_loop/auxiliary_detail/p34_cabinet-west.png", "evidenceCropSha256": "e91fc7aeea27d63bb859210585d02ee97fb8405b7a5307a1a863165af1cd4717"}, {"id": "aux-p34-cabinet-east", "title": "南侧东柜体符号", "category": "cabinet_symbol", "bboxPx": [1864, 752, 1914, 790], "linePx": null, "observation": "双折线柜门符号；设备类型和现状用途未知。", "sourceLabel": null, "name": null, "kind": null, "navigable": false, "externalTarget": null, "status": "source_observation_not_site_verified", "uncertaintyPx": 3, "geometryMeaning": "bbox is evidence extent, NOT space polygon; overlapping extents are intentional", "evidenceCrop": ".work/ds_loop/auxiliary_detail/p34_cabinet-east.png", "evidenceCropSha256": "49e5615c76f0a0266dc01e02ccf7c135ec3f3d5c4907951ae685a1d52681be87"}, {"id": "aux-p34-sanitary-west-door", "title": "西组卫浴门扇", "category": "door_leaf", "bboxPx": [1745, 742, 1781, 781], "linePx": [[1750, 777], [1775, 778]], "observation": "可见单扇门弧；仅记录图示门段，未向导航图添加连接。", "sourceLabel": null, "name": null, "kind": null, "navigable": false, "externalTarget": null, "status": "source_observation_not_site_verified", "uncertaintyPx": 3, "geometryMeaning": "bbox is evidence extent, NOT space polygon; overlapping extents are intentional", "evidenceCrop": ".work/ds_loop/auxiliary_detail/p34_sanitary-west-door.png", "evidenceCropSha256": "a21d21adca648fdb3ab17585157c7072700033fde15716de6293e323d110721b"}, {"id": "aux-p34-sanitary-east-door", "title": "东组卫浴门扇", "category": "door_leaf", "bboxPx": [1786, 743, 1826, 783], "linePx": [[1793, 778], [1820, 779]], "observation": "可见单扇门弧；端点为约±3像素读数，不是净门宽。", "sourceLabel": null, "name": null, "kind": null, "navigable": false, "externalTarget": null, "status": "source_observation_not_site_verified", "uncertaintyPx": 3, "geometryMeaning": "bbox is evidence extent, NOT space polygon; overlapping extents are intentional", "evidenceCrop": ".work/ds_loop/auxiliary_detail/p34_sanitary-east-door.png", "evidenceCropSha256": "5325bbbf26325eecfcb19fdb5fd04d02a9711df7f931bf00748ca0cd46549a1a"}, {"id": "aux-p34-west-access", "title": "一层南向入口门扇", "category": "exterior_door_leaf", "bboxPx": [1038, 784, 1103, 837], "linePx": [[1049, 814], [1090, 815]], "observation": "西侧楼梯南端可见双扇门及外部台阶；不套用二、三层西向连廊门。", "sourceLabel": null, "name": null, "kind": null, "navigable": false, "externalTarget": null, "status": "source_observation_not_site_verified", "uncertaintyPx": 3, "geometryMeaning": "bbox is evidence extent, NOT space polygon; overlapping extents are intentional", "evidenceCrop": ".work/ds_loop/auxiliary_detail/p34_west-access.png", "evidenceCropSha256": "aaf9944c01ced453e5a6edccc63d45a029b3ec59153411dcbf5781f85c7532b0"}, {"id": "aux-p34-east-access", "title": "一层东端门扇", "category": "exterior_door_leaf", "bboxPx": [1875, 793, 1921, 842], "linePx": [[1909, 804], [1909, 830]], "observation": "东端可见门扇弧；门外去向未确认，外部目标保持空。", "sourceLabel": null, "name": null, "kind": null, "navigable": false, "externalTarget": null, "status": "source_observation_not_site_verified", "uncertaintyPx": 3, "geometryMeaning": "bbox is evidence extent, NOT space polygon; overlapping extents are intentional", "evidenceCrop": ".work/ds_loop/auxiliary_detail/p34_east-access.png", "evidenceCropSha256": "c359fdc1bf3037898f1a65da1d2ff83898848629c4f9f042ab5a69d6d400e189"}]}, {"page": 35, "level": 2, "image": "tmp/pdf_scheme2_renders/originals/p35.jpg", "imageSha256": "3413b4f64437f0c15ba8ad4fac4ce43b0cd0e6de29ae310dc0e2cca7bf3365d2", "imageSize": [3309, 2339], "features": [{"id": "aux-p35-sanitary-west", "title": "西组卫浴（图示）", "category": "sanitary_group", "bboxPx": [1730, 590, 1836, 780], "linePx": null, "observation": "可见三格便器隔间及洗手设施；无明确男女文字，不推断现状用途。", "sourceLabel": null, "name": null, "kind": null, "navigable": false, "externalTarget": null, "status": "source_observation_not_site_verified", "uncertaintyPx": 3, "geometryMeaning": "bbox is evidence extent, NOT space polygon; overlapping extents are intentional", "evidenceCrop": ".work/ds_loop/auxiliary_detail/p35_sanitary-west.png", "evidenceCropSha256": "12f5bd8e3f3ae1e93f7a6a780d2c6bb47aa487649c82e729f19c47157ea89e04"}, {"id": "aux-p35-sanitary-east", "title": "东组卫浴（图示）", "category": "sanitary_group", "bboxPx": [1776, 590, 1916, 782], "linePx": null, "observation": "可见五格便器隔间及洗手设施；范围框只定位图示，不代表房间边界。", "sourceLabel": null, "name": null, "kind": null, "navigable": false, "externalTarget": null, "status": "source_observation_not_site_verified", "uncertaintyPx": 3, "geometryMeaning": "bbox is evidence extent, NOT space polygon; overlapping extents are intentional", "evidenceCrop": ".work/ds_loop/auxiliary_detail/p35_sanitary-east.png", "evidenceCropSha256": "a49c6ae4ce7c5a5c48f45d6e84b80ee2a5a75a95a651b92b60cd4c65bccf1912"}, {"id": "aux-p35-shaft-west", "title": "西组方框交叉符号", "category": "shaft_symbol", "bboxPx": [1809, 687, 1830, 711], "linePx": null, "observation": "交叉方框符号，疑似井道；具体设备、用途与可进入性待核。", "sourceLabel": null, "name": null, "kind": null, "navigable": false, "externalTarget": null, "status": "source_observation_not_site_verified", "uncertaintyPx": 3, "geometryMeaning": "bbox is evidence extent, NOT space polygon; overlapping extents are intentional", "evidenceCrop": ".work/ds_loop/auxiliary_detail/p35_shaft-west.png", "evidenceCropSha256": "1ec62bb9f59c2ae420ff9e8c026f3fd24ef2ce106e0ae92029fb54ecbb8f49ad"}, {"id": "aux-p35-shaft-east", "title": "东组方框交叉符号", "category": "shaft_symbol", "bboxPx": [1831, 600, 1853, 625], "linePx": null, "observation": "交叉方框符号，疑似井道；不能当作电梯或导航节点。", "sourceLabel": null, "name": null, "kind": null, "navigable": false, "externalTarget": null, "status": "source_observation_not_site_verified", "uncertaintyPx": 3, "geometryMeaning": "bbox is evidence extent, NOT space polygon; overlapping extents are intentional", "evidenceCrop": ".work/ds_loop/auxiliary_detail/p35_shaft-east.png", "evidenceCropSha256": "251a9c7339bcdb5658bfce5b55809dc005509d7d8d6f8cfd36580b6642c783ac"}, {"id": "aux-p35-cabinet-west", "title": "南侧西柜体符号", "category": "cabinet_symbol", "bboxPx": [1820, 750, 1868, 788], "linePx": null, "observation": "双折线柜门符号；不作为可进入的普通房间。", "sourceLabel": null, "name": null, "kind": null, "navigable": false, "externalTarget": null, "status": "source_observation_not_site_verified", "uncertaintyPx": 3, "geometryMeaning": "bbox is evidence extent, NOT space polygon; overlapping extents are intentional", "evidenceCrop": ".work/ds_loop/auxiliary_detail/p35_cabinet-west.png", "evidenceCropSha256": "ab7335be65ba178bf3b03bdbcde049eaa237355c263e4943691fad771b1c604b"}, {"id": "aux-p35-cabinet-east", "title": "南侧东柜体符号", "category": "cabinet_symbol", "bboxPx": [1864, 752, 1914, 790], "linePx": null, "observation": "双折线柜门符号；设备类型和现状用途未知。", "sourceLabel": null, "name": null, "kind": null, "navigable": false, "externalTarget": null, "status": "source_observation_not_site_verified", "uncertaintyPx": 3, "geometryMeaning": "bbox is evidence extent, NOT space polygon; overlapping extents are intentional", "evidenceCrop": ".work/ds_loop/auxiliary_detail/p35_cabinet-east.png", "evidenceCropSha256": "3f6d35d832bacb53e50eafc104e8bb08c50f15edbea030aa66a011b19ef9caa4"}, {"id": "aux-p35-sanitary-west-door", "title": "西组卫浴门扇", "category": "door_leaf", "bboxPx": [1745, 742, 1781, 781], "linePx": [[1750, 777], [1775, 778]], "observation": "可见单扇门弧；仅记录图示门段，未向导航图添加连接。", "sourceLabel": null, "name": null, "kind": null, "navigable": false, "externalTarget": null, "status": "source_observation_not_site_verified", "uncertaintyPx": 3, "geometryMeaning": "bbox is evidence extent, NOT space polygon; overlapping extents are intentional", "evidenceCrop": ".work/ds_loop/auxiliary_detail/p35_sanitary-west-door.png", "evidenceCropSha256": "a21d21adca648fdb3ab17585157c7072700033fde15716de6293e323d110721b"}, {"id": "aux-p35-sanitary-east-door", "title": "东组卫浴门扇", "category": "door_leaf", "bboxPx": [1786, 743, 1826, 783], "linePx": [[1793, 778], [1820, 779]], "observation": "可见单扇门弧；端点为约±3像素读数，不是净门宽。", "sourceLabel": null, "name": null, "kind": null, "navigable": false, "externalTarget": null, "status": "source_observation_not_site_verified", "uncertaintyPx": 3, "geometryMeaning": "bbox is evidence extent, NOT space polygon; overlapping extents are intentional", "evidenceCrop": ".work/ds_loop/auxiliary_detail/p35_sanitary-east-door.png", "evidenceCropSha256": "5325bbbf26325eecfcb19fdb5fd04d02a9711df7f931bf00748ca0cd46549a1a"}, {"id": "aux-p35-west-access", "title": "西向连廊门扇", "category": "exterior_door_leaf", "bboxPx": [980, 746, 1023, 807], "linePx": [[1012, 757], [1010, 797]], "observation": "可见双扇门向西接连廊；不推断连廊另一端所属楼栋。", "sourceLabel": null, "name": null, "kind": null, "navigable": false, "externalTarget": null, "status": "source_observation_not_site_verified", "uncertaintyPx": 3, "geometryMeaning": "bbox is evidence extent, NOT space polygon; overlapping extents are intentional", "evidenceCrop": ".work/ds_loop/auxiliary_detail/p35_west-access.png", "evidenceCropSha256": "9ece386f68a142daa10e5550f1f9e13c676fa01cf9a99c79c239a10701a25069"}, {"id": "aux-p35-east-access", "title": "东端连续边界", "category": "continuous_wall", "bboxPx": [1897, 781, 1921, 843], "linePx": null, "observation": "对应一层东端门的位置为连续边界；未观察到同样的门扇。", "sourceLabel": null, "name": null, "kind": null, "navigable": false, "externalTarget": null, "status": "source_observation_not_site_verified", "uncertaintyPx": 3, "geometryMeaning": "bbox is evidence extent, NOT space polygon; overlapping extents are intentional", "evidenceCrop": ".work/ds_loop/auxiliary_detail/p35_east-access.png", "evidenceCropSha256": "d7ded57f27e86f225dc0e371a23cf358d468182ede6110aa56bb412915ed0f48"}]}, {"page": 36, "level": 3, "image": "tmp/pdf_scheme2_renders/originals/p36.jpg", "imageSha256": "daa6605f822766130b74ba489d4fb547c70db5a25ce6f4eecbd2555304dfb99b", "imageSize": [3309, 2339], "features": [{"id": "aux-p36-sanitary-west", "title": "西组卫浴（图示）", "category": "sanitary_group", "bboxPx": [1730, 590, 1836, 780], "linePx": null, "observation": "可见三格便器隔间及洗手设施；无明确男女文字，不推断现状用途。", "sourceLabel": null, "name": null, "kind": null, "navigable": false, "externalTarget": null, "status": "source_observation_not_site_verified", "uncertaintyPx": 3, "geometryMeaning": "bbox is evidence extent, NOT space polygon; overlapping extents are intentional", "evidenceCrop": ".work/ds_loop/auxiliary_detail/p36_sanitary-west.png", "evidenceCropSha256": "439ee4bfb0b4061e029cba3e3b9c0874e6360cdfee59c98fa548c04ddf12515b"}, {"id": "aux-p36-sanitary-east", "title": "东组卫浴（图示）", "category": "sanitary_group", "bboxPx": [1776, 590, 1916, 782], "linePx": null, "observation": "可见五格便器隔间及洗手设施；范围框只定位图示，不代表房间边界。", "sourceLabel": null, "name": null, "kind": null, "navigable": false, "externalTarget": null, "status": "source_observation_not_site_verified", "uncertaintyPx": 3, "geometryMeaning": "bbox is evidence extent, NOT space polygon; overlapping extents are intentional", "evidenceCrop": ".work/ds_loop/auxiliary_detail/p36_sanitary-east.png", "evidenceCropSha256": "27d9c01b63e2ea57b31b6505dff10a30aceec33688008622a27873e34b6fda41"}, {"id": "aux-p36-shaft-west", "title": "西组方框交叉符号", "category": "shaft_symbol", "bboxPx": [1809, 687, 1830, 711], "linePx": null, "observation": "交叉方框符号，疑似井道；具体设备、用途与可进入性待核。", "sourceLabel": null, "name": null, "kind": null, "navigable": false, "externalTarget": null, "status": "source_observation_not_site_verified", "uncertaintyPx": 3, "geometryMeaning": "bbox is evidence extent, NOT space polygon; overlapping extents are intentional", "evidenceCrop": ".work/ds_loop/auxiliary_detail/p36_shaft-west.png", "evidenceCropSha256": "1ec62bb9f59c2ae420ff9e8c026f3fd24ef2ce106e0ae92029fb54ecbb8f49ad"}, {"id": "aux-p36-shaft-east", "title": "东组方框交叉符号", "category": "shaft_symbol", "bboxPx": [1831, 600, 1853, 625], "linePx": null, "observation": "交叉方框符号，疑似井道；不能当作电梯或导航节点。", "sourceLabel": null, "name": null, "kind": null, "navigable": false, "externalTarget": null, "status": "source_observation_not_site_verified", "uncertaintyPx": 3, "geometryMeaning": "bbox is evidence extent, NOT space polygon; overlapping extents are intentional", "evidenceCrop": ".work/ds_loop/auxiliary_detail/p36_shaft-east.png", "evidenceCropSha256": "251a9c7339bcdb5658bfce5b55809dc005509d7d8d6f8cfd36580b6642c783ac"}, {"id": "aux-p36-cabinet-west", "title": "南侧西柜体符号", "category": "cabinet_symbol", "bboxPx": [1820, 750, 1868, 788], "linePx": null, "observation": "双折线柜门符号；不作为可进入的普通房间。", "sourceLabel": null, "name": null, "kind": null, "navigable": false, "externalTarget": null, "status": "source_observation_not_site_verified", "uncertaintyPx": 3, "geometryMeaning": "bbox is evidence extent, NOT space polygon; overlapping extents are intentional", "evidenceCrop": ".work/ds_loop/auxiliary_detail/p36_cabinet-west.png", "evidenceCropSha256": "ab7335be65ba178bf3b03bdbcde049eaa237355c263e4943691fad771b1c604b"}, {"id": "aux-p36-cabinet-east", "title": "南侧东柜体符号", "category": "cabinet_symbol", "bboxPx": [1864, 752, 1914, 790], "linePx": null, "observation": "双折线柜门符号；设备类型和现状用途未知。", "sourceLabel": null, "name": null, "kind": null, "navigable": false, "externalTarget": null, "status": "source_observation_not_site_verified", "uncertaintyPx": 3, "geometryMeaning": "bbox is evidence extent, NOT space polygon; overlapping extents are intentional", "evidenceCrop": ".work/ds_loop/auxiliary_detail/p36_cabinet-east.png", "evidenceCropSha256": "05217c1b693f38acae4dcd87ad7cb4d2b89649540af30c9f1a82f9774dd503e8"}, {"id": "aux-p36-sanitary-west-door", "title": "西组卫浴门扇", "category": "door_leaf", "bboxPx": [1745, 742, 1781, 781], "linePx": [[1750, 777], [1775, 778]], "observation": "可见单扇门弧；仅记录图示门段，未向导航图添加连接。", "sourceLabel": null, "name": null, "kind": null, "navigable": false, "externalTarget": null, "status": "source_observation_not_site_verified", "uncertaintyPx": 3, "geometryMeaning": "bbox is evidence extent, NOT space polygon; overlapping extents are intentional", "evidenceCrop": ".work/ds_loop/auxiliary_detail/p36_sanitary-west-door.png", "evidenceCropSha256": "a21d21adca648fdb3ab17585157c7072700033fde15716de6293e323d110721b"}, {"id": "aux-p36-sanitary-east-door", "title": "东组卫浴门扇", "category": "door_leaf", "bboxPx": [1786, 743, 1826, 783], "linePx": [[1793, 778], [1820, 779]], "observation": "可见单扇门弧；端点为约±3像素读数，不是净门宽。", "sourceLabel": null, "name": null, "kind": null, "navigable": false, "externalTarget": null, "status": "source_observation_not_site_verified", "uncertaintyPx": 3, "geometryMeaning": "bbox is evidence extent, NOT space polygon; overlapping extents are intentional", "evidenceCrop": ".work/ds_loop/auxiliary_detail/p36_sanitary-east-door.png", "evidenceCropSha256": "5325bbbf26325eecfcb19fdb5fd04d02a9711df7f931bf00748ca0cd46549a1a"}, {"id": "aux-p36-west-access", "title": "西向连廊门扇", "category": "exterior_door_leaf", "bboxPx": [980, 746, 1023, 807], "linePx": [[1012, 757], [1010, 797]], "observation": "可见双扇门向西接连廊；不推断连廊另一端所属楼栋。", "sourceLabel": null, "name": null, "kind": null, "navigable": false, "externalTarget": null, "status": "source_observation_not_site_verified", "uncertaintyPx": 3, "geometryMeaning": "bbox is evidence extent, NOT space polygon; overlapping extents are intentional", "evidenceCrop": ".work/ds_loop/auxiliary_detail/p36_west-access.png", "evidenceCropSha256": "06867d352ab90d6b97c39aa8c18ec5885b1f53ac33de4cc3f6586f5d29abb028"}, {"id": "aux-p36-east-access", "title": "东端连续边界", "category": "continuous_wall", "bboxPx": [1897, 781, 1921, 843], "linePx": null, "observation": "对应一层东端门的位置为连续边界；未观察到同样的门扇。", "sourceLabel": null, "name": null, "kind": null, "navigable": false, "externalTarget": null, "status": "source_observation_not_site_verified", "uncertaintyPx": 3, "geometryMeaning": "bbox is evidence extent, NOT space polygon; overlapping extents are intentional", "evidenceCrop": ".work/ds_loop/auxiliary_detail/p36_east-access.png", "evidenceCropSha256": "d8bc71b981db4e1fa2741a40aa4c29a8aab9624c8008f06f8ef2f32f7aeda46a"}]}, {"page": 37, "level": 4, "image": "tmp/pdf_scheme2_renders/originals/p37.jpg", "imageSha256": "de06ed8b33b4c2630941336c246dc827416f32ead638caf37c1da6163f87002e", "imageSize": [3309, 2339], "features": [{"id": "aux-p37-sanitary-west", "title": "西组卫浴（图示）", "category": "sanitary_group", "bboxPx": [1730, 590, 1836, 780], "linePx": null, "observation": "可见三格便器隔间及洗手设施；无明确男女文字，不推断现状用途。", "sourceLabel": null, "name": null, "kind": null, "navigable": false, "externalTarget": null, "status": "source_observation_not_site_verified", "uncertaintyPx": 3, "geometryMeaning": "bbox is evidence extent, NOT space polygon; overlapping extents are intentional", "evidenceCrop": ".work/ds_loop/auxiliary_detail/p37_sanitary-west.png", "evidenceCropSha256": "269079422e3fa3b5481d4dfda36d0729144efc7d5af7414a070a2126937b648f"}, {"id": "aux-p37-sanitary-east", "title": "东组卫浴（图示）", "category": "sanitary_group", "bboxPx": [1776, 590, 1916, 782], "linePx": null, "observation": "可见五格便器隔间及洗手设施；范围框只定位图示，不代表房间边界。", "sourceLabel": null, "name": null, "kind": null, "navigable": false, "externalTarget": null, "status": "source_observation_not_site_verified", "uncertaintyPx": 3, "geometryMeaning": "bbox is evidence extent, NOT space polygon; overlapping extents are intentional", "evidenceCrop": ".work/ds_loop/auxiliary_detail/p37_sanitary-east.png", "evidenceCropSha256": "a9261b4fd646a29b03e53c182db52d4ddb4eb23f61094ef03ce87ea478177811"}, {"id": "aux-p37-shaft-west", "title": "西组方框交叉符号", "category": "shaft_symbol", "bboxPx": [1809, 687, 1830, 711], "linePx": null, "observation": "交叉方框符号，疑似井道；具体设备、用途与可进入性待核。", "sourceLabel": null, "name": null, "kind": null, "navigable": false, "externalTarget": null, "status": "source_observation_not_site_verified", "uncertaintyPx": 3, "geometryMeaning": "bbox is evidence extent, NOT space polygon; overlapping extents are intentional", "evidenceCrop": ".work/ds_loop/auxiliary_detail/p37_shaft-west.png", "evidenceCropSha256": "1ec62bb9f59c2ae420ff9e8c026f3fd24ef2ce106e0ae92029fb54ecbb8f49ad"}, {"id": "aux-p37-shaft-east", "title": "东组方框交叉符号", "category": "shaft_symbol", "bboxPx": [1831, 600, 1853, 625], "linePx": null, "observation": "交叉方框符号，疑似井道；不能当作电梯或导航节点。", "sourceLabel": null, "name": null, "kind": null, "navigable": false, "externalTarget": null, "status": "source_observation_not_site_verified", "uncertaintyPx": 3, "geometryMeaning": "bbox is evidence extent, NOT space polygon; overlapping extents are intentional", "evidenceCrop": ".work/ds_loop/auxiliary_detail/p37_shaft-east.png", "evidenceCropSha256": "251a9c7339bcdb5658bfce5b55809dc005509d7d8d6f8cfd36580b6642c783ac"}, {"id": "aux-p37-cabinet-west", "title": "南侧西柜体符号", "category": "cabinet_symbol", "bboxPx": [1820, 750, 1868, 788], "linePx": null, "observation": "双折线柜门符号；不作为可进入的普通房间。", "sourceLabel": null, "name": null, "kind": null, "navigable": false, "externalTarget": null, "status": "source_observation_not_site_verified", "uncertaintyPx": 3, "geometryMeaning": "bbox is evidence extent, NOT space polygon; overlapping extents are intentional", "evidenceCrop": ".work/ds_loop/auxiliary_detail/p37_cabinet-west.png", "evidenceCropSha256": "ab7335be65ba178bf3b03bdbcde049eaa237355c263e4943691fad771b1c604b"}, {"id": "aux-p37-cabinet-east", "title": "南侧东柜体符号", "category": "cabinet_symbol", "bboxPx": [1864, 752, 1914, 790], "linePx": null, "observation": "双折线柜门符号；设备类型和现状用途未知。", "sourceLabel": null, "name": null, "kind": null, "navigable": false, "externalTarget": null, "status": "source_observation_not_site_verified", "uncertaintyPx": 3, "geometryMeaning": "bbox is evidence extent, NOT space polygon; overlapping extents are intentional", "evidenceCrop": ".work/ds_loop/auxiliary_detail/p37_cabinet-east.png", "evidenceCropSha256": "b0bfdb52bc6ebdfad5ddf565e84d36bc9ad84bfc5c373d3c5b456c6864a65493"}, {"id": "aux-p37-sanitary-west-door", "title": "西组卫浴门扇", "category": "door_leaf", "bboxPx": [1745, 742, 1781, 781], "linePx": [[1750, 777], [1775, 778]], "observation": "可见单扇门弧；仅记录图示门段，未向导航图添加连接。", "sourceLabel": null, "name": null, "kind": null, "navigable": false, "externalTarget": null, "status": "source_observation_not_site_verified", "uncertaintyPx": 3, "geometryMeaning": "bbox is evidence extent, NOT space polygon; overlapping extents are intentional", "evidenceCrop": ".work/ds_loop/auxiliary_detail/p37_sanitary-west-door.png", "evidenceCropSha256": "a21d21adca648fdb3ab17585157c7072700033fde15716de6293e323d110721b"}, {"id": "aux-p37-sanitary-east-door", "title": "东组卫浴门扇", "category": "door_leaf", "bboxPx": [1786, 743, 1826, 783], "linePx": [[1793, 778], [1820, 779]], "observation": "可见单扇门弧；端点为约±3像素读数，不是净门宽。", "sourceLabel": null, "name": null, "kind": null, "navigable": false, "externalTarget": null, "status": "source_observation_not_site_verified", "uncertaintyPx": 3, "geometryMeaning": "bbox is evidence extent, NOT space polygon; overlapping extents are intentional", "evidenceCrop": ".work/ds_loop/auxiliary_detail/p37_sanitary-east-door.png", "evidenceCropSha256": "5325bbbf26325eecfcb19fdb5fd04d02a9711df7f931bf00748ca0cd46549a1a"}, {"id": "aux-p37-west-access", "title": "四层连廊侧连续墙", "category": "continuous_wall", "bboxPx": [995, 746, 1022, 810], "linePx": null, "observation": "西侧画有外部连廊线，但楼内交界为连续墙，没有二、三层同样的门扇；不得建立连通。", "sourceLabel": null, "name": null, "kind": null, "navigable": false, "externalTarget": null, "status": "source_observation_not_site_verified", "uncertaintyPx": 3, "geometryMeaning": "bbox is evidence extent, NOT space polygon; overlapping extents are intentional", "evidenceCrop": ".work/ds_loop/auxiliary_detail/p37_west-access.png", "evidenceCropSha256": "0da51e4634d9a931886731eba43e6819afbd8998ab3a23cd80e6e14072b67afd"}, {"id": "aux-p37-east-access", "title": "东端连续边界", "category": "continuous_wall", "bboxPx": [1897, 781, 1921, 843], "linePx": null, "observation": "对应一层东端门的位置为连续边界；没有复制一层门段。", "sourceLabel": null, "name": null, "kind": null, "navigable": false, "externalTarget": null, "status": "source_observation_not_site_verified", "uncertaintyPx": 3, "geometryMeaning": "bbox is evidence extent, NOT space polygon; overlapping extents are intentional", "evidenceCrop": ".work/ds_loop/auxiliary_detail/p37_east-access.png", "evidenceCropSha256": "0c2731dbf65fe952b656db21d987c54cadd7cd822523ab631ab557d90922b82e"}]}, {"page": 38, "level": 5, "image": "tmp/pdf_scheme2_renders/originals/p38.jpg", "imageSha256": "32d80778f321e7cfef78df474bf6ebcd02db00eb703d9585e68ea8ec835880aa", "imageSize": [3309, 2339], "features": [{"id": "aux-p38-sanitary-west", "title": "西组卫浴（图示）", "category": "sanitary_group", "bboxPx": [1732, 588, 1838, 778], "linePx": null, "observation": "可见三格便器隔间及洗手设施；无明确男女文字，不推断现状用途。", "sourceLabel": null, "name": null, "kind": null, "navigable": false, "externalTarget": null, "status": "source_observation_not_site_verified", "uncertaintyPx": 3, "geometryMeaning": "bbox is evidence extent, NOT space polygon; overlapping extents are intentional", "evidenceCrop": ".work/ds_loop/auxiliary_detail/p38_sanitary-west.png", "evidenceCropSha256": "e32691941a369c8a75349f248342f79499d589f46e7e1270337145a6a3e1574f"}, {"id": "aux-p38-sanitary-east", "title": "东组卫浴（图示）", "category": "sanitary_group", "bboxPx": [1778, 588, 1918, 780], "linePx": null, "observation": "可见五格便器隔间及洗手设施；范围框只定位图示，不代表房间边界。", "sourceLabel": null, "name": null, "kind": null, "navigable": false, "externalTarget": null, "status": "source_observation_not_site_verified", "uncertaintyPx": 3, "geometryMeaning": "bbox is evidence extent, NOT space polygon; overlapping extents are intentional", "evidenceCrop": ".work/ds_loop/auxiliary_detail/p38_sanitary-east.png", "evidenceCropSha256": "6422b27ba9ef0e3eeabeb654e0a3537728b5bf2631c87bfff4ff17fd336e5794"}, {"id": "aux-p38-shaft-west", "title": "西组方框交叉符号", "category": "shaft_symbol", "bboxPx": [1811, 685, 1832, 709], "linePx": null, "observation": "交叉方框符号，疑似井道；具体设备、用途与可进入性待核。", "sourceLabel": null, "name": null, "kind": null, "navigable": false, "externalTarget": null, "status": "source_observation_not_site_verified", "uncertaintyPx": 3, "geometryMeaning": "bbox is evidence extent, NOT space polygon; overlapping extents are intentional", "evidenceCrop": ".work/ds_loop/auxiliary_detail/p38_shaft-west.png", "evidenceCropSha256": "7fb8284bacbd8b107ca98232c3b6fa29599a6dadea66314b6792463ca6211b24"}, {"id": "aux-p38-shaft-east", "title": "东组方框交叉符号", "category": "shaft_symbol", "bboxPx": [1833, 598, 1855, 623], "linePx": null, "observation": "交叉方框符号，疑似井道；不能当作电梯或导航节点。", "sourceLabel": null, "name": null, "kind": null, "navigable": false, "externalTarget": null, "status": "source_observation_not_site_verified", "uncertaintyPx": 3, "geometryMeaning": "bbox is evidence extent, NOT space polygon; overlapping extents are intentional", "evidenceCrop": ".work/ds_loop/auxiliary_detail/p38_shaft-east.png", "evidenceCropSha256": "67c06bac9e91e3fb2a975819571db86f367dcd3ced50ce5d10b17b8f08b0d8ed"}, {"id": "aux-p38-cabinet-west", "title": "南侧西柜体符号", "category": "cabinet_symbol", "bboxPx": [1822, 748, 1870, 786], "linePx": null, "observation": "双折线柜门符号；不作为可进入的普通房间。", "sourceLabel": null, "name": null, "kind": null, "navigable": false, "externalTarget": null, "status": "source_observation_not_site_verified", "uncertaintyPx": 3, "geometryMeaning": "bbox is evidence extent, NOT space polygon; overlapping extents are intentional", "evidenceCrop": ".work/ds_loop/auxiliary_detail/p38_cabinet-west.png", "evidenceCropSha256": "fe1ed9726c081b341e82b7491c1dd62ff9b68773d7a89aa784026a0464e07ad2"}, {"id": "aux-p38-cabinet-east", "title": "南侧东柜体符号", "category": "cabinet_symbol", "bboxPx": [1866, 750, 1916, 788], "linePx": null, "observation": "双折线柜门符号；设备类型和现状用途未知。", "sourceLabel": null, "name": null, "kind": null, "navigable": false, "externalTarget": null, "status": "source_observation_not_site_verified", "uncertaintyPx": 3, "geometryMeaning": "bbox is evidence extent, NOT space polygon; overlapping extents are intentional", "evidenceCrop": ".work/ds_loop/auxiliary_detail/p38_cabinet-east.png", "evidenceCropSha256": "99efc79dcb3999d3a566e31ff09f7c2e64d005e32aba7d55fc0b96642d3759a2"}, {"id": "aux-p38-sanitary-west-door", "title": "西组卫浴门扇", "category": "door_leaf", "bboxPx": [1747, 740, 1783, 779], "linePx": [[1752, 775], [1777, 776]], "observation": "可见单扇门弧；仅记录图示门段，未向导航图添加连接。", "sourceLabel": null, "name": null, "kind": null, "navigable": false, "externalTarget": null, "status": "source_observation_not_site_verified", "uncertaintyPx": 3, "geometryMeaning": "bbox is evidence extent, NOT space polygon; overlapping extents are intentional", "evidenceCrop": ".work/ds_loop/auxiliary_detail/p38_sanitary-west-door.png", "evidenceCropSha256": "31dc0d04ab2e42f46c1563a7b51b63c80810097a30595b6bc2f6ddda80e68f50"}, {"id": "aux-p38-sanitary-east-door", "title": "东组卫浴门扇", "category": "door_leaf", "bboxPx": [1788, 741, 1828, 781], "linePx": [[1795, 776], [1822, 777]], "observation": "可见单扇门弧；端点为约±3像素读数，不是净门宽。", "sourceLabel": null, "name": null, "kind": null, "navigable": false, "externalTarget": null, "status": "source_observation_not_site_verified", "uncertaintyPx": 3, "geometryMeaning": "bbox is evidence extent, NOT space polygon; overlapping extents are intentional", "evidenceCrop": ".work/ds_loop/auxiliary_detail/p38_sanitary-east-door.png", "evidenceCropSha256": "cc2ba9beb42e3867a39aff5546581c75b8615aea9a89a18525761c2845377e24"}, {"id": "aux-p38-west-access", "title": "五层西侧连续墙", "category": "continuous_wall", "bboxPx": [997, 738, 1024, 811], "linePx": null, "observation": "西侧连续墙，局部未见与下层相同的外接连廊；不能推断跨楼连接。", "sourceLabel": null, "name": null, "kind": null, "navigable": false, "externalTarget": null, "status": "source_observation_not_site_verified", "uncertaintyPx": 3, "geometryMeaning": "bbox is evidence extent, NOT space polygon; overlapping extents are intentional", "evidenceCrop": ".work/ds_loop/auxiliary_detail/p38_west-access.png", "evidenceCropSha256": "dbe0c9b24e7c3e314b0a8022c58ed7634f3d12e3d8a442d2ac9c5b68040026bd"}, {"id": "aux-p38-east-access", "title": "东端连续边界", "category": "continuous_wall", "bboxPx": [1899, 779, 1923, 841], "linePx": null, "observation": "对应一层东端门的位置为连续边界；五层仍是普通楼层图，不据白色南翼推断屋顶。", "sourceLabel": null, "name": null, "kind": null, "navigable": false, "externalTarget": null, "status": "source_observation_not_site_verified", "uncertaintyPx": 3, "geometryMeaning": "bbox is evidence extent, NOT space polygon; overlapping extents are intentional", "evidenceCrop": ".work/ds_loop/auxiliary_detail/p38_east-access.png", "evidenceCropSha256": "4d562f16a1ccc404d3ce50875e23aa0353c8baff441aa5d435bf5d7b779a9eec"}]}], "sourceInputs": {".work/ds_loop/auxiliary_detail/detail_observations.json": "14417e33791b32a7e1381965c379819237f56356c2c809b6759281bba7116903", ".work/ds_loop/auxiliary_detail/p34_cabinet-east.png": "49e5615c76f0a0266dc01e02ccf7c135ec3f3d5c4907951ae685a1d52681be87", ".work/ds_loop/auxiliary_detail/p34_cabinet-west.png": "e91fc7aeea27d63bb859210585d02ee97fb8405b7a5307a1a863165af1cd4717", ".work/ds_loop/auxiliary_detail/p34_east-access.png": "c359fdc1bf3037898f1a65da1d2ff83898848629c4f9f042ab5a69d6d400e189", ".work/ds_loop/auxiliary_detail/p34_sanitary-east-door.png": "5325bbbf26325eecfcb19fdb5fd04d02a9711df7f931bf00748ca0cd46549a1a", ".work/ds_loop/auxiliary_detail/p34_sanitary-east.png": "d4b8a07f4b38013e1015a3e5e55c877ce83641123d3c2455a09b11ebb444666c", ".work/ds_loop/auxiliary_detail/p34_sanitary-west-door.png": "a21d21adca648fdb3ab17585157c7072700033fde15716de6293e323d110721b", ".work/ds_loop/auxiliary_detail/p34_sanitary-west.png": "bb2511889e06deefa98b9985689b644981bb646a42368eb9e43e3201089f6ba7", ".work/ds_loop/auxiliary_detail/p34_shaft-east.png": "251a9c7339bcdb5658bfce5b55809dc005509d7d8d6f8cfd36580b6642c783ac", ".work/ds_loop/auxiliary_detail/p34_shaft-west.png": "1ec62bb9f59c2ae420ff9e8c026f3fd24ef2ce106e0ae92029fb54ecbb8f49ad", ".work/ds_loop/auxiliary_detail/p34_west-access.png": "aaf9944c01ced453e5a6edccc63d45a029b3ec59153411dcbf5781f85c7532b0", ".work/ds_loop/auxiliary_detail/p35_cabinet-east.png": "3f6d35d832bacb53e50eafc104e8bb08c50f15edbea030aa66a011b19ef9caa4", ".work/ds_loop/auxiliary_detail/p35_cabinet-west.png": "ab7335be65ba178bf3b03bdbcde049eaa237355c263e4943691fad771b1c604b", ".work/ds_loop/auxiliary_detail/p35_east-access.png": "d7ded57f27e86f225dc0e371a23cf358d468182ede6110aa56bb412915ed0f48", ".work/ds_loop/auxiliary_detail/p35_sanitary-east-door.png": "5325bbbf26325eecfcb19fdb5fd04d02a9711df7f931bf00748ca0cd46549a1a", ".work/ds_loop/auxiliary_detail/p35_sanitary-east.png": "a49c6ae4ce7c5a5c48f45d6e84b80ee2a5a75a95a651b92b60cd4c65bccf1912", ".work/ds_loop/auxiliary_detail/p35_sanitary-west-door.png": "a21d21adca648fdb3ab17585157c7072700033fde15716de6293e323d110721b", ".work/ds_loop/auxiliary_detail/p35_sanitary-west.png": "12f5bd8e3f3ae1e93f7a6a780d2c6bb47aa487649c82e729f19c47157ea89e04", ".work/ds_loop/auxiliary_detail/p35_shaft-east.png": "251a9c7339bcdb5658bfce5b55809dc005509d7d8d6f8cfd36580b6642c783ac", ".work/ds_loop/auxiliary_detail/p35_shaft-west.png": "1ec62bb9f59c2ae420ff9e8c026f3fd24ef2ce106e0ae92029fb54ecbb8f49ad", ".work/ds_loop/auxiliary_detail/p35_west-access.png": "9ece386f68a142daa10e5550f1f9e13c676fa01cf9a99c79c239a10701a25069", ".work/ds_loop/auxiliary_detail/p36_cabinet-east.png": "05217c1b693f38acae4dcd87ad7cb4d2b89649540af30c9f1a82f9774dd503e8", ".work/ds_loop/auxiliary_detail/p36_cabinet-west.png": "ab7335be65ba178bf3b03bdbcde049eaa237355c263e4943691fad771b1c604b", ".work/ds_loop/auxiliary_detail/p36_east-access.png": "d8bc71b981db4e1fa2741a40aa4c29a8aab9624c8008f06f8ef2f32f7aeda46a", ".work/ds_loop/auxiliary_detail/p36_sanitary-east-door.png": "5325bbbf26325eecfcb19fdb5fd04d02a9711df7f931bf00748ca0cd46549a1a", ".work/ds_loop/auxiliary_detail/p36_sanitary-east.png": "27d9c01b63e2ea57b31b6505dff10a30aceec33688008622a27873e34b6fda41", ".work/ds_loop/auxiliary_detail/p36_sanitary-west-door.png": "a21d21adca648fdb3ab17585157c7072700033fde15716de6293e323d110721b", ".work/ds_loop/auxiliary_detail/p36_sanitary-west.png": "439ee4bfb0b4061e029cba3e3b9c0874e6360cdfee59c98fa548c04ddf12515b", ".work/ds_loop/auxiliary_detail/p36_shaft-east.png": "251a9c7339bcdb5658bfce5b55809dc005509d7d8d6f8cfd36580b6642c783ac", ".work/ds_loop/auxiliary_detail/p36_shaft-west.png": "1ec62bb9f59c2ae420ff9e8c026f3fd24ef2ce106e0ae92029fb54ecbb8f49ad", ".work/ds_loop/auxiliary_detail/p36_west-access.png": "06867d352ab90d6b97c39aa8c18ec5885b1f53ac33de4cc3f6586f5d29abb028", ".work/ds_loop/auxiliary_detail/p37_cabinet-east.png": "b0bfdb52bc6ebdfad5ddf565e84d36bc9ad84bfc5c373d3c5b456c6864a65493", ".work/ds_loop/auxiliary_detail/p37_cabinet-west.png": "ab7335be65ba178bf3b03bdbcde049eaa237355c263e4943691fad771b1c604b", ".work/ds_loop/auxiliary_detail/p37_east-access.png": "0c2731dbf65fe952b656db21d987c54cadd7cd822523ab631ab557d90922b82e", ".work/ds_loop/auxiliary_detail/p37_sanitary-east-door.png": "5325bbbf26325eecfcb19fdb5fd04d02a9711df7f931bf00748ca0cd46549a1a", ".work/ds_loop/auxiliary_detail/p37_sanitary-east.png": "a9261b4fd646a29b03e53c182db52d4ddb4eb23f61094ef03ce87ea478177811", ".work/ds_loop/auxiliary_detail/p37_sanitary-west-door.png": "a21d21adca648fdb3ab17585157c7072700033fde15716de6293e323d110721b", ".work/ds_loop/auxiliary_detail/p37_sanitary-west.png": "269079422e3fa3b5481d4dfda36d0729144efc7d5af7414a070a2126937b648f", ".work/ds_loop/auxiliary_detail/p37_shaft-east.png": "251a9c7339bcdb5658bfce5b55809dc005509d7d8d6f8cfd36580b6642c783ac", ".work/ds_loop/auxiliary_detail/p37_shaft-west.png": "1ec62bb9f59c2ae420ff9e8c026f3fd24ef2ce106e0ae92029fb54ecbb8f49ad", ".work/ds_loop/auxiliary_detail/p37_west-access.png": "0da51e4634d9a931886731eba43e6819afbd8998ab3a23cd80e6e14072b67afd", ".work/ds_loop/auxiliary_detail/p38_cabinet-east.png": "99efc79dcb3999d3a566e31ff09f7c2e64d005e32aba7d55fc0b96642d3759a2", ".work/ds_loop/auxiliary_detail/p38_cabinet-west.png": "fe1ed9726c081b341e82b7491c1dd62ff9b68773d7a89aa784026a0464e07ad2", ".work/ds_loop/auxiliary_detail/p38_east-access.png": "4d562f16a1ccc404d3ce50875e23aa0353c8baff441aa5d435bf5d7b779a9eec", ".work/ds_loop/auxiliary_detail/p38_sanitary-east-door.png": "cc2ba9beb42e3867a39aff5546581c75b8615aea9a89a18525761c2845377e24", ".work/ds_loop/auxiliary_detail/p38_sanitary-east.png": "6422b27ba9ef0e3eeabeb654e0a3537728b5bf2631c87bfff4ff17fd336e5794", ".work/ds_loop/auxiliary_detail/p38_sanitary-west-door.png": "31dc0d04ab2e42f46c1563a7b51b63c80810097a30595b6bc2f6ddda80e68f50", ".work/ds_loop/auxiliary_detail/p38_sanitary-west.png": "e32691941a369c8a75349f248342f79499d589f46e7e1270337145a6a3e1574f", ".work/ds_loop/auxiliary_detail/p38_shaft-east.png": "67c06bac9e91e3fb2a975819571db86f367dcd3ced50ce5d10b17b8f08b0d8ed", ".work/ds_loop/auxiliary_detail/p38_shaft-west.png": "7fb8284bacbd8b107ca98232c3b6fa29599a6dadea66314b6792463ca6211b24", ".work/ds_loop/auxiliary_detail/p38_west-access.png": "dbe0c9b24e7c3e314b0a8022c58ed7634f3d12e3d8a442d2ac9c5b68040026bd", "tmp/pdf_scheme2_renders/originals/p34.jpg": "8308b7d7d239fa9fde8b7ce9448d78c484876d42772a5717620ecdf72116011a", "tmp/pdf_scheme2_renders/originals/p35.jpg": "3413b4f64437f0c15ba8ad4fac4ce43b0cd0e6de29ae310dc0e2cca7bf3365d2", "tmp/pdf_scheme2_renders/originals/p36.jpg": "daa6605f822766130b74ba489d4fb547c70db5a25ce6f4eecbd2555304dfb99b", "tmp/pdf_scheme2_renders/originals/p37.jpg": "de06ed8b33b4c2630941336c246dc827416f32ead638caf37c1da6163f87002e", "tmp/pdf_scheme2_renders/originals/p38.jpg": "32d80778f321e7cfef78df474bf6ebcd02db00eb703d9585e68ea8ec835880aa"}, "counts": {"total": 50, "byCategory": {"sanitary_group": 10, "shaft_symbol": 10, "cabinet_symbol": 10, "door_leaf": 10, "exterior_door_leaf": 4, "continuous_wall": 6}, "byPage": {"34": 10, "35": 10, "36": 10, "37": 10, "38": 10}}};
+const IMAGE_URLS = {".work/ds_loop/auxiliary_detail/p34_sanitary-west.png": "crops/p34_sanitary-west.png", ".work/ds_loop/auxiliary_detail/p34_sanitary-east.png": "crops/p34_sanitary-east.png", ".work/ds_loop/auxiliary_detail/p34_shaft-west.png": "crops/p34_shaft-west.png", ".work/ds_loop/auxiliary_detail/p34_shaft-east.png": "crops/p34_shaft-east.png", ".work/ds_loop/auxiliary_detail/p34_cabinet-west.png": "crops/p34_cabinet-west.png", ".work/ds_loop/auxiliary_detail/p34_cabinet-east.png": "crops/p34_cabinet-east.png", ".work/ds_loop/auxiliary_detail/p34_sanitary-west-door.png": "crops/p34_sanitary-west-door.png", ".work/ds_loop/auxiliary_detail/p34_sanitary-east-door.png": "crops/p34_sanitary-east-door.png", ".work/ds_loop/auxiliary_detail/p34_west-access.png": "crops/p34_west-access.png", ".work/ds_loop/auxiliary_detail/p34_east-access.png": "crops/p34_east-access.png", ".work/ds_loop/auxiliary_detail/p35_sanitary-west.png": "crops/p35_sanitary-west.png", ".work/ds_loop/auxiliary_detail/p35_sanitary-east.png": "crops/p35_sanitary-east.png", ".work/ds_loop/auxiliary_detail/p35_shaft-west.png": "crops/p35_shaft-west.png", ".work/ds_loop/auxiliary_detail/p35_shaft-east.png": "crops/p35_shaft-east.png", ".work/ds_loop/auxiliary_detail/p35_cabinet-west.png": "crops/p35_cabinet-west.png", ".work/ds_loop/auxiliary_detail/p35_cabinet-east.png": "crops/p35_cabinet-east.png", ".work/ds_loop/auxiliary_detail/p35_sanitary-west-door.png": "crops/p35_sanitary-west-door.png", ".work/ds_loop/auxiliary_detail/p35_sanitary-east-door.png": "crops/p35_sanitary-east-door.png", ".work/ds_loop/auxiliary_detail/p35_west-access.png": "crops/p35_west-access.png", ".work/ds_loop/auxiliary_detail/p35_east-access.png": "crops/p35_east-access.png", ".work/ds_loop/auxiliary_detail/p36_sanitary-west.png": "crops/p36_sanitary-west.png", ".work/ds_loop/auxiliary_detail/p36_sanitary-east.png": "crops/p36_sanitary-east.png", ".work/ds_loop/auxiliary_detail/p36_shaft-west.png": "crops/p36_shaft-west.png", ".work/ds_loop/auxiliary_detail/p36_shaft-east.png": "crops/p36_shaft-east.png", ".work/ds_loop/auxiliary_detail/p36_cabinet-west.png": "crops/p36_cabinet-west.png", ".work/ds_loop/auxiliary_detail/p36_cabinet-east.png": "crops/p36_cabinet-east.png", ".work/ds_loop/auxiliary_detail/p36_sanitary-west-door.png": "crops/p36_sanitary-west-door.png", ".work/ds_loop/auxiliary_detail/p36_sanitary-east-door.png": "crops/p36_sanitary-east-door.png", ".work/ds_loop/auxiliary_detail/p36_west-access.png": "crops/p36_west-access.png", ".work/ds_loop/auxiliary_detail/p36_east-access.png": "crops/p36_east-access.png", ".work/ds_loop/auxiliary_detail/p37_sanitary-west.png": "crops/p37_sanitary-west.png", ".work/ds_loop/auxiliary_detail/p37_sanitary-east.png": "crops/p37_sanitary-east.png", ".work/ds_loop/auxiliary_detail/p37_shaft-west.png": "crops/p37_shaft-west.png", ".work/ds_loop/auxiliary_detail/p37_shaft-east.png": "crops/p37_shaft-east.png", ".work/ds_loop/auxiliary_detail/p37_cabinet-west.png": "crops/p37_cabinet-west.png", ".work/ds_loop/auxiliary_detail/p37_cabinet-east.png": "crops/p37_cabinet-east.png", ".work/ds_loop/auxiliary_detail/p37_sanitary-west-door.png": "crops/p37_sanitary-west-door.png", ".work/ds_loop/auxiliary_detail/p37_sanitary-east-door.png": "crops/p37_sanitary-east-door.png", ".work/ds_loop/auxiliary_detail/p37_west-access.png": "crops/p37_west-access.png", ".work/ds_loop/auxiliary_detail/p37_east-access.png": "crops/p37_east-access.png", ".work/ds_loop/auxiliary_detail/p38_sanitary-west.png": "crops/p38_sanitary-west.png", ".work/ds_loop/auxiliary_detail/p38_sanitary-east.png": "crops/p38_sanitary-east.png", ".work/ds_loop/auxiliary_detail/p38_shaft-west.png": "crops/p38_shaft-west.png", ".work/ds_loop/auxiliary_detail/p38_shaft-east.png": "crops/p38_shaft-east.png", ".work/ds_loop/auxiliary_detail/p38_cabinet-west.png": "crops/p38_cabinet-west.png", ".work/ds_loop/auxiliary_detail/p38_cabinet-east.png": "crops/p38_cabinet-east.png", ".work/ds_loop/auxiliary_detail/p38_sanitary-west-door.png": "crops/p38_sanitary-west-door.png", ".work/ds_loop/auxiliary_detail/p38_sanitary-east-door.png": "crops/p38_sanitary-east-door.png", ".work/ds_loop/auxiliary_detail/p38_west-access.png": "crops/p38_west-access.png", ".work/ds_loop/auxiliary_detail/p38_east-access.png": "crops/p38_east-access.png"};</script>
+<script>
+/* 图纸细部 panel: read-only, no navigation, no auto image loading. */
+(function () {
+  'use strict';
+  const SVGNS = 'http://www.w3.org/2000/svg';
+  let featureSel = null, featureDetail = null, featureCrop = null, featureToggle = null;
+  let gFeat = null, suppressReset = false;
+
+  function pageFor() {
+    const pages = (typeof DETAIL_DATA !== 'undefined' && DETAIL_DATA && DETAIL_DATA.pages) || [];
+    const fl = (typeof DATA !== 'undefined' && DATA && DATA.floors && DATA.floors[floorIdx]) || null;
+    if (!fl) return { page: null, features: [] };
+    return pages.find(function (p) { return p && p.page === fl.page; }) || { page: fl.page, features: [] };
+  }
+  function curFeature() {
+    if (!featureSel || !featureSel.value) return null;
+    const p = pageFor();
+    return (p.features || []).find(function (f) { return String(f.id) === featureSel.value; }) || null;
+  }
+
+  function clearCrop() {
+    if (featureCrop) {
+      featureCrop.removeAttribute('src');
+      featureCrop.hidden = true;
+      featureCrop.style.display = 'none';
+    }
+    if (featureToggle) featureToggle.textContent = '查看局部原图';
+  }
+  function clearOutline() {
+    if (gFeat) while (gFeat.firstChild) gFeat.removeChild(gFeat.firstChild);
+  }
+  function drawOutline(f) {
+    clearOutline();
+    if (!gFeat || !f || !Array.isArray(f.bboxPx) || f.bboxPx.length !== 4) return;
+    const b = f.bboxPx.map(Number);
+    if (b.some(function (n) { return !isFinite(n); })) return;
+    const r = document.createElementNS(SVGNS, 'rect');
+    r.setAttribute('x', b[0]); r.setAttribute('y', b[1]);
+    r.setAttribute('width', b[2] - b[0]); r.setAttribute('height', b[3] - b[1]);
+    r.setAttribute('fill', 'none');
+    r.setAttribute('stroke', '#ffd166');
+    r.setAttribute('stroke-width', '1.5');
+    r.setAttribute('stroke-dasharray', '5 4');
+    r.setAttribute('vector-effect', 'non-scaling-stroke');
+    r.setAttribute('pointer-events', 'none');
+    r.setAttribute('data-feature-id', String(f.id));
+    gFeat.appendChild(r);
+  }
+
+  function safeAdd(parent, tag, text) {
+    const n = document.createElement(tag);
+    n.textContent = text; parent.appendChild(n); return n;
+  }
+  function renderDetail(f) {
+    if (!featureDetail) return;
+    featureDetail.textContent = '';
+    if (!f) { safeAdd(featureDetail, 'p', '未选择细部。'); return; }
+    safeAdd(featureDetail, 'h4', f.title || String(f.id));
+    if (f.observation) safeAdd(featureDetail, 'p', f.observation);
+    const p = pageFor();
+    if (p.page != null) safeAdd(featureDetail, 'p', '来源第' + p.page + '页');
+    safeAdd(featureDetail, 'p', '定位框仅供找图，不是房间边界；现状待核，不参与导航');
+  }
+
+  function resetAll() {
+    clearOutline(); clearCrop();
+  }
+  function fillOptions() {
+    if (!featureSel) return;
+    featureSel.textContent = '';
+    const ph = document.createElement('option');
+    ph.value = ''; ph.textContent = '选择一处细部'; ph.disabled = true; ph.selected = true;
+    featureSel.appendChild(ph);
+    const p = pageFor();
+    (p.features || []).forEach(function (f) {
+      const o = document.createElement('option');
+      o.value = String(f.id);
+      o.textContent = String(f.title || f.id);
+      featureSel.appendChild(o);
+    });
+    featureSel.value = '';
+    featureSel.disabled = !p.features || !p.features.length;
+  }
+
+  function resetFeatureState() {
+    if (suppressReset) return;
+    if (featureSel) featureSel.value = '';
+    resetAll(); renderDetail(null);
+  }
+  function clearRoom() {
+    selected = null;
+    if (typeof paintSel === 'function') paintSel();
+    const fl = DATA.floors[floorIdx];
+    if (fl && typeof showDetail === 'function') showDetail(fl);
+  }
+  function onFeatureChange() {
+    resetAll();
+    suppressReset = true; clearRoom(); suppressReset = false;
+    const f = curFeature();
+    renderDetail(f); drawOutline(f);
+  }
+
+  function onToggle() {
+    if (featureCrop && featureCrop.getAttribute('src')) { clearCrop(); return; }
+    const f = curFeature();
+    if (!f) { renderDetail(null); return; }
+    if (typeof IMAGE_URLS === 'undefined' || !IMAGE_URLS || typeof IMAGE_URLS !== 'object') {
+      renderDetail(f); safeAdd(featureDetail, 'p', '缺少 IMAGE_URLS 映射，无法显示原图。'); return;
+    }
+    const url = f.evidenceCrop ? IMAGE_URLS[f.evidenceCrop] : null;
+    if (typeof url !== 'string' || !url) {
+      renderDetail(f); safeAdd(featureDetail, 'p', '该细部没有可用的局部原图。'); return;
+    }
+    featureCrop.alt = '局部原图：' + (f.title || String(f.id));
+    featureCrop.style.width = Math.min(240, (f.bboxPx[2] - f.bboxPx[0]) * 4) + 'px';
+    featureCrop.src = url;
+    featureCrop.hidden = false;
+    featureCrop.style.display = 'block';
+    featureToggle.textContent = '隐藏局部原图';
+  }
+
+  function build() {
+    const bar = document.getElementById('floorBar');
+    const side = document.getElementById('sidebar');
+    const content = document.getElementById('content');
+    if (!bar || !side) return;
+    const panel = document.createElement('section');
+    panel.className = 'feature-panel';
+    panel.style.cssText = 'color:var(--fg,#ddd);background:var(--panel,#181818);border:1px solid var(--line,#333);padding:6px 8px;margin:6px 0;box-sizing:border-box;max-width:100%;overflow-wrap:anywhere;line-height:1.4;font-size:12px;';
+    const h = document.createElement('h3');
+    h.textContent = '图纸细部';
+    h.style.cssText = 'margin:0 0 4px;font-size:13px;'; panel.appendChild(h);
+    const lbl = document.createElement('label');
+    lbl.htmlFor = 'featureSelect';
+    lbl.style.cssText = 'display:block;max-width:100%;';
+    lbl.appendChild(document.createTextNode('细部： '));
+    const sel = document.createElement('select');
+    sel.id = 'featureSelect'; sel.style.cssText = 'max-width:100%;min-width:0;';
+    lbl.appendChild(sel); panel.appendChild(lbl);
+    const det = document.createElement('div'); det.id = 'featureDetail';
+    det.style.cssText = 'margin:4px 0;overflow-wrap:anywhere;'; panel.appendChild(det);
+    const row = document.createElement('div');
+    row.style.cssText = 'display:flex;flex-wrap:wrap;gap:4px;'; panel.appendChild(row);
+    const mk = function (id, text) {
+      const b = document.createElement('button'); b.type = 'button'; b.id = id; b.textContent = text;
+      b.style.cssText = 'max-width:100%;'; row.appendChild(b); return b;
+    };
+    const tog = mk('featureImageToggle', '查看局部原图');
+    const loc = mk('featureLocate', '定位');
+    const clr = mk('featureClear', '清除');
+    const img = document.createElement('img'); img.id = 'featureCrop'; img.hidden = true;
+    img.style.cssText = 'display:none;max-width:100%;height:auto;margin-top:4px;image-rendering:pixelated;'; 
+    panel.appendChild(img);
+    bar.insertAdjacentElement('afterend', panel);
+
+    if (content && !document.getElementById('featureG')) {
+      const defs = content.querySelector('defs');
+      gFeat = document.createElementNS(SVGNS, 'g');
+      gFeat.id = 'featureG'; gFeat.setAttribute('pointer-events', 'none');
+      if (defs && defs.nextSibling) content.insertBefore(gFeat, defs.nextSibling); else content.appendChild(gFeat);
+    } else { gFeat = document.getElementById('featureG'); }
+
+    featureSel = sel; featureDetail = det; featureCrop = img; featureToggle = tog;
+    sel.addEventListener('change', onFeatureChange);
+    tog.addEventListener('click', onToggle);
+    loc.addEventListener('click', function () {
+      const f = curFeature();
+      if (typeof fit === 'function') fit();
+      drawOutline(f);
+    });
+    clr.addEventListener('click', function () {
+      resetFeatureState(); drawOutline(null);
+      if (featureSel) featureSel.value = '';
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') resetFeatureState();
+    });
+  }
+
+  function init() {
+    build(); fillOptions(); renderDetail(null);
+    const od = draw;
+    draw = function () {
+      const r = od.apply(this, arguments);
+      resetFeatureState();
+      fillOptions(); renderDetail(null);
+      if (!gFeat || !document.body.contains(gFeat)) {
+        const c = document.getElementById('content');
+        if (c) { gFeat = c.querySelector('#featureG'); if (!gFeat) { gFeat = document.createElementNS(SVGNS, 'g'); gFeat.id = 'featureG'; gFeat.setAttribute('pointer-events', 'none'); c.appendChild(gFeat); } }
+      }
+      return r;
+    };
+    const os = select;
+    select = function () {
+      const r = os.apply(this, arguments);
+      resetFeatureState();
+      renderDetail(null);
+      return r;
+    };
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else setTimeout(init, 0);
+})();
+
+</script>
+<script>const SANITARY_DATA={"schemaVersion": "auxiliary-sanitary-package/1", "status": "source_trace_candidate_not_site_verified", "limitations": ["轮廓是图纸中心线近似转录，含设施占用，不是净使用面积或正式房间边界。", "墙线只画已辨认的主要连续段；门槛与门扇弧线分开，墙厚未建模。", "交叉方框与折线柜门轮廓仅作符号，不断言设备类别。", "全部不导航，不增加房间或连接；南翼未完成，现状映射、性别、名称与标高未知。"], "pages": [{"page": 34, "level": 1, "image": "tmp/pdf_scheme2_renders/originals/p34.jpg", "imageSha256": "8308b7d7d239fa9fde8b7ce9448d78c484876d42772a5717620ecdf72116011a", "imageSize": [3309, 2339], "crop": ".work/ds_loop/auxiliary_sanitary/p34_source.png", "cropBoxPx": [1720, 580, 1930, 800], "cropSha256": "56dc26e20578436859f2529ae8a86b733ac813a4708e57585566944a11fe38c6", "reviewMethod": "Supervisor viewed this page separately at 4x with source-coordinate rulers; centerline/symbol outline estimates, not dark-run fitting. Overlay correction: western envelope follows stair-side wall, including washbasins; previous x1752 reading followed fixture edge and was rejected.", "features": [{"id": "p34-west", "title": "西侧卫浴轮廓", "role": "envelope", "pointsPx": [[1734, 596], [1834, 599], [1830, 712], [1781, 712], [1778, 777], [1729, 775]], "closed": true, "uncertaintyPx": 3, "name": null, "kind": null, "gender": null, "navigable": false, "externalTarget": null, "status": "source_trace_candidate", "parentEnvelope": null}, {"id": "p34-east", "title": "东侧卫浴轮廓", "role": "envelope", "pointsPx": [[1834, 599], [1913, 602], [1909, 758], [1829, 756], [1828, 779], [1778, 777], [1781, 712], [1830, 712]], "closed": true, "uncertaintyPx": 3, "name": null, "kind": null, "gender": null, "navigable": false, "externalTarget": null, "status": "source_trace_candidate", "parentEnvelope": null}, {"id": "p34-shaftW", "title": "西侧交叉方框", "role": "shaft_symbol", "pointsPx": [[1811, 691], [1828, 691], [1827, 708], [1811, 707]], "closed": true, "uncertaintyPx": 3, "name": null, "kind": null, "gender": null, "navigable": false, "externalTarget": null, "status": "source_trace_candidate", "parentEnvelope": "p34-west"}, {"id": "p34-shaftE", "title": "东侧交叉方框", "role": "shaft_symbol", "pointsPx": [[1838, 605], [1853, 606], [1853, 622], [1837, 621]], "closed": true, "uncertaintyPx": 3, "name": null, "kind": null, "gender": null, "navigable": false, "externalTarget": null, "status": "source_trace_candidate", "parentEnvelope": "p34-east"}, {"id": "p34-cabW", "title": "南侧西柜体", "role": "cabinet_symbol", "pointsPx": [[1832, 759], [1868, 760], [1868, 777], [1858, 788], [1855, 781], [1851, 787], [1844, 778], [1832, 777]], "closed": true, "uncertaintyPx": 3, "name": null, "kind": null, "gender": null, "navigable": false, "externalTarget": null, "status": "source_trace_candidate", "parentEnvelope": null}, {"id": "p34-cabE", "title": "南侧东柜体", "role": "cabinet_symbol", "pointsPx": [[1872, 760], [1907, 761], [1906, 779], [1892, 790], [1889, 783], [1885, 789], [1877, 779], [1872, 779]], "closed": true, "uncertaintyPx": 3, "name": null, "kind": null, "gender": null, "navigable": false, "externalTarget": null, "status": "source_trace_candidate", "parentEnvelope": null}, {"id": "p34-doorW", "title": "西侧卫浴门洞候选", "role": "door_threshold", "pointsPx": [[1750, 775], [1778, 777]], "closed": false, "uncertaintyPx": 3, "name": null, "kind": null, "gender": null, "navigable": false, "externalTarget": null, "status": "source_trace_candidate", "parentEnvelope": "p34-west"}, {"id": "p34-doorE", "title": "东侧卫浴门洞候选", "role": "door_threshold", "pointsPx": [[1793, 778], [1817, 779]], "closed": false, "uncertaintyPx": 3, "name": null, "kind": null, "gender": null, "navigable": false, "externalTarget": null, "status": "source_trace_candidate", "parentEnvelope": "p34-east"}], "walls": [{"id": "p34-north-wall", "pointsPx": [[1734, 596], [1913, 602]]}, {"id": "p34-west-wall", "pointsPx": [[1734, 596], [1729, 775], [1750, 775]]}, {"id": "p34-central-wall", "pointsPx": [[1834, 599], [1830, 712], [1781, 712], [1778, 777]]}, {"id": "p34-east-wall", "pointsPx": [[1913, 602], [1909, 758]]}, {"id": "p34-south-wall", "pointsPx": [[1817, 779], [1828, 779], [1829, 756], [1909, 758]]}, {"id": "p34-south-short-wall", "pointsPx": [[1778, 777], [1793, 778]]}], "elevationM": null}, {"page": 35, "level": 2, "image": "tmp/pdf_scheme2_renders/originals/p35.jpg", "imageSha256": "3413b4f64437f0c15ba8ad4fac4ce43b0cd0e6de29ae310dc0e2cca7bf3365d2", "imageSize": [3309, 2339], "crop": ".work/ds_loop/auxiliary_sanitary/p35_source.png", "cropBoxPx": [1720, 580, 1930, 800], "cropSha256": "0542da968fc3968377ff24a110c32d7e4ed91c0625d9aeba1be70c8df4aeb03e", "reviewMethod": "Supervisor viewed this page separately at 4x with source-coordinate rulers; centerline/symbol outline estimates, not dark-run fitting. Overlay correction: western envelope follows stair-side wall, including washbasins; previous x1752 reading followed fixture edge and was rejected.", "features": [{"id": "p35-west", "title": "西侧卫浴轮廓", "role": "envelope", "pointsPx": [[1734, 596], [1834, 599], [1830, 712], [1781, 712], [1778, 777], [1729, 775]], "closed": true, "uncertaintyPx": 3, "name": null, "kind": null, "gender": null, "navigable": false, "externalTarget": null, "status": "source_trace_candidate", "parentEnvelope": null}, {"id": "p35-east", "title": "东侧卫浴轮廓", "role": "envelope", "pointsPx": [[1834, 599], [1913, 602], [1909, 758], [1829, 756], [1828, 779], [1778, 777], [1781, 712], [1830, 712]], "closed": true, "uncertaintyPx": 3, "name": null, "kind": null, "gender": null, "navigable": false, "externalTarget": null, "status": "source_trace_candidate", "parentEnvelope": null}, {"id": "p35-shaftW", "title": "西侧交叉方框", "role": "shaft_symbol", "pointsPx": [[1811, 691], [1828, 691], [1827, 708], [1811, 707]], "closed": true, "uncertaintyPx": 3, "name": null, "kind": null, "gender": null, "navigable": false, "externalTarget": null, "status": "source_trace_candidate", "parentEnvelope": "p35-west"}, {"id": "p35-shaftE", "title": "东侧交叉方框", "role": "shaft_symbol", "pointsPx": [[1838, 605], [1853, 606], [1853, 622], [1837, 621]], "closed": true, "uncertaintyPx": 3, "name": null, "kind": null, "gender": null, "navigable": false, "externalTarget": null, "status": "source_trace_candidate", "parentEnvelope": "p35-east"}, {"id": "p35-cabW", "title": "南侧西柜体", "role": "cabinet_symbol", "pointsPx": [[1832, 759], [1868, 760], [1868, 777], [1858, 788], [1855, 781], [1851, 787], [1844, 778], [1832, 777]], "closed": true, "uncertaintyPx": 3, "name": null, "kind": null, "gender": null, "navigable": false, "externalTarget": null, "status": "source_trace_candidate", "parentEnvelope": null}, {"id": "p35-cabE", "title": "南侧东柜体", "role": "cabinet_symbol", "pointsPx": [[1872, 760], [1907, 761], [1906, 779], [1892, 790], [1889, 783], [1885, 789], [1877, 779], [1872, 779]], "closed": true, "uncertaintyPx": 3, "name": null, "kind": null, "gender": null, "navigable": false, "externalTarget": null, "status": "source_trace_candidate", "parentEnvelope": null}, {"id": "p35-doorW", "title": "西侧卫浴门洞候选", "role": "door_threshold", "pointsPx": [[1750, 775], [1778, 777]], "closed": false, "uncertaintyPx": 3, "name": null, "kind": null, "gender": null, "navigable": false, "externalTarget": null, "status": "source_trace_candidate", "parentEnvelope": "p35-west"}, {"id": "p35-doorE", "title": "东侧卫浴门洞候选", "role": "door_threshold", "pointsPx": [[1793, 778], [1817, 779]], "closed": false, "uncertaintyPx": 3, "name": null, "kind": null, "gender": null, "navigable": false, "externalTarget": null, "status": "source_trace_candidate", "parentEnvelope": "p35-east"}], "walls": [{"id": "p35-north-wall", "pointsPx": [[1734, 596], [1913, 602]]}, {"id": "p35-west-wall", "pointsPx": [[1734, 596], [1729, 775], [1750, 775]]}, {"id": "p35-central-wall", "pointsPx": [[1834, 599], [1830, 712], [1781, 712], [1778, 777]]}, {"id": "p35-east-wall", "pointsPx": [[1913, 602], [1909, 758]]}, {"id": "p35-south-wall", "pointsPx": [[1817, 779], [1828, 779], [1829, 756], [1909, 758]]}, {"id": "p35-south-short-wall", "pointsPx": [[1778, 777], [1793, 778]]}], "elevationM": null}, {"page": 36, "level": 3, "image": "tmp/pdf_scheme2_renders/originals/p36.jpg", "imageSha256": "daa6605f822766130b74ba489d4fb547c70db5a25ce6f4eecbd2555304dfb99b", "imageSize": [3309, 2339], "crop": ".work/ds_loop/auxiliary_sanitary/p36_source.png", "cropBoxPx": [1720, 580, 1930, 800], "cropSha256": "9918d5db7722c3b43d8f412a0d28e5b47ef606b944874c9857d52669d369c89a", "reviewMethod": "Supervisor viewed this page separately at 4x with source-coordinate rulers; centerline/symbol outline estimates, not dark-run fitting. Overlay correction: western envelope follows stair-side wall, including washbasins; previous x1752 reading followed fixture edge and was rejected.", "features": [{"id": "p36-west", "title": "西侧卫浴轮廓", "role": "envelope", "pointsPx": [[1734, 596], [1834, 599], [1830, 712], [1781, 712], [1778, 777], [1729, 775]], "closed": true, "uncertaintyPx": 3, "name": null, "kind": null, "gender": null, "navigable": false, "externalTarget": null, "status": "source_trace_candidate", "parentEnvelope": null}, {"id": "p36-east", "title": "东侧卫浴轮廓", "role": "envelope", "pointsPx": [[1834, 599], [1913, 602], [1909, 758], [1829, 756], [1828, 779], [1778, 777], [1781, 712], [1830, 712]], "closed": true, "uncertaintyPx": 3, "name": null, "kind": null, "gender": null, "navigable": false, "externalTarget": null, "status": "source_trace_candidate", "parentEnvelope": null}, {"id": "p36-shaftW", "title": "西侧交叉方框", "role": "shaft_symbol", "pointsPx": [[1811, 691], [1828, 691], [1827, 708], [1811, 707]], "closed": true, "uncertaintyPx": 3, "name": null, "kind": null, "gender": null, "navigable": false, "externalTarget": null, "status": "source_trace_candidate", "parentEnvelope": "p36-west"}, {"id": "p36-shaftE", "title": "东侧交叉方框", "role": "shaft_symbol", "pointsPx": [[1838, 605], [1853, 606], [1853, 622], [1837, 621]], "closed": true, "uncertaintyPx": 3, "name": null, "kind": null, "gender": null, "navigable": false, "externalTarget": null, "status": "source_trace_candidate", "parentEnvelope": "p36-east"}, {"id": "p36-cabW", "title": "南侧西柜体", "role": "cabinet_symbol", "pointsPx": [[1832, 759], [1868, 760], [1868, 777], [1858, 788], [1855, 781], [1851, 787], [1844, 778], [1832, 777]], "closed": true, "uncertaintyPx": 3, "name": null, "kind": null, "gender": null, "navigable": false, "externalTarget": null, "status": "source_trace_candidate", "parentEnvelope": null}, {"id": "p36-cabE", "title": "南侧东柜体", "role": "cabinet_symbol", "pointsPx": [[1872, 760], [1907, 761], [1906, 779], [1892, 790], [1889, 783], [1885, 789], [1877, 779], [1872, 779]], "closed": true, "uncertaintyPx": 3, "name": null, "kind": null, "gender": null, "navigable": false, "externalTarget": null, "status": "source_trace_candidate", "parentEnvelope": null}, {"id": "p36-doorW", "title": "西侧卫浴门洞候选", "role": "door_threshold", "pointsPx": [[1750, 775], [1778, 777]], "closed": false, "uncertaintyPx": 3, "name": null, "kind": null, "gender": null, "navigable": false, "externalTarget": null, "status": "source_trace_candidate", "parentEnvelope": "p36-west"}, {"id": "p36-doorE", "title": "东侧卫浴门洞候选", "role": "door_threshold", "pointsPx": [[1793, 778], [1817, 779]], "closed": false, "uncertaintyPx": 3, "name": null, "kind": null, "gender": null, "navigable": false, "externalTarget": null, "status": "source_trace_candidate", "parentEnvelope": "p36-east"}], "walls": [{"id": "p36-north-wall", "pointsPx": [[1734, 596], [1913, 602]]}, {"id": "p36-west-wall", "pointsPx": [[1734, 596], [1729, 775], [1750, 775]]}, {"id": "p36-central-wall", "pointsPx": [[1834, 599], [1830, 712], [1781, 712], [1778, 777]]}, {"id": "p36-east-wall", "pointsPx": [[1913, 602], [1909, 758]]}, {"id": "p36-south-wall", "pointsPx": [[1817, 779], [1828, 779], [1829, 756], [1909, 758]]}, {"id": "p36-south-short-wall", "pointsPx": [[1778, 777], [1793, 778]]}], "elevationM": null}, {"page": 37, "level": 4, "image": "tmp/pdf_scheme2_renders/originals/p37.jpg", "imageSha256": "de06ed8b33b4c2630941336c246dc827416f32ead638caf37c1da6163f87002e", "imageSize": [3309, 2339], "crop": ".work/ds_loop/auxiliary_sanitary/p37_source.png", "cropBoxPx": [1720, 580, 1930, 800], "cropSha256": "0d16c61f90644713b91af2fd08b8e47df0e15174e7cfea292e0094ce1917c91a", "reviewMethod": "Supervisor viewed this page separately at 4x with source-coordinate rulers; centerline/symbol outline estimates, not dark-run fitting. Overlay correction: western envelope follows stair-side wall, including washbasins; previous x1752 reading followed fixture edge and was rejected.", "features": [{"id": "p37-west", "title": "西侧卫浴轮廓", "role": "envelope", "pointsPx": [[1734, 596], [1834, 599], [1830, 712], [1781, 712], [1778, 777], [1729, 775]], "closed": true, "uncertaintyPx": 3, "name": null, "kind": null, "gender": null, "navigable": false, "externalTarget": null, "status": "source_trace_candidate", "parentEnvelope": null}, {"id": "p37-east", "title": "东侧卫浴轮廓", "role": "envelope", "pointsPx": [[1834, 599], [1913, 602], [1909, 758], [1829, 756], [1828, 779], [1778, 777], [1781, 712], [1830, 712]], "closed": true, "uncertaintyPx": 3, "name": null, "kind": null, "gender": null, "navigable": false, "externalTarget": null, "status": "source_trace_candidate", "parentEnvelope": null}, {"id": "p37-shaftW", "title": "西侧交叉方框", "role": "shaft_symbol", "pointsPx": [[1811, 691], [1828, 691], [1827, 708], [1811, 707]], "closed": true, "uncertaintyPx": 3, "name": null, "kind": null, "gender": null, "navigable": false, "externalTarget": null, "status": "source_trace_candidate", "parentEnvelope": "p37-west"}, {"id": "p37-shaftE", "title": "东侧交叉方框", "role": "shaft_symbol", "pointsPx": [[1838, 605], [1853, 606], [1853, 622], [1837, 621]], "closed": true, "uncertaintyPx": 3, "name": null, "kind": null, "gender": null, "navigable": false, "externalTarget": null, "status": "source_trace_candidate", "parentEnvelope": "p37-east"}, {"id": "p37-cabW", "title": "南侧西柜体", "role": "cabinet_symbol", "pointsPx": [[1832, 759], [1868, 760], [1868, 777], [1858, 788], [1855, 781], [1851, 787], [1844, 778], [1832, 777]], "closed": true, "uncertaintyPx": 3, "name": null, "kind": null, "gender": null, "navigable": false, "externalTarget": null, "status": "source_trace_candidate", "parentEnvelope": null}, {"id": "p37-cabE", "title": "南侧东柜体", "role": "cabinet_symbol", "pointsPx": [[1872, 760], [1907, 761], [1906, 779], [1892, 790], [1889, 783], [1885, 789], [1877, 779], [1872, 779]], "closed": true, "uncertaintyPx": 3, "name": null, "kind": null, "gender": null, "navigable": false, "externalTarget": null, "status": "source_trace_candidate", "parentEnvelope": null}, {"id": "p37-doorW", "title": "西侧卫浴门洞候选", "role": "door_threshold", "pointsPx": [[1750, 775], [1778, 777]], "closed": false, "uncertaintyPx": 3, "name": null, "kind": null, "gender": null, "navigable": false, "externalTarget": null, "status": "source_trace_candidate", "parentEnvelope": "p37-west"}, {"id": "p37-doorE", "title": "东侧卫浴门洞候选", "role": "door_threshold", "pointsPx": [[1793, 778], [1817, 779]], "closed": false, "uncertaintyPx": 3, "name": null, "kind": null, "gender": null, "navigable": false, "externalTarget": null, "status": "source_trace_candidate", "parentEnvelope": "p37-east"}], "walls": [{"id": "p37-north-wall", "pointsPx": [[1734, 596], [1913, 602]]}, {"id": "p37-west-wall", "pointsPx": [[1734, 596], [1729, 775], [1750, 775]]}, {"id": "p37-central-wall", "pointsPx": [[1834, 599], [1830, 712], [1781, 712], [1778, 777]]}, {"id": "p37-east-wall", "pointsPx": [[1913, 602], [1909, 758]]}, {"id": "p37-south-wall", "pointsPx": [[1817, 779], [1828, 779], [1829, 756], [1909, 758]]}, {"id": "p37-south-short-wall", "pointsPx": [[1778, 777], [1793, 778]]}], "elevationM": null}, {"page": 38, "level": 5, "image": "tmp/pdf_scheme2_renders/originals/p38.jpg", "imageSha256": "32d80778f321e7cfef78df474bf6ebcd02db00eb703d9585e68ea8ec835880aa", "imageSize": [3309, 2339], "crop": ".work/ds_loop/auxiliary_sanitary/p38_source.png", "cropBoxPx": [1720, 580, 1930, 800], "cropSha256": "e0fd7a3a69709d5e322ca055a9e6a58d0d9e3829c4215c556a9177f009482fc9", "reviewMethod": "Supervisor viewed this page separately at 4x with source-coordinate rulers; centerline/symbol outline estimates, not dark-run fitting. Overlay correction: western envelope follows stair-side wall, including washbasins; previous x1752 reading followed fixture edge and was rejected.", "features": [{"id": "p38-west", "title": "西侧卫浴轮廓", "role": "envelope", "pointsPx": [[1737, 592], [1837, 595], [1834, 707], [1784, 706], [1782, 773], [1732, 771]], "closed": true, "uncertaintyPx": 3, "name": null, "kind": null, "gender": null, "navigable": false, "externalTarget": null, "status": "source_trace_candidate", "parentEnvelope": null}, {"id": "p38-east", "title": "东侧卫浴轮廓", "role": "envelope", "pointsPx": [[1837, 595], [1916, 598], [1912, 753], [1832, 752], [1831, 775], [1782, 773], [1784, 706], [1834, 707]], "closed": true, "uncertaintyPx": 3, "name": null, "kind": null, "gender": null, "navigable": false, "externalTarget": null, "status": "source_trace_candidate", "parentEnvelope": null}, {"id": "p38-shaftW", "title": "西侧交叉方框", "role": "shaft_symbol", "pointsPx": [[1814, 688], [1830, 688], [1830, 704], [1814, 703]], "closed": true, "uncertaintyPx": 3, "name": null, "kind": null, "gender": null, "navigable": false, "externalTarget": null, "status": "source_trace_candidate", "parentEnvelope": "p38-west"}, {"id": "p38-shaftE", "title": "东侧交叉方框", "role": "shaft_symbol", "pointsPx": [[1841, 601], [1856, 602], [1856, 618], [1841, 617]], "closed": true, "uncertaintyPx": 3, "name": null, "kind": null, "gender": null, "navigable": false, "externalTarget": null, "status": "source_trace_candidate", "parentEnvelope": "p38-east"}, {"id": "p38-cabW", "title": "南侧西柜体", "role": "cabinet_symbol", "pointsPx": [[1836, 755], [1871, 756], [1871, 774], [1861, 784], [1858, 777], [1855, 783], [1847, 775], [1835, 773]], "closed": true, "uncertaintyPx": 3, "name": null, "kind": null, "gender": null, "navigable": false, "externalTarget": null, "status": "source_trace_candidate", "parentEnvelope": null}, {"id": "p38-cabE", "title": "南侧东柜体", "role": "cabinet_symbol", "pointsPx": [[1876, 756], [1910, 757], [1909, 776], [1896, 786], [1893, 779], [1889, 785], [1881, 775], [1875, 774]], "closed": true, "uncertaintyPx": 3, "name": null, "kind": null, "gender": null, "navigable": false, "externalTarget": null, "status": "source_trace_candidate", "parentEnvelope": null}, {"id": "p38-doorW", "title": "西侧卫浴门洞候选", "role": "door_threshold", "pointsPx": [[1753, 771], [1782, 773]], "closed": false, "uncertaintyPx": 3, "name": null, "kind": null, "gender": null, "navigable": false, "externalTarget": null, "status": "source_trace_candidate", "parentEnvelope": "p38-west"}, {"id": "p38-doorE", "title": "东侧卫浴门洞候选", "role": "door_threshold", "pointsPx": [[1796, 774], [1820, 775]], "closed": false, "uncertaintyPx": 3, "name": null, "kind": null, "gender": null, "navigable": false, "externalTarget": null, "status": "source_trace_candidate", "parentEnvelope": "p38-east"}], "walls": [{"id": "p38-north-wall", "pointsPx": [[1737, 592], [1916, 598]]}, {"id": "p38-west-wall", "pointsPx": [[1737, 592], [1732, 771], [1753, 771]]}, {"id": "p38-central-wall", "pointsPx": [[1837, 595], [1834, 707], [1784, 706], [1782, 773]]}, {"id": "p38-east-wall", "pointsPx": [[1916, 598], [1912, 753]]}, {"id": "p38-south-wall", "pointsPx": [[1820, 775], [1831, 775], [1832, 752], [1912, 753]]}, {"id": "p38-south-short-wall", "pointsPx": [[1782, 773], [1796, 774]]}], "elevationM": null}], "revisionNote": "Supervisor rechecked omitted short south wall in all five enlarged sources after GLM observation; doorW endpoints use wall-centerline candidates, not measured opening width. Corrected west sanitary perimeter to stair-side wall after supervisor overlay, including washbasin zone; GLM missed this source interpretation error.", "sourceInputs": [{"role": "input", "path": ".work/ds_loop/auxiliary_sanitary/sanitary_readings.json", "sha256": "88a3b6a29e6659fbaf3ef8bc03cd4738ca04b8d90d49a314267f4ce174987f11"}, {"role": "module", "path": ".work/ds_loop/auxiliary_sanitary/build_sanitary_package.py", "sha256": "d27c72e2e9216f7d1239bca7f4738e09c833a06db81ff06c24733a94727ebfe4"}, {"role": "source", "path": "tmp/pdf_scheme2_renders/originals/p34.jpg", "sha256": "8308b7d7d239fa9fde8b7ce9448d78c484876d42772a5717620ecdf72116011a"}, {"role": "source", "path": ".work/ds_loop/auxiliary_sanitary/p34_source.png", "sha256": "56dc26e20578436859f2529ae8a86b733ac813a4708e57585566944a11fe38c6"}, {"role": "source", "path": "tmp/pdf_scheme2_renders/originals/p35.jpg", "sha256": "3413b4f64437f0c15ba8ad4fac4ce43b0cd0e6de29ae310dc0e2cca7bf3365d2"}, {"role": "source", "path": ".work/ds_loop/auxiliary_sanitary/p35_source.png", "sha256": "0542da968fc3968377ff24a110c32d7e4ed91c0625d9aeba1be70c8df4aeb03e"}, {"role": "source", "path": "tmp/pdf_scheme2_renders/originals/p36.jpg", "sha256": "daa6605f822766130b74ba489d4fb547c70db5a25ce6f4eecbd2555304dfb99b"}, {"role": "source", "path": ".work/ds_loop/auxiliary_sanitary/p36_source.png", "sha256": "9918d5db7722c3b43d8f412a0d28e5b47ef606b944874c9857d52669d369c89a"}, {"role": "source", "path": "tmp/pdf_scheme2_renders/originals/p37.jpg", "sha256": "de06ed8b33b4c2630941336c246dc827416f32ead638caf37c1da6163f87002e"}, {"role": "source", "path": ".work/ds_loop/auxiliary_sanitary/p37_source.png", "sha256": "0d16c61f90644713b91af2fd08b8e47df0e15174e7cfea292e0094ce1917c91a"}, {"role": "source", "path": "tmp/pdf_scheme2_renders/originals/p38.jpg", "sha256": "32d80778f321e7cfef78df474bf6ebcd02db00eb703d9585e68ea8ec835880aa"}, {"role": "source", "path": ".work/ds_loop/auxiliary_sanitary/p38_source.png", "sha256": "e0fd7a3a69709d5e322ca055a9e6a58d0d9e3829c4215c556a9177f009482fc9"}], "stats": {"pageCount": 5, "envelopes": 10, "shaftSymbols": 10, "cabinetSymbols": 10, "doorThresholds": 10, "wallPolylines": 30, "navigationLinksAdded": 0}};
+const SANITARY_URLS={".work/ds_loop/auxiliary_sanitary/p34_source.png": "crops/p34_source.png", ".work/ds_loop/auxiliary_sanitary/p35_source.png": "crops/p35_source.png", ".work/ds_loop/auxiliary_sanitary/p36_source.png": "crops/p36_source.png", ".work/ds_loop/auxiliary_sanitary/p37_source.png": "crops/p37_source.png", ".work/ds_loop/auxiliary_sanitary/p38_source.png": "crops/p38_source.png"};</script>
+<script>/* 卫浴细部叠加层 · 依赖基础脚本 · 无网络加载 */
+(function () {
+  'use strict';
+  var NS = 'http://www.w3.org/2000/svg';
+  var AMBER = '#c89b3c', TEAL = 'rgba(64,160,150,0.16)', TEAL_S = 'rgba(64,160,150,0.85)',
+      WALL = 'rgba(210,214,220,0.6)', GREEN = '#5bbf6a', GOLD = '#ffd45e';
+  var NOTES = {
+    envelope: '轮廓含设施占用，不表示净使用面积',
+    shaft_symbol: '交叉方框符号，用途待核',
+    cabinet_symbol: '柜体折线符号，类别待核',
+    door_threshold: '门洞两端之间的候选线，不代表实体门槛或通行确认'
+  };
+  var panel, sel, info, focusBtn, srcBtn, clearBtn, cropImg;
+  var layer = null, featG = null, curPage = null;
+
+  function el(tag, attrs, text) {
+    var n = document.createElement(tag);
+    if (attrs) Object.keys(attrs).forEach(function (k) { n.setAttribute(k, attrs[k]); });
+    if (text != null) n.textContent = text;
+    return n;
+  }
+  function svgEl(tag, attrs) {
+    var n = document.createElementNS(NS, tag);
+    if (attrs) Object.keys(attrs).forEach(function (k) { n.setAttribute(k, attrs[k]); });
+    return n;
+  }
+  function pts(list) { return list.map(function (p) { return p[0] + ',' + p[1]; }).join(' '); }
+  function bbox(list) {
+    var xs = list.map(function (q) { return q[0]; }), ys = list.map(function (q) { return q[1]; });
+    return { x1: Math.min.apply(null, xs), x2: Math.max.apply(null, xs), y1: Math.min.apply(null, ys), y2: Math.max.apply(null, ys) };
+  }
+  function pageOf() {
+    if (typeof SANITARY_DATA !== 'object' || !SANITARY_DATA || !SANITARY_DATA.pages) return null;
+    if (typeof DATA !== 'object' || !DATA || !DATA.floors) return null;
+    var p = DATA.floors[floorIdx] && DATA.floors[floorIdx].page;
+    for (var i = 0; i < SANITARY_DATA.pages.length; i++) if (SANITARY_DATA.pages[i].page === p) return SANITARY_DATA.pages[i];
+    return null;
+  }
+  function urlFor(pg) {
+    return (typeof SANITARY_URLS === 'object' && SANITARY_URLS && SANITARY_URLS[pg.crop]) || null;
+  }
+  function clearCrop() {
+    cropImg.hidden = true; cropImg.style.display = 'none';
+    cropImg.removeAttribute('src'); cropImg.alt = '';
+    srcBtn.textContent = '查看局部原图';
+  }
+  function restore(G) {
+    var prim = G.querySelector('.san-primary');
+    if (prim) prim.setAttribute('stroke', prim.dataset.baseStroke || 'none');
+    G.removeAttribute('data-selected');
+  }
+  function clearFeature(silent) {
+    if (featG) { restore(featG); featG = null; }
+    clearCrop();
+    sel.value = '';
+    if (!silent) info.textContent = '未选择细部';
+  }
+  function selectFeature(G) {
+    var pg = pageOf(); if (!pg || !G) return;
+    if (featG) restore(featG);
+    clearCrop();
+    featG = G; G.setAttribute('data-selected', '1');
+    var prim = G.querySelector('.san-primary');
+    if (prim) prim.setAttribute('stroke', GOLD);
+    var role = G.getAttribute('data-role');
+    info.textContent = G.getAttribute('data-title') + ' · 源图第 ' + pg.page + ' 页 / 第 ' + pg.level + ' 层 · 图纸转录候选 · 现场待核 · 不参与导航 · ' + (NOTES[role] || '');
+    sel.value = G.getAttribute('data-sanitid');
+    selected = null;
+    if (typeof paintSel === 'function') paintSel();
+    if (typeof showDetail === 'function') showDetail(DATA.floors[floorIdx]);
+    var oldClear=document.getElementById('featureClear'); if(oldClear) oldClear.click();
+  }
+  function populate() {
+    curPage = pageOf();
+    sel.textContent = '';
+    var cur = null;
+    if (typeof DATA === 'object' && DATA && DATA.floors) cur = DATA.floors[floorIdx];
+    sel.appendChild(el('option', { value: '' }, '选择细部…'));
+    if (curPage) curPage.features.forEach(function (f) { sel.appendChild(el('option', { value: f.id }, f.title)); });
+    if (cur && cur.level != null) {
+      sel.firstChild.textContent = '选择细部…（当前第 ' + cur.level + ' 层 / 源图第 ' + cur.page + ' 页' + (curPage ? '' : ' · 无卫浴候选') + '）';
+    }
+    [sel, focusBtn, srcBtn].forEach(function (b) {
+      if (curPage) b.removeAttribute('disabled'); else b.setAttribute('disabled', '');
+    });
+  }
+  function removePending() {
+    var exc = document.getElementById('excludedG'); if (!exc || !curPage) return;
+    var regs=DATA.floors[floorIdx].excludedRegions||[];
+    var paths=Array.from(exc.querySelectorAll('path')),labels=Array.from(exc.querySelectorAll('text'));
+    regs.forEach(function(r,i){if(r.id.endsWith('-sanitary-pending')){if(paths[i]) paths[i].remove();if(labels[i]) labels[i].remove();}});
+  }
+  function render() {
+    if (!layer) return;
+    clearFeature(); layer.textContent = ''; featG = null;
+    curPage=pageOf();
+    removePending();
+    var pg = curPage = pageOf();
+    if (!pg) { populate(); return; }
+    var gEnv = svgEl('g');
+    var gWall = svgEl('g', { 'pointer-events': 'none' });
+    var gFeat = svgEl('g');
+    var envs = pg.features.filter(function (f) { return f.role === 'envelope'; });
+    var others = pg.features.filter(function (f) { return f.role !== 'envelope'; });
+    envs.forEach(function (f) {
+      var G = mkGroup(f);
+      G.appendChild(svgEl('polygon', { 'class':'san-primary','data-base-stroke':'none',points: pts(f.pointsPx), fill: '#244a4d', stroke: 'none', 'stroke-width': 1.4,'pointer-events':'all' }));
+      gEnv.appendChild(G);
+    });
+    (pg.walls || []).forEach(function (w) {
+      gWall.appendChild(svgEl('polyline', { points: pts(w.pointsPx), fill: 'none', stroke: WALL, 'stroke-width': 1.4, 'pointer-events': 'none' }));
+    });
+    others.forEach(function (f) {
+      var G = mkGroup(f);
+      var stroke = f.role === 'door_threshold' ? GREEN : AMBER;
+      if (f.role === 'door_threshold') {
+        G.appendChild(svgEl('polyline', { 'class': 'san-primary','data-base-stroke':stroke, points: pts(f.pointsPx), fill: 'none', stroke: stroke, 'stroke-width': 1.6, 'stroke-dasharray': '5 4', 'pointer-events': 'stroke' }));
+        G.appendChild(svgEl('polyline',{points:pts(f.pointsPx),fill:'none',stroke:'transparent','stroke-width':7,'pointer-events':'stroke'}));
+      } else {
+        G.appendChild(svgEl('polygon', { 'class': 'san-primary','data-base-stroke':stroke, points: pts(f.pointsPx), fill: '#443c2c', stroke: stroke, 'stroke-width': 1.2, 'pointer-events': 'all' }));
+      }
+      if (f.role === 'shaft_symbol' && f.closed) {
+        var b = bbox(f.pointsPx);
+        var xo = svgEl('g', { 'pointer-events': 'none' });
+        xo.appendChild(svgEl('line', { x1: b.x1, y1: b.y1, x2: b.x2, y2: b.y2, stroke: AMBER, 'stroke-width': 1 }));
+        xo.appendChild(svgEl('line', { x1: b.x1, y1: b.y2, x2: b.x2, y2: b.y1, stroke: AMBER, 'stroke-width': 1 }));
+        G.appendChild(xo);
+      }
+      gFeat.appendChild(G);
+    });
+    var gLab = svgEl('g', { 'pointer-events': 'none' });
+    envs.forEach(function (f) {
+      var t = svgEl('text', { x: f.pointsPx[0][0] + 23, y: f.pointsPx[0][1] + 45, fill: '#cfd6de', 'font-size': 10 });
+      t.textContent = /east/i.test(f.id) ? '东侧' : '西侧';
+      if (!t.textContent) return;
+      gLab.appendChild(t);
+    });
+    layer.appendChild(gEnv); layer.appendChild(gWall); layer.appendChild(gFeat); layer.appendChild(gLab);
+    populate();
+  }
+  function mkGroup(f) {
+    var G = svgEl('g', { tabindex: '0', role: 'button', 'aria-label': f.title + ' · 图纸转录候选 · 不参与导航', 'class': 'sanitary-feature', 'data-sanitid': f.id, 'data-role': f.role, 'data-title': f.title });
+    var t = svgEl('title'); t.textContent = f.title + ' · 图纸转录候选 · 现场待核 · 不参与导航'; G.appendChild(t);
+    G.addEventListener('click', function (ev) { ev.stopPropagation(); selectFeature(G); });
+    G.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Enter' || ev.key === ' ' || ev.key === 'Spacebar') { ev.preventDefault(); ev.stopPropagation(); selectFeature(G); }
+    });
+    return G;
+  }
+  function fitCrop() {
+    var pg = pageOf(); if (!pg || !pg.cropBoxPx) return;
+    var b = pg.cropBoxPx, m = 0.12;
+    var bw = b[2] - b[0], bh = b[3] - b[1];
+    var s = Math.min(W * (1 - 2 * m) / bw, H * (1 - 2 * m) / bh);
+    view.scale = s;
+    view.tx = W / 2 - s * (b[0] + bw / 2);
+    view.ty = H / 2 - s * (b[1] + bh / 2);
+    if (typeof applyView === 'function') applyView();
+  }
+  function toggleSource() {
+    var pg = pageOf(); if (!pg) return;
+    if (cropImg.getAttribute('src')) { clearCrop(); return; }
+    var u = urlFor(pg); if (!u) { info.textContent = '局部原图不可用'; return; }
+    cropImg.alt = '源图第 ' + pg.page + ' 页局部';
+    cropImg.src = u;
+    cropImg.hidden = false; cropImg.style.display = 'block';
+    srcBtn.textContent = '隐藏局部原图';
+  }
+  function build() {
+    panel = el('div', { id: 'sanitaryPanel', style: 'margin:8px 0;padding:8px;background:#15191e;color:#c9d1d9;border:1px solid #2b323b;border-radius:6px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12px;max-width:100%;box-sizing:border-box' });
+    panel.appendChild(el('div', { style: 'font-weight:600;width:100%' }, '卫浴细部 · 图纸候选'));
+    panel.appendChild(el('label', { for: 'sanitarySelect', style: 'color:#9aa4ae' }, '细部'));
+    sel = el('select', { id: 'sanitarySelect', style: 'background:#0f1318;color:#d5dbe1;border:1px solid #2b323b;border-radius:4px;padding:4px;flex:1 1 160px;min-width:0;max-width:100%' });
+    focusBtn = el('button', { id: 'sanitaryFocus', type: 'button', style: 'background:#1d232b;color:#d5dbe1;border:1px solid #2b323b;border-radius:4px;padding:4px 8px' }, '放大细部');
+    srcBtn = el('button', { id: 'sanitarySource', type: 'button', style: 'background:#1d232b;color:#d5dbe1;border:1px solid #2b323b;border-radius:4px;padding:4px 8px' }, '查看局部原图');
+    clearBtn = el('button', { id: 'sanitaryClear', type: 'button', style: 'background:#1d232b;color:#d5dbe1;border:1px solid #2b323b;border-radius:4px;padding:4px 8px' }, '清除');
+    info = el('div', { id: 'sanitaryInfo', style: 'width:100%;color:#9aa4ae' }, '未选择细部');
+    cropImg = el('img', { id: 'sanitaryCrop', alt: '', style: 'width:100%;max-width:280px;image-rendering:pixelated;display:none;margin-top:4px' });
+    cropImg.hidden = true;
+    panel.appendChild(sel); panel.appendChild(focusBtn); panel.appendChild(srcBtn); panel.appendChild(clearBtn);
+    panel.appendChild(info); panel.appendChild(cropImg);
+    panel.appendChild(el('div',{style:'width:100%;color:#9aa4ae;line-height:1.6'},'青色：卫浴候选轮廓 · 金色：设施符号 · 绿虚线：门洞候选'));
+    var fb = document.getElementById('floorBar');
+    if (fb && fb.parentNode) fb.parentNode.insertBefore(panel, fb.nextSibling);
+    var c = document.getElementById('content');
+    if (c) { layer = svgEl('g', { id: 'sanitaryG' }); c.appendChild(layer); }
+    sel.addEventListener('change', function () {
+      var id = sel.value;
+      if (featG) restore(featG); featG = null; clearCrop();
+      if (!id) { info.textContent = '未选择细部'; return; }
+      var g = layer && layer.querySelector('[data-sanitid="' + id + '"]');
+      if (g) selectFeature(g);
+    });
+    srcBtn.addEventListener('click', toggleSource);
+    clearBtn.addEventListener('click', function () { clearFeature(); });
+    focusBtn.addEventListener('click', fitCrop);
+    document.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Escape') { clearFeature(); }
+    });
+    var oldSelect=document.getElementById('featureSelect');
+    if(oldSelect)oldSelect.addEventListener('change',function(){clearFeature();});
+  }
+  function wrap() {
+    var origDraw = typeof draw === 'function' ? draw : null;
+    var origSel = typeof select === 'function' ? select : null;
+    if (origDraw) {
+      draw = function () { var r = origDraw.apply(this, arguments); render(); return r; };
+    }
+    if (origSel) {
+      select = function (id) { clearFeature(); return origSel.apply(this, arguments); };
+    }
+  }
+  function init() {
+    if (typeof SANITARY_DATA === 'undefined' || !SANITARY_DATA) return;
+    build(); wrap(); render();
+  }
+  document.addEventListener('DOMContentLoaded', init);
+})();
+</script>
+</body></html>

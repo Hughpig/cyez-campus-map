@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>总图位置核对 · 方案二 · 历史图纸 / 第41批</title>
+<style>/* 曹杨二中历史图纸核对 · 第41批 */
+
+:root {
+  --bg: #14161a;
+  --surface: #1c1f25;
+  --surface-2: #232730;
+  --line: #343a45;
+  --text: #eef1f5;
+  --muted: #b4bcc8;
+  --link: #5cc8e8;
+  --link-visited: #9fb8e8;
+  --focus: #ffd166;
+  --max: 1060px;
+  --radius: 6px;
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Segoe UI", "Microsoft YaHei", sans-serif;
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- shell ---------- */
+
+main.shell {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 28px 24px 64px;
+}
+
+/* ---------- masthead ---------- */
+
+.mast {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 20px;
+  margin-bottom: 8px;
+}
+
+.mast .kicker {
+  margin: 0 0 6px;
+  font-size: 0.8125rem;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.mast h1 {
+  margin: 0 0 10px;
+  font-size: 1.85rem;
+  line-height: 1.25;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  overflow-wrap: anywhere;
+}
+
+.mast .intro {
+  margin: 0;
+  max-width: 68ch;
+  color: var(--muted);
+  font-size: 1rem;
+}
+
+/* ---------- catalog ---------- */
+
+nav.catalog,
+#catalog {
+  margin: 24px 0 8px;
+  padding: 16px 18px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+nav.catalog h2,
+#catalog h2 {
+  margin: 0 0 10px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+nav.catalog ul,
+nav.catalog ol,
+#catalog ul,
+#catalog ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+}
+
+nav.catalog li,
+#catalog li {
+  margin: 0;
+  min-width: 0;
+}
+
+nav.catalog a,
+#catalog a {
+  display: inline-block;
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  text-decoration: none;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+nav.catalog a:hover,
+#catalog a:hover {
+  border-color: var(--link);
+}
+
+/* ---------- links ---------- */
+
+a {
+  color: var(--link);
+  text-underline-offset: 3px;
+}
+
+a:visited {
+  color: var(--link-visited);
+}
+
+a:hover {
+  color: #8fe0f5;
+}
+
+a:focus-visible,
+summary:focus-visible,
+details > summary:focus-visible,
+.button:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+/* ---------- sections ---------- */
+
+section.case {
+  margin-top: 40px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+  scroll-margin-top: 24px;
+}
+
+.case-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 14px;
+  margin-bottom: 6px;
+}
+
+.case-heading h2 {
+  margin: 0;
+  font-size: 1.35rem;
+  line-height: 1.3;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+
+.status {
+  display: inline-block;
+  padding: 2px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--muted);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  font-weight: 600;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+
+.summary {
+  margin: 0 0 12px;
+  max-width: 72ch;
+}
+
+.question {
+  margin: 0 0 20px;
+  max-width: 72ch;
+  padding: 10px 14px;
+  border-left: 3px solid var(--link);
+  background: var(--surface);
+  color: var(--text);
+}
+
+/* ---------- panels ---------- */
+
+.panels {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  min-width: 0;
+}
+
+.panels > * {
+  min-width: 0;
+}
+
+.panels figure,
+.panels details {
+  margin: 0;
+  min-width: 0;
+}
+
+.panels details {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 0 16px;
+}
+
+.panels details > summary {
+  cursor: pointer;
+  padding: 12px 0;
+  font-weight: 600;
+  list-style-position: outside;
+}
+
+.panels details[open] > summary {
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 12px;
+}
+
+.panels details > :not(summary) {
+  margin-bottom: 12px;
+}
+
+.panels details details {
+  background: transparent;
+  border: 0;
+  padding: 0;
+}
+
+.panels details details > summary {
+  padding: 8px 0;
+}
+
+figure.source {
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 10px;
+  margin: 0;
+}
+
+figure.source img {
+  display: block;
+  max-width: 100%;
+  width: auto;
+  height: auto;
+  max-height: 400px;
+  margin: 0 auto;
+  object-fit: contain;
+}
+
+figure.source figcaption,
+figure figcaption {
+  margin-top: 8px;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+/* captions inside white source frames stay readable */
+figure.source figcaption {
+  color: #4a5260;
+}
+
+/* ---------- action row ---------- */
+
+.action-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.action-row .button,
+.button {
+  display: inline-block;
+  padding: 8px 16px;
+  border: 1px solid var(--link);
+  border-radius: 4px;
+  color: var(--text);
+  background: var(--surface-2);
+  text-decoration: none;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.5;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+.action-row .button:hover,
+.button:hover {
+  background: #2b3140;
+  border-color: #8fe0f5;
+}
+
+/* ---------- responsive ---------- */
+
+@media (min-width: 720px) {
+  .panels {
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    align-items: start;
+  }
+}
+
+@media (max-width: 600px) {
+  main.shell {
+    padding: 20px 16px 48px;
+  }
+
+  .mast h1 {
+    font-size: 1.45rem;
+  }
+
+  section.case {
+    margin-top: 32px;
+  }
+
+  .case-heading h2 {
+    font-size: 1.2rem;
+  }
+
+  figure.source img {
+    max-height: 340px;
+  }
+}
+
+@media (max-width: 400px) {
+  main.shell {
+    padding: 16px 12px 40px;
+  }
+
+  nav.catalog ul,
+  nav.catalog ol,
+  #catalog ul,
+  #catalog ol {
+    display: block;
+  }
+
+  nav.catalog li,
+  #catalog li {
+    margin-bottom: 6px;
+  }
+
+  nav.catalog a,
+  #catalog a {
+    display: block;
+  }
+
+  .status {
+    font-size: 0.78125rem;
+  }
+
+  .action-row .button,
+  .button {
+    display: block;
+    width: 100%;
+    text-align: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+main.shell,.shell{max-width:1060px;margin:auto;padding:18px clamp(14px,3vw,42px) 48px}nav.catalog,.case-foot .links{display:flex;flex-wrap:wrap;gap:8px}.mast .kicker{margin-left:12px}.source a{color:#075371}.source img{max-width:100%}.case-foot{margin:16px 0}.case-foot p{font-size:.9rem}.intro h1{margin-bottom:4px}.intro p{margin-top:0}.case-heading{margin-bottom:12px}html{scroll-behavior:auto}</style>
+</head>
+<body>
+<div class="shell">
+<header class="mast">
+<a class="button" href="viewer.html#dataset=scheme2&amp;building=scheme2-campus&amp;floor=campus">返回交互地图</a>
+<span class="kicker">方案二 · 历史图纸 / 第41批</span>
+</header>
+<div class="intro">
+<h1>总图位置核对</h1>
+<p>从编号表、总图和专项图核对建筑位置。</p>
+</div>
+<nav id="catalog" class="catalog">
+<a href="#garage">地下汽车库</a>
+<a href="#plaza">下沉广场及展示厅</a>
+<a href="#auxiliary">文景楼 · 总图④</a>
+<a href="#administration">行政办公楼 · 总图⑦</a>
+<a href="#old-teaching">原老教学楼 · 总图⑥候选</a>
+</nav>
+<section id="garage" class="case" data-case="garage"><header class="case-heading"><h2>地下汽车库</h2><span class="status">已定位到建筑，边界待核</span></header><p class="summary">第12页用蓝色点线在①号建筑标出地下车库。第15页基地剖面 B–B 在文理综合楼（今称文萃楼）下标出“停车场”。第16页为历史方案中的150辆地下汽车库。</p><p class="question">专项平面和总图的比例与配准仍待核对，地下边界、出入口对应和现状容量暂缺实证。</p><div class="panels"><figure class="source"><a href="../../pdf_scheme2_renders/originals/p12.jpg" target="_blank" rel="noopener" aria-label="查看原页：第12页 · 总图中的车库符号"><img loading="lazy" src="sources/garage-map.png" alt="第12页 · 总图中的车库符号"></a><figcaption><strong>第12页 · 总图中的车库符号</strong> · 蓝色点线围在①号建筑处。 <a href="../../pdf_scheme2_renders/originals/p12.jpg" rel="noopener" target="_blank">查看原页</a></figcaption></figure><details><summary>第12页 · 图例</summary><figure class="source"><a href="../../pdf_scheme2_renders/originals/p12.jpg" target="_blank" rel="noopener" aria-label="查看原页：第12页 · 图例"><img loading="lazy" src="sources/garage-legend.png" alt="第12页 · 图例"></a><figcaption><strong>第12页 · 图例</strong> · 实心色块表示地面停车，点线表示地下车库。 <a href="../../pdf_scheme2_renders/originals/p12.jpg" rel="noopener" target="_blank">查看原页</a></figcaption></figure></details><details><summary>第15页 · 地下停车剖面</summary><figure class="source"><a href="../../pdf_scheme2_renders/originals/p15.jpg" target="_blank" rel="noopener" aria-label="查看原页：第15页 · 地下停车剖面"><img loading="lazy" src="sources/garage-section.png" alt="第15页 · 地下停车剖面"></a><figcaption><strong>第15页 · 地下停车剖面</strong> · 文理综合楼与地下“停车场”出现在同一剖面。 <a href="../../pdf_scheme2_renders/originals/p15.jpg" rel="noopener" target="_blank">查看原页</a></figcaption></figure></details><details><summary>第16页 · 专项图题</summary><figure class="source"><a href="../../pdf_scheme2_renders/originals/p16.jpg" target="_blank" rel="noopener" aria-label="查看原页：第16页 · 专项图题"><img loading="lazy" src="sources/garage-title.png" alt="第16页 · 专项图题"></a><figcaption><strong>第16页 · 专项图题</strong> · 可从专项平面查看原始图纸。 <a href="../../pdf_scheme2_renders/originals/p16.jpg" rel="noopener" target="_blank">查看原页</a></figcaption></figure></details></div><footer class="case-foot"><div class="links"><a class="button" href="viewer.html#dataset=scheme2&amp;building=garage&amp;floor=0">打开车库平面</a></div><p><a href="#catalog">返回目录</a></p></footer></section>
+<section id="plaza" class="case" data-case="plaza"><header class="case-heading"><h2>下沉广场及展示厅</h2><span class="status">位置待核</span></header><p class="summary">第17页有下沉广场、展示厅一层、展示厅二层和器械库四张平面，另附一张广场剖面。页首写“作业展示楼”，展示厅内写“作品展示”。</p><p class="question">第15页 A–A 和第17页剖面都出现 −1.200 的高差注记，可供对照。两张图缺少明确的广场名称与切线对应。四个平面在校园中的位置仍待核。</p><div class="panels"><figure class="source"><a href="../../pdf_scheme2_renders/originals/p17.jpg" target="_blank" rel="noopener" aria-label="查看原页：第17页 · 四张平面和一张剖面"><img loading="lazy" src="sources/plaza-overview.png" alt="第17页 · 四张平面和一张剖面"></a><figcaption><strong>第17页 · 四张平面和一张剖面</strong> · 各小图按图纸标题分开阅读。 <a href="../../pdf_scheme2_renders/originals/p17.jpg" rel="noopener" target="_blank">查看原页</a></figcaption></figure><details><summary>第17页 · 下沉广场剖面</summary><figure class="source"><a href="../../pdf_scheme2_renders/originals/p17.jpg" target="_blank" rel="noopener" aria-label="查看原页：第17页 · 下沉广场剖面"><img loading="lazy" src="sources/plaza-section.png" alt="第17页 · 下沉广场剖面"></a><figcaption><strong>第17页 · 下沉广场剖面</strong> · 台阶和标高描述广场本身。 <a href="../../pdf_scheme2_renders/originals/p17.jpg" rel="noopener" target="_blank">查看原页</a></figcaption></figure></details><details><summary>第15页 · 基地剖面 A–A 局部</summary><figure class="source"><a href="../../pdf_scheme2_renders/originals/p15.jpg" target="_blank" rel="noopener" aria-label="查看原页：第15页 · 基地剖面 A–A 局部"><img loading="lazy" src="sources/plaza-context.png" alt="第15页 · 基地剖面 A–A 局部"></a><figcaption><strong>第15页 · 基地剖面 A–A 局部</strong> · 文理教学楼附近有地面高差，该处未写“下沉广场”。 <a href="../../pdf_scheme2_renders/originals/p15.jpg" rel="noopener" target="_blank">查看原页</a></figcaption></figure></details></div><footer class="case-foot"><div class="links"><a class="button" href="viewer.html#dataset=scheme2&amp;building=plaza&amp;floor=0">广场平面</a><a class="button" href="viewer.html#dataset=scheme2&amp;building=plaza&amp;floor=1">展示厅一层</a><a class="button" href="viewer.html#dataset=scheme2&amp;building=plaza&amp;floor=2">展示厅二层</a><a class="button" href="viewer.html#dataset=scheme2&amp;building=plaza&amp;floor=3">器械库平面</a></div><p><a href="#catalog">返回目录</a></p></footer></section>
+<section id="auxiliary" class="case" data-case="auxiliary"><header class="case-heading"><h2>文景楼 · 总图④</h2><span class="status">历史楼号已核</span></header><p class="summary">第2页编号表将“国际教育中心辅助楼”列作4#。第6页的④落在斜翼圆端。第34页图题是“国际教学部辅助楼（原附校综合楼）”，与楼层组对应。</p><p class="question">④号所在的斜翼圆端可打开文景楼楼层。北侧条形屋顶没有独立圈号，其归属和两翼的楼层高度仍待核。</p><div class="panels"><figure class="source"><a href="../../pdf_scheme2_renders/originals/p02.jpg" target="_blank" rel="noopener" aria-label="查看原页：第2页 · 国际教育中心辅助楼 4#"><img loading="lazy" src="sources/id4.png" alt="第2页 · 国际教育中心辅助楼 4#"></a><figcaption><strong>第2页 · 国际教育中心辅助楼 4#</strong> · 编号表原文和号码。 <a href="../../pdf_scheme2_renders/originals/p02.jpg" rel="noopener" target="_blank">查看原页</a></figcaption></figure><details><summary>第6页 · 圈号④及北侧屋顶</summary><figure class="source"><a href="../../pdf_scheme2_renders/originals/p06.jpg" target="_blank" rel="noopener" aria-label="查看原页：第6页 · 圈号④及北侧屋顶"><img loading="lazy" src="sources/roof4.png" alt="第6页 · 圈号④及北侧屋顶"></a><figcaption><strong>第6页 · 圈号④及北侧屋顶</strong> · 圈号直接印在圆端内。 <a href="../../pdf_scheme2_renders/originals/p06.jpg" rel="noopener" target="_blank">查看原页</a></figcaption></figure></details><details><summary>第34页 · 辅助楼图题</summary><figure class="source"><a href="../../pdf_scheme2_renders/originals/p34.jpg" target="_blank" rel="noopener" aria-label="查看原页：第34页 · 辅助楼图题"><img loading="lazy" src="sources/title4.png" alt="第34页 · 辅助楼图题"></a><figcaption><strong>第34页 · 辅助楼图题</strong> · 保留原图所用楼名。 <a href="../../pdf_scheme2_renders/originals/p34.jpg" rel="noopener" target="_blank">查看原页</a></figcaption></figure></details></div><footer class="case-foot"><div class="links"><a class="button" href="viewer.html#dataset=scheme2&amp;building=auxiliary&amp;floor=1">打开文景楼楼层</a><a class="button" href="correspondence.html#case=auxiliary">逐页轮廓对照</a></div><p><a href="#catalog">返回目录</a></p></footer></section>
+<section id="administration" class="case" data-case="administration"><header class="case-heading"><h2>行政办公楼 · 总图⑦</h2><span class="status">历史楼号已核</span></header><p class="summary">编号表的“行政办公楼 7#”与第58页楼层图题同名。第6页有标⑦的七层屋顶，第60页为三至七层共用图。楼层目录沿用“文瑞楼”。</p><p class="question">这次核对的是历史图纸的编号。今天的楼名和使用情况可在现场审核时另行记录。</p><div class="panels"><figure class="source"><a href="../../pdf_scheme2_renders/originals/p02.jpg" target="_blank" rel="noopener" aria-label="查看原页：第2页 · 行政办公楼 7#"><img loading="lazy" src="sources/id7.png" alt="第2页 · 行政办公楼 7#"></a><figcaption><strong>第2页 · 行政办公楼 7#</strong> · 编号表的建筑名称与楼层图题一致。 <a href="../../pdf_scheme2_renders/originals/p02.jpg" rel="noopener" target="_blank">查看原页</a></figcaption></figure><details><summary>第6页 · 圈号⑦</summary><figure class="source"><a href="../../pdf_scheme2_renders/originals/p06.jpg" target="_blank" rel="noopener" aria-label="查看原页：第6页 · 圈号⑦"><img loading="lazy" src="sources/roof7.png" alt="第6页 · 圈号⑦"></a><figcaption><strong>第6页 · 圈号⑦</strong> · 源总图在屋顶上印有圈号和层数。 <a href="../../pdf_scheme2_renders/originals/p06.jpg" rel="noopener" target="_blank">查看原页</a></figcaption></figure></details><details><summary>第58页 · 行政办公楼图题</summary><figure class="source"><a href="../../pdf_scheme2_renders/originals/p58.jpg" target="_blank" rel="noopener" aria-label="查看原页：第58页 · 行政办公楼图题"><img loading="lazy" src="sources/title7.png" alt="第58页 · 行政办公楼图题"></a><figcaption><strong>第58页 · 行政办公楼图题</strong> · 采用图题定位楼层资料。 <a href="../../pdf_scheme2_renders/originals/p58.jpg" rel="noopener" target="_blank">查看原页</a></figcaption></figure></details></div><footer class="case-foot"><div class="links"><a class="button" href="viewer.html#dataset=scheme2&amp;building=wenrui&amp;floor=1">打开行政办公楼楼层</a><a class="button" href="correspondence.html#case=administration">逐页轮廓对照</a></div><p><a href="#catalog">返回目录</a></p></footer></section>
+<section id="old-teaching" class="case" data-case="old-teaching"><header class="case-heading"><h2>原老教学楼 · 总图⑥候选</h2><span class="status">名称关系待核</span></header><p class="summary">第2页的6#写作“国内部教学辅助楼”，第39至42页的图题为“原老教学楼”。三层和长条轮廓相符。</p><p class="question">还需要能把这两个名称直接对应起来的图纸或记录。</p><div class="panels"><figure class="source"><a href="../../pdf_scheme2_renders/originals/p02.jpg" target="_blank" rel="noopener" aria-label="查看原页：第2页 · 国内部教学辅助楼 6#"><img loading="lazy" src="sources/id6.png" alt="第2页 · 国内部教学辅助楼 6#"></a><figcaption><strong>第2页 · 国内部教学辅助楼 6#</strong> · 编号表使用的名称。 <a href="../../pdf_scheme2_renders/originals/p02.jpg" rel="noopener" target="_blank">查看原页</a></figcaption></figure><details><summary>第6页 · 圈号⑥</summary><figure class="source"><a href="../../pdf_scheme2_renders/originals/p06.jpg" target="_blank" rel="noopener" aria-label="查看原页：第6页 · 圈号⑥"><img loading="lazy" src="sources/roof6.png" alt="第6页 · 圈号⑥"></a><figcaption><strong>第6页 · 圈号⑥</strong> · 总图标为三层长条建筑。 <a href="../../pdf_scheme2_renders/originals/p06.jpg" rel="noopener" target="_blank">查看原页</a></figcaption></figure></details><details><summary>第39页 · 原老教学楼图题</summary><figure class="source"><a href="../../pdf_scheme2_renders/originals/p39.jpg" target="_blank" rel="noopener" aria-label="查看原页：第39页 · 原老教学楼图题"><img loading="lazy" src="sources/title6.png" alt="第39页 · 原老教学楼图题"></a><figcaption><strong>第39页 · 原老教学楼图题</strong> · 楼层图使用的名称。 <a href="../../pdf_scheme2_renders/originals/p39.jpg" rel="noopener" target="_blank">查看原页</a></figcaption></figure></details></div><footer class="case-foot"><div class="links"><a class="button" href="viewer.html#dataset=scheme2&amp;building=old_teaching&amp;floor=1">打开原老教学楼楼层</a><a class="button" href="correspondence.html#case=old-teaching">逐页轮廓对照</a></div><p><a href="#catalog">返回目录</a></p></footer></section>
+</div>
+</body>
+</html>

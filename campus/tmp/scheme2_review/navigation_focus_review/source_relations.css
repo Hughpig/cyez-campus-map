@@ -1,0 +1,139 @@
+/* Source relationship panel — scoped to .source-relation-* only. */
+
+.source-relation-card {
+  box-sizing: border-box;
+  margin: 0 0 12px;
+  padding: 12px;
+  border: 1px solid #354051;
+  border-radius: 4px;
+  background: #1b1f27;
+  color: #e3e7ee;
+  font-size: 12px;
+  line-height: 1.5;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.source-relation-card[hidden] {
+  display: none;
+}
+
+.source-relation-title {
+  display: block;
+  margin: 0 0 6px;
+  padding: 0;
+  font-size: 14px;
+  line-height: 1.35;
+  font-weight: 600;
+  color: #e3e7ee;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.source-relation-title:focus-visible {
+  outline: 2px solid #91cfef;
+  outline-offset: 2px;
+}
+
+.source-relation-summary,
+.source-relation-limit {
+  margin: 0 0 6px;
+  font-size: 12px;
+  line-height: 1.5;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.source-relation-summary {
+  color: #e3e7ee;
+}
+
+.source-relation-limit {
+  color: #aab3c2;
+  font-size: 12px;
+}
+
+.source-relation-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 6px 0 0;
+  min-width: 0;
+}
+
+.source-relation-action {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  max-width: 100%;
+  margin: 0;
+  padding: 4px 10px;
+  border: 1px solid #354051;
+  border-radius: 4px;
+  background: #14161a;
+  color: #91cfef;
+  font-size: 12px;
+  line-height: 1.4;
+  text-decoration: none;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.source-relation-action:hover {
+  border-color: #91cfef;
+  color: #91cfef;
+}
+
+.source-relation-action:focus-visible {
+  outline: 2px solid #91cfef;
+  outline-offset: 2px;
+}
+
+.source-relation-evidence {
+  margin: 6px 0 0;
+  padding: 0;
+  border-top: 1px solid #354051;
+  color: #aab3c2;
+  font-size: 12px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.source-relation-evidence > summary {
+  padding: 6px 0 4px;
+  color: #aab3c2;
+  font-size: 12px;
+  line-height: 1.4;
+  cursor: pointer;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.source-relation-evidence > summary:focus-visible {
+  outline: 2px solid #91cfef;
+  outline-offset: 2px;
+}
+
+.source-relation-evidence a {
+  display: block;
+  margin: 0 0 4px;
+  padding: 2px 0;
+  color: #91cfef;
+  font-size: 12px;
+  line-height: 1.5;
+  text-decoration: underline;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.source-relation-evidence a:focus-visible {
+  outline: 2px solid #91cfef;
+  outline-offset: 2px;
+}
+
+@media (max-width: 600px) {
+  .source-relation-action {
+    min-height: 44px;
+  }
+}
