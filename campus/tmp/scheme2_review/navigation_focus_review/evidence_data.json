@@ -1,6 +1,6 @@
 {
   "schemaVersion": "source-correspondence/2",
-  "uiVersion": "campus-site-20261202-b41-plaza-wing-review",
+  "uiVersion": "campus-site-20261226-b54-site-review",
   "status": "historical-source-review",
   "sourceScheme": "scheme2",
   "formalMerged": false,
@@ -1426,7 +1426,7 @@
     },
     {
       "id": "administration",
-      "title": "行政办公楼 · 总图⑦",
+      "title": "⑦ 文心楼 · 旧图行政办公楼",
       "buildingId": "wenrui",
       "sourceTitle": "行政办公楼",
       "siteIds": [
@@ -1434,27 +1434,27 @@
       ],
       "candidateLabel": "总图⑦：7F近方形屋顶",
       "support": [
-        "编号表的“行政办公楼 7#”与第58页楼层图题同名。第6页有标⑦的七层屋顶，第60页为三至七层共用图。楼层目录沿用“文瑞楼”。",
+        "⑦现名文心楼。方案二第 2 页编号表和第 58 页图题将它称为“行政办公楼”。第 60 页是旧方案三至七层共用图。",
         "总图⑦为近方形七层屋顶，第60页为三至七层共用图。"
       ],
       "limits": [
-        "这次核对的是历史图纸的编号。今天的楼名和使用情况可在现场审核时另行记录。"
+        "楼名已确认。七层是旧规划的层数，今天的房间布局和通行情况需另行核对。"
       ],
       "rejected": [
-        "总图⑥是3F长条，与七层行政办公楼冲突；⑥→文瑞楼旧对应已排除。"
+        "⑥文瑞楼的三层长条轮廓与第 58 至 60 页行政办公楼的七层规划不符。"
       ],
-      "displayName": "文瑞楼",
+      "displayName": "文心楼",
       "status": "historical_number_verified",
       "adopted": true,
       "sourceTarget": {
         "buildingId": "wenrui",
         "targetFloor": "1",
         "displayName": "行政办公楼",
-        "qualification": "同套图纸的历史楼号 · 现状待核",
+        "qualification": "文心楼的方案二旧图。规划层数和布局仅供资料核对。",
         "evidence": [
           {
             "path": "tmp/scheme2_review/location_review/location_evidence.json",
-            "note": "编号表的“行政办公楼 7#”与第58页楼层图题同名。第6页有标⑦的七层屋顶，第60页为三至七层共用图。楼层目录沿用“文瑞楼”。"
+            "note": "⑦现名文心楼。方案二第 2 页编号表和第 58 页图题将它称为“行政办公楼”。第 60 页是旧方案三至七层共用图。"
           }
         ],
         "currentCampusMapping": null,
@@ -1785,7 +1785,7 @@
           "geometryQualification": "三至七层采用同一张来源图，仅计一张独立证据页。"
         }
       ],
-      "statusText": "历史楼号已核",
+      "statusText": "现名已确认 · 旧图楼号已核",
       "linkedSiteIds": [
         "s2-b7"
       ],
@@ -1793,7 +1793,7 @@
     },
     {
       "id": "old-teaching",
-      "title": "原老教学楼 · 总图⑥候选",
+      "title": "⑥ 文瑞楼 · 原老教学楼图纸待核",
       "buildingId": "old_teaching",
       "sourceTitle": "原老教学楼",
       "siteIds": [
@@ -1801,16 +1801,16 @@
       ],
       "candidateLabel": "总图⑥：3F长条屋顶",
       "support": [
-        "第2页的6#写作“国内部教学辅助楼”，第39至42页的图题为“原老教学楼”。三层和长条轮廓相符。",
+        "⑥现名文瑞楼。方案二第 2 页旧称“国内部教学辅助楼”。第 39 至 42 页题为“原老教学楼”，三层长条形轮廓相符。",
         "p39、p40、p42分别为一、二、三层，主尺寸61.9×16.5米，为三层长条。"
       ],
       "limits": [
-        "还需要能把这两个名称直接对应起来的图纸或记录。"
+        "楼名已确认。第 39 至 42 页是否就是⑥的楼层图，仍需能对应页码与楼号的资料。"
       ],
       "rejected": [
         "p41与p40的现有栅格逐字节相同，不作为第四张独立楼层证据。"
       ],
-      "displayName": "原老教学楼（图纸名称·核对版）",
+      "displayName": "文瑞楼（原老教学楼图纸对应待核）",
       "status": "candidate_only_no_link",
       "adopted": false,
       "sourceTarget": null,
@@ -2026,7 +2026,7 @@
           "floorKey": "3"
         }
       ],
-      "statusText": "名称关系待核",
+      "statusText": "现名已确认 · 旧图对应待核",
       "linkedSiteIds": [],
       "defaultSiteId": "s2-b6"
     }

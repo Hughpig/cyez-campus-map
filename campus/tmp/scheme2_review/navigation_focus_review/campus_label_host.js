@@ -17,8 +17,10 @@
     if(!campus||!check?.checked||!vb){
       root.CampusLabelRenderer.clear(svg);if(native)native.removeAttribute('visibility');return;
     }
-    const items=curData().rooms.filter(r=>r.nameOrigin!=='unlabeled').map(r=>({id:r.id,name:r.name,lines:displayLines(r),anchor:SiteGeometry.anchor(r),accent:r.id==='cam-055',labelOffset:r.id==='cam-055'?[48,0]:[0,0]}));
-    items.sort((a,b)=>Number(b.accent)-Number(a.accent));
+    const rect=svg.getBoundingClientRect();
+    const pixelsPerUnit=Math.min(rect.width/vb.w,rect.height/vb.h);
+    const rooms=root.CampusBrowsePolicy.labelItems(curData().rooms,{pixelsPerUnit,selectedId:selId});
+    const items=rooms.map(r=>({id:r.id,name:r.name,lines:displayLines(r),anchor:SiteGeometry.anchor(r),accent:r.id==='cam-055',labelOffset:r.id==='cam-055'?[48,0]:[0,0]}));
     const group=root.CampusLabelRenderer.render(svg,items,vb);
     if(native){if(group)native.setAttribute('visibility','hidden');else native.removeAttribute('visibility');}
   }

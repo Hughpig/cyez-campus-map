@@ -223,7 +223,7 @@
     };
   }
 
-  function parse(text, catalog, baseline) {
+  function decode(text) {
     if (typeof text !== 'string') fail('输入必须为文本');
     var bytes;
     try {
@@ -240,7 +240,32 @@
     } catch (e) {
       fail('JSON 解析失败');
     }
-    return validate(data, catalog, baseline);
+    return data;
+  }
+
+  function parse(text, catalog, baseline) {
+    return validate(decode(text), catalog, baseline);
+  }
+
+  // The reviewed 53 → 54 transition preserved all spatial keys and geometry.
+  // 55 uses the same data as 54. Do not carry this exception to a new baseline.
+  function parseSupported(text, data) {
+    const raw = decode(text);
+    const migration = data.compatibleB53;
+    const legacy = migration && same(migration.to, data.baseline) && same(migration.from, raw?.baseline);
+    const envelope = validate(raw, data.catalog, legacy ? migration.from : data.baseline);
+    const notice = legacy ? '第 53 版目录曾把方案二⑦误写为文瑞楼，现显示文心楼。⑥为文瑞楼。位置编号和记录原文保持不变。' : '';
+    return { envelope, notice };
+  }
+
+  // A valid collection may exceed the import limit in UTF-8, even without indentation.
+  function serialize(envelope) {
+    const encoder = new TextEncoder();
+    const pretty = JSON.stringify(envelope, null, 2) + '\n';
+    if (encoder.encode(pretty).length <= MAX_BYTES) return pretty;
+    const compact = JSON.stringify(envelope);
+    if (encoder.encode(compact).length <= MAX_BYTES) return compact;
+    fail('合计超过 2 MiB，本次操作未更改已有记录。请先导出已有记录，再分批保存。');
   }
 
   function deepSame(a, b) {
@@ -270,5 +295,5 @@
     return deepSame(a, b);
   }
 
-  return { validate: validate, parse: parse, same: same };
+  return { validate, parse, same, parseSupported, serialize, MAX_BYTES };
 });

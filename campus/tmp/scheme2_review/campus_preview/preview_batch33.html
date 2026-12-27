@@ -137905,6 +137905,13 @@ const CampusReviewLinks=(()=>{
   return{install};
 })();
 const DATA=JSON.parse(document.getElementById('viewData').textContent),$=id=>document.getElementById(id);
+// Use the confirmed name in the live view. Keep historical review keys and the embedded source unchanged.
+const site7 = DATA.buildings.find(b => b.id === 'wenrui');
+if (site7) site7.buildingName = '文心楼（旧图·行政办公楼）';
+for (const item of DATA.reviewItems) {
+  if (item.id === 'wr-height') item.detail = '文心楼的方案二旧图标高和楼梯层差仍待核对。';
+  if (item.id === 'wenrui-current-names') item.title = '房间名称与布局';
+}
 const svg=$('svg'),wrap=$('canvasWrap'),levelNames=['','一','二','三','四','五','六','七'],stairNames={west:'西侧楼梯',central:'中央楼梯',east:'东侧楼梯',spiral:'景观旋转楼梯',northwest:'西北楼梯',southwest:'西南楼梯',northeast:'东北楼梯',southeast:'东南楼梯'};
 let currentBuilding='wenjie',level=1,selected=null,selectedStair=null,vb=null,drag=null,dragged=false,reviewUI=null,activeReview=null;
 const building=()=>DATA.buildings.find(b=>b.id===currentBuilding);

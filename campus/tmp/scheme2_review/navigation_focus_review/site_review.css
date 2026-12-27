@@ -1,0 +1,61 @@
+#topbar #reviewOpen { color:#a9d2ff; padding:6px 10px; font:inherit; }
+#reviewDialog {
+  --review-line:#3a4351; --review-muted:#b0bccc;
+  width:min(960px,96vw); max-width:none; max-height:94vh; max-height:94dvh; margin:auto;
+  color:var(--text); background:var(--panel); border:1px solid #465164; border-radius:12px;
+  font-size:14px; box-shadow:0 20px 100px #0009; overflow:hidden;
+}
+#reviewDialog[open] { display:flex; flex-direction:column; }
+#reviewDialog::backdrop { background:#090d14bf; }
+#reviewDialog header, .review-toolbar, .review-actions, #reviewEvidence {
+  display:flex; align-items:center; justify-content:space-between; gap:12px;
+}
+#reviewDialog header { padding:12px 20px; border-bottom:1px solid var(--review-line); }
+#reviewDialog h2 { font-size:18px; letter-spacing:.04em; }
+#reviewDialog h3 { font-size:15px; margin-top:3px; }
+#reviewDialog button, .review-actions a {
+  font:inherit; cursor:pointer; color:inherit; background:var(--panel2); padding:6px 12px;
+  border:1px solid var(--review-line); border-radius:6px; min-height:34px;
+}
+#reviewDialog a { color:#a9d2ff; text-underline-offset:3px; }
+#reviewDialog button:hover, .review-actions a:hover, #topbar #reviewOpen:hover { border-color:var(--accent); }
+#reviewDialog :focus-visible, #topbar #reviewOpen:focus-visible { outline:2px solid var(--sel); outline-offset:2px; }
+.review-body { padding:16px 20px 20px; overflow:auto; overscroll-behavior:contain; }
+#reviewTopics, #reviewPairs { display:flex; gap:6px; flex-wrap:wrap; }
+#reviewDialog #reviewTopics button[aria-pressed=true] { color:white; border-color:#65afff; background:#294a6d; }
+#reviewPairs { margin:10px 0 14px; border-bottom:1px solid var(--review-line); }
+#reviewDialog #reviewPairs button { background:none; border:none; border-bottom:2px solid transparent; border-radius:0; color:var(--review-muted); }
+#reviewDialog #reviewPairs button:is([aria-pressed=true],:hover) { color:#a8d0ff; border-color:#70b3ff; }
+.review-text { line-height:1.7; }
+#reviewQuestion { margin-top:8px; background:#172b32; border-left:3px solid #5ec6b7; color:#c7f3ec; padding:9px 12px; }
+.review-toolbar, #reviewEvidence, .review-caption span { color:var(--review-muted); font-size:13px; }
+.review-toolbar { padding:12px 0 8px; flex-wrap:wrap; gap:4px 10px; }
+.review-toolbar label { cursor:pointer; display:flex; align-items:center; gap:6px; }
+#reviewMark { width:16px; height:16px; accent-color:var(--accent); }
+#reviewViews { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+.review-view { min-width:0; background:#181c23; border:1px solid var(--review-line); border-radius:9px; overflow:hidden; }
+.review-caption, .review-actions { padding:10px 14px; }
+.review-view svg { background:#f6f8fc; height:clamp(185px,32vh,324px); cursor:default; }
+.review-view path { fill:#007ed53d; stroke:#006aca; stroke-width:2.5; stroke-linejoin:round; }
+.review-view line { stroke:#ee5400; stroke-width:5; stroke-linecap:round; }
+.review-plain .review-view :is(path,line) { visibility:hidden; }
+.review-actions { justify-content:flex-start; flex-wrap:wrap; gap:8px; }
+.review-actions a { text-decoration:none; background:transparent; }
+#reviewDialog .review-actions button { background:#254564; border-color:#466d94; color:white; }
+#reviewDialog .review-actions button:hover { background:#305984; }
+.review-actions a:last-child { margin-left:auto; border-color:transparent; text-decoration:underline; }
+#reviewEvidence:not(:empty) { padding-top:12px; }
+@media (max-width:720px) {
+  #reviewDialog { width:100%; max-height:100vh; max-height:100dvh; font-size:13px; border-radius:0; }
+  #reviewDialog header { padding:8px 12px; }
+  #reviewDialog h2 { font-size:16px; }
+  #reviewDialog button, .review-actions a { padding:7px 8px; min-height:38px; }
+  .review-body { padding:12px; }
+  #reviewTopics, #reviewPairs { gap:4px; }
+  #reviewPairs { margin:6px 0 10px; }
+  #reviewViews { grid-template-columns:minmax(0,1fr); }
+  .review-view svg { height:clamp(180px,56vw,330px); }
+  .review-actions, .review-caption { padding:8px; gap:5px; }
+  .review-toolbar label { min-height:34px; }
+  #topbar #reviewOpen { min-height:36px; }
+}

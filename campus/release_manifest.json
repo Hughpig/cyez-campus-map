@@ -1,7 +1,7 @@
 {
-  "version": "campus-site-20261203-b51-map-feedback",
-  "dataBaseline": "campus-site-20261203-b51-map-feedback",
-  "viewerBaseline": "campus-site-20261203-b45-navigation-focus-review",
+  "version": "campus-site-20261227-b56-imagery",
+  "dataBaseline": "campus-site-20261226-b54-site-review",
+  "viewerBaseline": "campus-site-20261227-b56-imagery",
   "files": {
     "img/b01f01.jpg": {
       "sha256": "4102411e04dea8ae7ffe04be491fa52b5bbb6d1e4b0f2ca41f88f2287d66adb1",
@@ -132,7 +132,7 @@
       "bytes": 68423
     },
     "index.html": {
-      "sha256": "5892fc562b96cc66c5d83121b3f0820596fd44027d6e3a3d9a42ec8c21a5052b",
+      "sha256": "1e9f4b2d6776ca2c9ba894bf8634297ea327bb8e9a65e34f5a3d21043b262085",
       "bytes": 933
     },
     "tmp/p06_300.png": {
@@ -588,8 +588,8 @@
       "bytes": 20119
     },
     "tmp/scheme2_review/campus_preview/preview_batch33.html": {
-      "sha256": "2d7dfdc292d0e6f8997b41135da070275026294c234b003781ef56d047a08aad",
-      "bytes": 4091127
+      "sha256": "4736ed8b55e17f4049ecbaef6b5eae2fbc1a468c4377754ba24ee6ae88638bab",
+      "bytes": 4091600
     },
     "tmp/scheme2_review/campus_review/p54_001_label.png": {
       "sha256": "154d9ab5651ed20894a4b16e50a321bf3b7cfddc5178df693d8fbdcc03590a44",
@@ -792,8 +792,8 @@
       "bytes": 31734
     },
     "tmp/scheme2_review/candidate_reconciliation/review.html": {
-      "sha256": "82d54485d4ff27b9d9604ac6aff8aa021a06cd175134bf3b34d9b5ca0f29e18c",
-      "bytes": 24527
+      "sha256": "096bf9b302fbd61ec63021251e837cf27c1de9dd081332e68dbdd27359218d4c",
+      "bytes": 24643
     },
     "tmp/scheme2_review/dormitory/p47_central_stair.png": {
       "sha256": "a8699c15bb46debccf105168bc94e6382a05839860bb800a7798220e7691bbef",
@@ -1415,17 +1415,37 @@
       "sha256": "49121c6b32611fe70a76e94731c779d650aad282bdb423841f2050ff54c8df5e",
       "bytes": 2330
     },
+    "tmp/scheme2_review/navigation_focus_review/browse_policy.js": {
+      "sha256": "5b1c5ab8318c070f58a3db0068f08ef8372d8aece959ba537fcff888a16af502",
+      "bytes": 4010
+    },
+    "tmp/scheme2_review/navigation_focus_review/browse_ux.css": {
+      "sha256": "a6c52a57c0bec17fe111031fe871ba02e66a568bcb46318a49299e3a267b9367",
+      "bytes": 700
+    },
+    "tmp/scheme2_review/navigation_focus_review/browse_ux.js": {
+      "sha256": "07738cb271f8313b109a957cb1a2c3b609c54d6320e3674cf40fcee0d19e862d",
+      "bytes": 1152
+    },
     "tmp/scheme2_review/navigation_focus_review/browse_view.js": {
       "sha256": "7139285591ea5d12242f002fdada484c870172793a9a034961286a7212abc1d0",
       "bytes": 4259
     },
     "tmp/scheme2_review/navigation_focus_review/campus_corrections.json": {
-      "sha256": "c51ab44e2f1257031429c216c83918ba3424fa63fd785b9a1dca4f42aed44654",
-      "bytes": 21776
+      "sha256": "f6b63777a42aa1f281fe1210bb3c968d5bf19aeaec9943e36d0b27370ff852af",
+      "bytes": 24895
+    },
+    "tmp/scheme2_review/navigation_focus_review/campus_imagery.css": {
+      "sha256": "2e0abdcb84a04bea8ea4aea0d547654211f494f80444c9ad1b6a0184b2094621",
+      "bytes": 3952
+    },
+    "tmp/scheme2_review/navigation_focus_review/campus_imagery.js": {
+      "sha256": "1e5b3818b62c98d1b54cacdf5a9979ddf858b6476cbf09b29ab4583e7558fea9",
+      "bytes": 10140
     },
     "tmp/scheme2_review/navigation_focus_review/campus_label_host.js": {
-      "sha256": "09a8db721531d5bc3fb681ead656484f7d4d8241c8cc339f01de8d9e79249a03",
-      "bytes": 1815
+      "sha256": "d7ebf4531cf98456789a3df5ae055fbcfa232a360be6bf29c863550087166e7f",
+      "bytes": 1923
     },
     "tmp/scheme2_review/navigation_focus_review/campus_label_layout.js": {
       "sha256": "c7249f1a850f70a811c5ec3e574e728c519c788f664f92c2b78e284b2a0fee9a",
@@ -1436,40 +1456,44 @@
       "bytes": 9766
     },
     "tmp/scheme2_review/navigation_focus_review/correspondence.html": {
-      "sha256": "d20b00c6f3493edeca2a3948f9b430b8130341fa862889ae8009e3c33b5aaee0",
-      "bytes": 34259
+      "sha256": "b673f65e68dc654a327de1b68f1c44647cc1bbdef5ed7217ffef3021f3957313",
+      "bytes": 34380
     },
     "tmp/scheme2_review/navigation_focus_review/drawer_focus.js": {
       "sha256": "802e6529c61e7724d45d09acf2c7ba17fe24e3eba39b2c218ed3201cb49d6550",
       "bytes": 11527
     },
     "tmp/scheme2_review/navigation_focus_review/evidence_data.json": {
-      "sha256": "f1ff04edacdb7416a92cabeac4134cb714b3667c86bbca33607478396b3fe33f",
-      "bytes": 49340
+      "sha256": "134999250759e1d36f92a3e6c6f51a618e5f36f335004ba379b186a26818a4b7",
+      "bytes": 49434
     },
     "tmp/scheme2_review/navigation_focus_review/field.css": {
       "sha256": "b8021dfe5d4694f92fd021d48ea016c61c8792196fcb80cb558a077af3623c2b",
       "bytes": 2690
     },
     "tmp/scheme2_review/navigation_focus_review/field.html": {
-      "sha256": "8434e7ee01568fa6c56be5ee7c91e1f3b9da5e610c0c870635fcc2233d4f763a",
-      "bytes": 1286
+      "sha256": "9b9f7c968c8566e0ce8442ca865360bf49966d1c8d013e7afa4b027696044bb9",
+      "bytes": 1462
     },
     "tmp/scheme2_review/navigation_focus_review/field_catalog.js": {
       "sha256": "aef9e620691565f21c2954e073427aaad38bf3155c852672542bf1280ee46600",
       "bytes": 5871
     },
     "tmp/scheme2_review/navigation_focus_review/field_data.js": {
-      "sha256": "d3b5261511c2dd7c47047f0498f5ba72873baa5b7cf4639452c23599f2839a9b",
-      "bytes": 92943
+      "sha256": "68827285258ed51a7db8011f37ebf08e896115d0d6810feb08b6673b3800f994",
+      "bytes": 93501
     },
     "tmp/scheme2_review/navigation_focus_review/field_files.js": {
-      "sha256": "13e0b80395ac07252426bc436a28165449f4bb0f2d0e543c2193c3fea6d4c31a",
-      "bytes": 4363
+      "sha256": "f14e950cbb7285c1dcb89fd4162dbc0e7f66264232b501211c9cffdce52134ab",
+      "bytes": 4441
+    },
+    "tmp/scheme2_review/navigation_focus_review/field_handoff.js": {
+      "sha256": "b98ce750ca2e3259f36c925358c7df5b35311b651fac2fd8bc82998d654e4475",
+      "bytes": 9097
     },
     "tmp/scheme2_review/navigation_focus_review/field_host.js": {
-      "sha256": "23f380d9ea053e7349157b80ef05445d1553d004bebd33ef4197c12d777cc940",
-      "bytes": 5657
+      "sha256": "875a6b18cb629d6ca13f3e197fe75e88e489a5108b2d5c77f32fcac0a6a29bf0",
+      "bytes": 7111
     },
     "tmp/scheme2_review/navigation_focus_review/field_launch.js": {
       "sha256": "eee4b0f342ff4c49db46a2e7c17a453194556ed5f0c228b20bce551fab69cd60",
@@ -1480,12 +1504,12 @@
       "bytes": 2319
     },
     "tmp/scheme2_review/navigation_focus_review/field_schema.js": {
-      "sha256": "57360765f46e01cccb11a5c869da70d5fe5dabaeea3f0f62ee2416ccba102726",
-      "bytes": 10466
+      "sha256": "94e8908684d2f76022d8f03e6a9fabfebe71a870b8f893941b9e5e0b40b9d426",
+      "bytes": 11742
     },
     "tmp/scheme2_review/navigation_focus_review/field_view.js": {
-      "sha256": "074f5267b7bd77fc693b4e2a3d220c457fc523ddb82ea44b4d093bc98c55e033",
-      "bytes": 16388
+      "sha256": "03f2f7f41105495ce1df9faab99cb54569b242c1def50382370b194049d3f64b",
+      "bytes": 16458
     },
     "tmp/scheme2_review/navigation_focus_review/floor_label_host.js": {
       "sha256": "7f1cb8b7e19438450f4a047b162bb410f3f13c21b9ffd29874c3946481fdba1d",
@@ -1519,9 +1543,21 @@
       "sha256": "cc2b6380f2e0574685dd946b29c3c4e6202574639d310212fd1fc2c5f9aab2e7",
       "bytes": 3744
     },
+    "tmp/scheme2_review/navigation_focus_review/handoff.css": {
+      "sha256": "c9c72f8e9564280997dc7f446c43af12d4e3c707a0c98f9fc6977a1ea55340c2",
+      "bytes": 3795
+    },
+    "tmp/scheme2_review/navigation_focus_review/handoff.html": {
+      "sha256": "30427ce60d9dd0ea10e0bca22f4f321552d9402dbbbc521a594dcc75915fe72b",
+      "bytes": 4017
+    },
+    "tmp/scheme2_review/navigation_focus_review/handoff_page.js": {
+      "sha256": "5ec9b1d9919a8c032f652784c6043c52bd940df2bff4356e5a0eed03f8ee029a",
+      "bytes": 8615
+    },
     "tmp/scheme2_review/navigation_focus_review/location_evidence.json": {
-      "sha256": "192212c565c76ad528e34382cb4a2a0a7d46b62da8ec8cf2bfff8b4b26bf298c",
-      "bytes": 12624
+      "sha256": "664730e582e01e9970aa040aad9b867c0776110d9ef3f20daec36b79132fc6b0",
+      "bytes": 12724
     },
     "tmp/scheme2_review/navigation_focus_review/lookup.css": {
       "sha256": "cb528e5d10defe1ff5f17cbcd0ee05a592e14dae4ad28a534dc8861a2d9cb1c5",
@@ -1536,32 +1572,44 @@
       "bytes": 6433
     },
     "tmp/scheme2_review/navigation_focus_review/lookup_index.js": {
-      "sha256": "fa9b360a6275363ae04e9c2f8ff748fda5ebd63480b063430cd5dcad9aab617d",
-      "bytes": 5952
+      "sha256": "8c81f962c1516e7eca3fbb3dc2a0b84736c0a0d9037f56f6243cd671822694b9",
+      "bytes": 6072
     },
     "tmp/scheme2_review/navigation_focus_review/lookup_query.js": {
-      "sha256": "e666d2c8bd11638e8ffd7704da34fed433626e4cda32d18ad83814f8214c0f9a",
-      "bytes": 6371
+      "sha256": "556f064a20d24fea6e9aac5b3ce62a8ee0b7ba5edb0bb8b265fa3f914ffb7e77",
+      "bytes": 6549
     },
     "tmp/scheme2_review/navigation_focus_review/lookup_view.js": {
       "sha256": "ce38be63f0ed96fe965a24e08271be7e92b5c0c212819061b9beb22d8c581ea2",
       "bytes": 11383
     },
     "tmp/scheme2_review/navigation_focus_review/model_data.json": {
-      "sha256": "c8aa017c6dde0e55f2767e2281dec12295152ada260674b77287376d4fb91031",
-      "bytes": 7116243
+      "sha256": "6a8b9d0f9a57b6f8358d21d24021a8eab977563163aeb68c3697d3ce64e5e6c9",
+      "bytes": 7113872
     },
     "tmp/scheme2_review/navigation_focus_review/positions.html": {
-      "sha256": "eceb80fca7d21e07d64b4453762f19fc35834f7aa145c104da6df3535996b0f2",
-      "bytes": 20970
+      "sha256": "3da55e4e623fbce65d5a989c4a7dfd121a25c728544987ec1401836a7b1ed4e6",
+      "bytes": 21090
     },
     "tmp/scheme2_review/navigation_focus_review/relations_integration.js": {
       "sha256": "ef8663ae2503427fc41d5d32ea8300184fb9caca5e82a8409bf014e7e74f6e76",
       "bytes": 3042
     },
+    "tmp/scheme2_review/navigation_focus_review/site_review.css": {
+      "sha256": "36c4930d74f9067166e53f432569c28e0e31f69781bdaef740314d140e1c50df",
+      "bytes": 4154
+    },
+    "tmp/scheme2_review/navigation_focus_review/site_review.js": {
+      "sha256": "97515ddfb5d9b53b8409c44e560db943a32700f8fb48a577dee84ba83b3b4e06",
+      "bytes": 10628
+    },
+    "tmp/scheme2_review/navigation_focus_review/site_review_host.js": {
+      "sha256": "e6950f199b91caecc042fe0f0064d1170add8088c43395362bcf5b5fdb722297",
+      "bytes": 7437
+    },
     "tmp/scheme2_review/navigation_focus_review/source_mapping.json": {
-      "sha256": "4b91a669f064182e4988aecb003f1995d45049eef5eb65f4c8973abe25777f39",
-      "bytes": 13117
+      "sha256": "42e1777bc9ff4fdc55202c6a59d298dbb4783ae5096b98d2f7ff77046b246567",
+      "bytes": 13601
     },
     "tmp/scheme2_review/navigation_focus_review/source_relations.css": {
       "sha256": "8359dcee1cf821159cc7d66e15f0aa1d2f31b8f490d3b45613b304f72e740c6b",
@@ -1574,6 +1622,10 @@
     "tmp/scheme2_review/navigation_focus_review/source_relations.json": {
       "sha256": "e10673dd74bdc843d4e081573ffcaf696b6298fc323611d3fa631606da59926c",
       "bytes": 4358
+    },
+    "tmp/scheme2_review/navigation_focus_review/sources/campus_imagery.jpg": {
+      "sha256": "1246f5ee9c3d770bbe73dd92d9cb284fba6c9f0cb187a91c3eb4d13bd4531b10",
+      "bytes": 1478540
     },
     "tmp/scheme2_review/navigation_focus_review/sources/garage-legend.png": {
       "sha256": "fb918c15ea902c71f71df686e024eac508d5e9adae476ac21716db088902775e",
@@ -1644,8 +1696,8 @@
       "bytes": 13121
     },
     "tmp/scheme2_review/navigation_focus_review/viewer.html": {
-      "sha256": "e92d063698a3ab63d03b31deef452f690a3e4cc8e65044575c61fbf06e607a37",
-      "bytes": 2356016
+      "sha256": "0dafb5df307287c603381df84711d016d894b9289620bbb9390951f849a47ccb",
+      "bytes": 2359540
     },
     "tmp/scheme2_review/old_teaching/p39_plan.png": {
       "sha256": "279927d7e1ab6ee84bcf7486c00ac31bea9f1c39e438fcff2637c1922e5aa0f2",
@@ -2920,11 +2972,11 @@
       "bytes": 885659
     },
     "viewer.html": {
-      "sha256": "5892fc562b96cc66c5d83121b3f0820596fd44027d6e3a3d9a42ec8c21a5052b",
+      "sha256": "1e9f4b2d6776ca2c9ba894bf8634297ea327bb8e9a65e34f5a3d21043b262085",
       "bytes": 933
     }
   },
-  "totalBytes": 108988095,
+  "totalBytes": 110544130,
   "sourcePackageVersion": "campus-site-20261203-b47-field-evidence-review",
-  "previousDataBaseline": "campus-site-20261202-b41-plaza-wing-review"
+  "previousDataBaseline": "campus-site-20261205-b53-north-trim"
 }

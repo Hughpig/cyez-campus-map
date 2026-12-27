@@ -150,5 +150,6 @@
     return results;
   }
 
-  global.FieldFiles = { inspect: inspect };
+  if (typeof module === 'object' && module.exports) module.exports = { inspect };
+  else global.FieldFiles = { inspect };
 })(typeof window !== 'undefined' ? window : globalThis);

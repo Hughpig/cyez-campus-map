@@ -98,6 +98,9 @@
     var score;
     if (spaceId !== '' && spaceId === wholeQuery) {
       score = 1000;
+    } else if ((record.buildingId === 'scheme2-campus' || record.buildingId === 'legacy-campus') &&
+               readAliases(record).includes(wholeQuery)) {
+      score = 700;
     } else if (label !== '' && label === wholeQuery) {
       score = 800;
     } else if ((label !== '' && label.indexOf(wholeQuery) === 0) ||

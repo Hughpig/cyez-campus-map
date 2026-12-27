@@ -1,0 +1,55 @@
+/* Campus imagery shares the original map's hit targets and label layer. */
+#imageryToggle[hidden], #imageryTools[hidden], #imageryDivider[hidden], .imagery-caption[hidden] { display:none!important; }
+#topbar #imageryToggle { color:#98e1d6; border-color:#3e6e6c; background:#203435; }
+#topbar #imageryToggle[aria-pressed=true] { background:#25514f; color:#f0fffb; border-color:#60b7ab; }
+#imageryTools { display:inline-flex; flex-wrap:wrap; align-items:center; gap:8px; max-width:100%; }
+#topbar #imagerySite { color:#daf6f0; font:inherit; background:#212c34; border:1px solid #416d6a;
+  border-radius:6px; width:134px; min-width:0; padding:4px 5px; text-overflow:ellipsis; }
+#topbar label:has(#ckImg:disabled), #topbar #imgOp:disabled { opacity:.52; }
+#topbar #imageryTools label { color:#b4ebde; }
+#topbar #imageryOutlines { accent-color:#72d6c3; }
+#topbar :is(#imageryToggle,#imageryMode):hover, #reviewDialog #reviewImagery:hover { border-color:#7ee0cb; }
+#imageryToggle:focus-visible, #imageryMode:focus-visible { outline:2px solid #a6f2e8; outline-offset:2px; }
+#reviewDialog #reviewImagery { color:#a6f2e8; border-color:#446861; }
+#reviewEvidence { flex-wrap:wrap; }
+#campusLabelHint.imagery-error { color:#ffc6ab; }
+/* The campus overview has no structural axes, openings or stair symbols. */
+#main.has-imagery #topbar label:has(:is(#ckGrid,#ckOpen,#ckVert)) { display:none; }
+#main.has-imagery #hint { color:#c9d6df; background:#101820d9; padding:2px 5px; border-radius:3px; }
+#main.has-imagery #roomsG .room { vector-effect:non-scaling-stroke; }
+#main.has-imagery #roomsG .room.sel { stroke:#ffd76a; stroke-dasharray:none; }
+#imageryLayer, #imageryLayer * { pointer-events:none; }
+#imageryLayer > line { filter:drop-shadow(0 0 2px #041319c7); }
+#imageryLines path { fill:none; vector-effect:non-scaling-stroke; stroke:#77f7e3; stroke-width:1.5;
+  stroke-linejoin:round; filter:drop-shadow(0 0 1px #071a26); }
+#imageryLines path.is-hover { stroke:#fff; stroke-width:2.5; }
+#imageryLines path.is-selected { stroke:#ffd76a; stroke-width:3; fill:#ffd76a14; }
+#imageryDivider {
+  --line:#e9fcfb; position:absolute; z-index:4; top:0; bottom:0; width:0; left:50%; pointer-events:none;
+  color:#fff; user-select:none; -webkit-user-select:none;
+}
+#imageryDrag { position:absolute; left:-10px; width:20px; height:100%; pointer-events:auto;
+  cursor:ew-resize; touch-action:none; outline:none; }
+.imagery-grip { position:absolute; top:clamp(65px,20%,140px); left:50%; transform:translate(-50%,-50%); width:38px; height:38px;
+  background:#172e35; border:2px solid var(--line); border-radius:50%; box-shadow:0 2px 10px #0810198f;
+  display:flex; align-items:center; justify-content:center; gap:4px; }
+.imagery-grip::before, .imagery-grip::after { display:block; content:''; width:7px; height:7px;
+  border:solid var(--line); border-width:0 2px 2px 0; transform:rotate(135deg); }
+.imagery-grip::after { transform:rotate(-45deg); }
+#imageryDrag:hover .imagery-grip, #imageryDrag:focus-visible .imagery-grip { background:#20645f; }
+#imageryDrag:focus-visible .imagery-grip { outline:3px solid #ffd76a; outline-offset:3px; }
+.imagery-caption { position:absolute; top:12px; font-size:12px; font-weight:500; white-space:nowrap;
+  padding:5px 10px; line-height:1.4; background:#101822e8; border:1px solid #66788c; border-radius:5px; }
+.imagery-caption.map-side { right:13px; }
+.imagery-caption.photo-side { left:13px; color:#aeffed; border-color:#73b5a9; }
+@media(max-width:700px) {
+  #imageryTools { gap:7px; }
+  #topbar #imagerySite { width:126px; min-height:35px; }
+  #main.has-imagery #tbTitle { flex:1 0 max-content; white-space:nowrap; }
+  #main.has-imagery #tbMeta, #main.has-imagery #tbScale { display:none; }
+  #topbar :is(#imageryToggle,#imageryMode) { min-height:35px; }
+  .imagery-grip { width:42px; height:42px; }
+  #imageryDrag { width:22px; left:-11px; }
+  .imagery-caption.map-side { right:16px; }
+  .imagery-caption.photo-side { left:16px; }
+}

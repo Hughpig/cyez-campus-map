@@ -1,0 +1,18 @@
+/* Map keeps the available width; the catalog is optional on desktop. */
+#desktopCatalogToggle { white-space:nowrap; }
+#campusLabelHint { color:var(--dim); font-size:11px; width:100%; }
+@media(min-width:701px) {
+  #sidebar { width:clamp(250px,24vw,290px); min-width:250px; }
+  body.catalog-collapsed #sidebar { display:none; }
+  #floorBar { padding:10px 12px; border-top:1px solid var(--border); }
+  .flBtn { min-height:34px; }
+}
+@media(max-width:1000px) and (min-width:701px) {
+  #sidebar { width:250px; min-width:250px; }
+}
+@media(max-width:700px) {
+  #desktopCatalogToggle { display:none; }
+  #campusLabelHint { line-height:1.4; }
+  #floorBar { padding:8px 10px; }
+  .flBtn { min-height:40px; }
+}

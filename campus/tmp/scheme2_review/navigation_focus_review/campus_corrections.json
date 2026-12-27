@@ -1,12 +1,14 @@
 {
   "schemaVersion": "campus-user-corrections/1",
-  "uiVersion": "campus-site-20261203-b51-map-feedback",
+  "uiVersion": "campus-site-20261226-b54-site-review",
   "date": "2026-12-02",
   "facts": [
     "文萃楼屋顶不是椭圆",
     "文景楼有椭圆厅",
     "原国际教学楼位置为教师宿舍楼",
-    "规划未全部落实"
+    "规划未全部落实",
+    "⑥现名文瑞楼",
+    "⑦现名文心楼"
   ],
   "geometryEvidence": {
     "source": "资料/08_方案三总平面图/方案三总平面图_原件_无水印_1280x906.jpg",
@@ -1144,5 +1146,145 @@
       "method": "Supervisor manually followed source wall strokes. Cubic sample points smooth only source curved outlines. Separate gallery part preserves the original gap; no current ownership or passage is inferred."
     },
     "note": "Earlier evidence retained as history; latestFeedback supersedes only the four requested edits."
+  },
+  "latestUserGeometryCorrection": {
+    "version": "campus-site-20261205-b53-north-trim",
+    "date": "2026-12-05",
+    "spaceId": "cam-022",
+    "action": "remove upper disconnected outer gallery ring",
+    "basis": "用户指认北侧最左上角多画、可以不用",
+    "removedParts": [
+      [
+        [
+          1112.575,
+          54.834
+        ],
+        [
+          1168.681,
+          57.219
+        ],
+        [
+          1169.875,
+          45.298
+        ],
+        [
+          1224.788,
+          47.682
+        ],
+        [
+          1230.291,
+          46.711
+        ],
+        [
+          1235.655,
+          46.183
+        ],
+        [
+          1240.876,
+          46.098
+        ],
+        [
+          1245.944,
+          46.459
+        ],
+        [
+          1250.855,
+          47.266
+        ],
+        [
+          1255.604,
+          48.521
+        ],
+        [
+          1260.182,
+          50.225
+        ],
+        [
+          1264.586,
+          52.379
+        ],
+        [
+          1268.807,
+          54.983
+        ],
+        [
+          1272.841,
+          58.041
+        ],
+        [
+          1276.68,
+          61.553
+        ],
+        [
+          1280.32,
+          65.519
+        ],
+        [
+          1283.752,
+          69.941
+        ],
+        [
+          1286.972,
+          74.822
+        ],
+        [
+          1289.973,
+          80.16
+        ],
+        [
+          1292.751,
+          85.959
+        ],
+        [
+          1295.298,
+          92.218
+        ],
+        [
+          1297.606,
+          98.94
+        ],
+        [
+          1273.731,
+          110.861
+        ],
+        [
+          1259.406,
+          81.06
+        ],
+        [
+          1111.381,
+          73.907
+        ]
+      ]
+    ],
+    "note": "此前latestFeedback几何证据保留为历史；当前显示取消该分离外圈轮廓，主条楼及斜翼不变。"
+  },
+  "nameConfirmation": {
+    "date": "2026-12-26",
+    "basis": "用户确认两处现名，方案二沿用旧称。",
+    "sites": {
+      "s2-b6": {
+        "name": "文瑞楼",
+        "historicalName": "国内部教学辅助楼",
+        "legacySiteId": "cam-009",
+        "legacyBuildingId": "legacy-06",
+        "confirmedOn": "2026-12-26",
+        "scope": "name-only"
+      },
+      "s2-b7": {
+        "name": "文心楼",
+        "historicalName": "行政办公楼",
+        "legacySiteId": "cam-019",
+        "legacyBuildingId": "legacy-04",
+        "confirmedOn": "2026-12-26",
+        "scope": "name-only"
+      }
+    },
+    "limits": "仅确认楼名。保留历史楼号、原始图题和楼层编号，不推断建成布局、连接或通行。",
+    "supersedes": "第 53 版及此前的现名推断",
+    "baseline": {
+      "modelSha256": "6a8b9d0f9a57b6f8358d21d24021a8eab977563163aeb68c3697d3ce64e5e6c9",
+      "mappingSha256": "42e1777bc9ff4fdc55202c6a59d298dbb4783ae5096b98d2f7ff77046b246567"
+    }
   }
 }

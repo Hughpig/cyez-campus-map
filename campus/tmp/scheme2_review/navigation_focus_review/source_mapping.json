@@ -120,11 +120,11 @@
       "buildingId": "wenrui",
       "targetFloor": "1",
       "displayName": "行政办公楼",
-      "qualification": "同套图纸的历史楼号 · 现状待核",
+      "qualification": "文心楼的方案二旧图。规划层数和布局仅供资料核对。",
       "evidence": [
         {
           "path": "tmp/scheme2_review/location_review/location_evidence.json",
-          "note": "编号表的“行政办公楼 7#”与第58页楼层图题同名。第6页有标⑦的七层屋顶，第60页为三至七层共用图。楼层目录沿用“文瑞楼”。"
+          "note": "⑦现名文心楼。方案二第 2 页编号表和第 58 页图题将它称为“行政办公楼”。第 60 页是旧方案三至七层共用图。"
         }
       ],
       "currentCampusMapping": null,
@@ -162,7 +162,7 @@
       "siteIds": [
         "s2-b7"
       ],
-      "note": "历史楼号⑦，图题为行政办公楼。",
+      "note": "⑦ 文心楼。方案二旧图题为“行政办公楼”，七层为规划层数。",
       "candidateSiteIds": [],
       "rejectedSiteIds": [
         "s2-b6"
@@ -247,7 +247,7 @@
       "buildingId": "old_teaching",
       "status": "review_only",
       "siteIds": [],
-      "note": "⑥原表名称与“原老教学楼”的关系待核。",
+      "note": "⑥现名文瑞楼。这组“原老教学楼”旧图与⑥的对应仍待核。",
       "candidateSiteIds": [
         "s2-b6"
       ],
@@ -286,9 +286,9 @@
     "s2-c1": "① 文萃楼\n主楼",
     "s2-c1n": "北翼屋顶\n归属待核",
     "s2-b8": "⑧ 文杰楼",
-    "s2-b6": "⑥ 国内部教学辅助楼\n与原老教学楼对应待核",
+    "s2-b6": "⑥ 文瑞楼",
     "s2-gym": "⑩ 体育馆、实验楼",
-    "s2-b7": "⑦ 行政办公楼\n历史图号 · 7层",
+    "s2-b7": "⑦ 文心楼",
     "s2-hall": "规划椭圆厅\n非现状文萃楼轮廓",
     "s2-b9": "⑨ 教工食堂\n乒乓中心",
     "s2-dorm": "⑤ 国内宿舍楼",
@@ -315,12 +315,30 @@
       "areaPx": 18170.0
     }
   ],
-  "namePolicy": "SourceSite retains old redraw names as provenance. Display labels use source number/scope; conflicted names are not adopted as verified identities.",
+  "namePolicy": "Confirmed present names identify sites only. Keep plan titles, levels, historical source keys and physical connections separate.",
   "siteLabelPoints": {
     "s2-dorm": [
       1684.409,
       1759.656
     ]
   },
-  "labelPlacementPolicy": "Domestic dormitory display label uses an interior point computed by a 100x100 search for maximum edge clearance; no source polygon is modified."
+  "labelPlacementPolicy": "Domestic dormitory display label uses an interior point computed by a 100x100 search for maximum edge clearance; no source polygon is modified.",
+  "confirmedSiteNames": {
+    "s2-b6": {
+      "name": "文瑞楼",
+      "historicalName": "国内部教学辅助楼",
+      "legacySiteId": "cam-009",
+      "legacyBuildingId": "legacy-06",
+      "confirmedOn": "2026-12-26",
+      "scope": "name-only"
+    },
+    "s2-b7": {
+      "name": "文心楼",
+      "historicalName": "行政办公楼",
+      "legacySiteId": "cam-019",
+      "legacyBuildingId": "legacy-04",
+      "confirmedOn": "2026-12-26",
+      "scope": "name-only"
+    }
+  }
 }

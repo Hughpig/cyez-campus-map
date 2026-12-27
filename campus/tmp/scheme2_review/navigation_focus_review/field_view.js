@@ -145,7 +145,7 @@ return '';
 var root = el(doc, 'div', { className: 'field-view' });
 var hint = el(doc, 'div', {
 className: 'field-hint',
-text: '记录只供人工核对，不自动修改地图；导出只含附件文件名与校验值，请连同原文件一起提供；未导出记录关闭页面后会丢失。'
+text: '关闭或刷新页面前，请导出记录。JSON 只保存附件信息，请另存照片和图纸原件。'
 });
 var title = el(doc, 'h3', { text: '现场证据记录' });
 var form = el(doc, 'form', { className: 'field-form', novalidate: 'novalidate' });
@@ -353,9 +353,11 @@ for (var i = 0; i < conflicts.length; i++) importConflicts.appendChild(el(doc, '
 }
 refreshApplyCancel();
 }
-function setStatus(message, error) {
+function setStatus(message, error, importing) {
+var parent = importing ? importSection : form;
+if (statusEl.parentNode !== parent) parent.appendChild(statusEl);
 statusEl.textContent = message == null ? '' : String(message);
-statusEl.className = error ? 'field-status error' : 'field-status';
+statusEl.className = 'field-status field-block' + (error ? ' error' : '');
 }
 function setAttachments(rows) {
 attachmentsList.textContent = '';

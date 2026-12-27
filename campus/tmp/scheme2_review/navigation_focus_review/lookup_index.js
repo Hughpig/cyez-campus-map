@@ -84,7 +84,8 @@
           if (!f || typeof f !== 'object') throw new TypeError('CampusLookupIndex: invalid floor in ' + dataset);
           var floorId = requireIdentity(f.id, 'floor id');
           var floorKey = dataset === 'scheme2' ? requireIdentity(f.sourceLevel, 'floor sourceLevel') : floorId;
-          var floorLabel = String(f.id);
+          var info = typeof SiteReview !== 'undefined' && SiteReview.floorInfo(buildingId, floorKey);
+          var floorLabel = info ? info.label : String(f.id);
           var sourcePage = pageOf(f, dataset);
 
           push({
@@ -96,7 +97,7 @@
             floorKey: floorKey,
             floorLabel: floorLabel,
             spaceId: null,
-            label: String(f.id),
+            label: floorLabel,
             sourcePage: sourcePage,
             basis: '楼层视图',
             aliases: buildingAliases.slice()
