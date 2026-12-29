@@ -75,7 +75,11 @@
 
   function isMajor(room) {
     if (room.linkTo) return true;
-    return shoelace(points(room.polygon)) >= MAJOR_AREA;
+    var area = shoelace(points(room.polygon));
+    if (Array.isArray(room.parts)) {
+      for (var i = 0; i < room.parts.length; i++) area += shoelace(points(room.parts[i]));
+    }
+    return area >= MAJOR_AREA;
   }
 
   function isEastExit(room) {

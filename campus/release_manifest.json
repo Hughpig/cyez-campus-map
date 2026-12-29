@@ -1,7 +1,7 @@
 {
-  "version": "campus-site-20261227-b56-imagery",
-  "dataBaseline": "campus-site-20261226-b54-site-review",
-  "viewerBaseline": "campus-site-20261227-b56-imagery",
+  "version": "campus-site-20261229-b61-site-detail",
+  "dataBaseline": "campus-site-20261229-b61-site-detail",
+  "viewerBaseline": "campus-site-20261229-b61-site-detail",
   "files": {
     "img/b01f01.jpg": {
       "sha256": "4102411e04dea8ae7ffe04be491fa52b5bbb6d1e4b0f2ca41f88f2287d66adb1",
@@ -132,7 +132,7 @@
       "bytes": 68423
     },
     "index.html": {
-      "sha256": "1e9f4b2d6776ca2c9ba894bf8634297ea327bb8e9a65e34f5a3d21043b262085",
+      "sha256": "07f93c9c1666171ac617431f61ecc8782dfc49a98234822bb8fed81a1227f9b1",
       "bytes": 933
     },
     "tmp/p06_300.png": {
@@ -1408,20 +1408,20 @@
       "bytes": 4441
     },
     "tmp/scheme2_review/navigation_focus_review/browse_host.js": {
-      "sha256": "3f132737cb0676fa45f83c17eb7717e0b7cfaadf2d8b9a86e21f97404871cb4d",
-      "bytes": 2682
+      "sha256": "c17948f16fe79ef616b6c7c54e2e6d8c4a0ee9cff3c619682d217270eacf52ca",
+      "bytes": 3585
     },
     "tmp/scheme2_review/navigation_focus_review/browse_memory.js": {
       "sha256": "49121c6b32611fe70a76e94731c779d650aad282bdb423841f2050ff54c8df5e",
       "bytes": 2330
     },
     "tmp/scheme2_review/navigation_focus_review/browse_policy.js": {
-      "sha256": "5b1c5ab8318c070f58a3db0068f08ef8372d8aece959ba537fcff888a16af502",
-      "bytes": 4010
+      "sha256": "cb963245bf1ae18cfa0e825fc6a8c6e13ec0e50dcc8c23e88962a5338d01381c",
+      "bytes": 4165
     },
     "tmp/scheme2_review/navigation_focus_review/browse_ux.css": {
-      "sha256": "a6c52a57c0bec17fe111031fe871ba02e66a568bcb46318a49299e3a267b9367",
-      "bytes": 700
+      "sha256": "2c4f3157fefc2c760789d24ce373abcdfa43b59bfc1483a5898277fb67dbbc27",
+      "bytes": 2111
     },
     "tmp/scheme2_review/navigation_focus_review/browse_ux.js": {
       "sha256": "07738cb271f8313b109a957cb1a2c3b609c54d6320e3674cf40fcee0d19e862d",
@@ -1432,28 +1432,28 @@
       "bytes": 4259
     },
     "tmp/scheme2_review/navigation_focus_review/campus_corrections.json": {
-      "sha256": "f6b63777a42aa1f281fe1210bb3c968d5bf19aeaec9943e36d0b27370ff852af",
-      "bytes": 24895
+      "sha256": "c90424006c45cef1e3163860d9649c4f2918bf81e8182c5575f3b413aeea1a70",
+      "bytes": 152810
     },
     "tmp/scheme2_review/navigation_focus_review/campus_imagery.css": {
       "sha256": "2e0abdcb84a04bea8ea4aea0d547654211f494f80444c9ad1b6a0184b2094621",
       "bytes": 3952
     },
     "tmp/scheme2_review/navigation_focus_review/campus_imagery.js": {
-      "sha256": "1e5b3818b62c98d1b54cacdf5a9979ddf858b6476cbf09b29ab4583e7558fea9",
-      "bytes": 10140
+      "sha256": "b0759c61d8e4a481d74e268a1bf9d0a97e6f95e87631e31c7684962e86d3b168",
+      "bytes": 14824
     },
     "tmp/scheme2_review/navigation_focus_review/campus_label_host.js": {
-      "sha256": "d7ebf4531cf98456789a3df5ae055fbcfa232a360be6bf29c863550087166e7f",
-      "bytes": 1923
+      "sha256": "01be95fb3a38125218bcbde2319e3ab8c5fbd74876832029601abd7986facb2c",
+      "bytes": 4139
     },
     "tmp/scheme2_review/navigation_focus_review/campus_label_layout.js": {
-      "sha256": "c7249f1a850f70a811c5ec3e574e728c519c788f664f92c2b78e284b2a0fee9a",
-      "bytes": 5121
+      "sha256": "d91cb6483a270b8a4a26b4382ee71fc1ce76caad183c6cf1611119a1626a4a57",
+      "bytes": 5557
     },
     "tmp/scheme2_review/navigation_focus_review/campus_label_renderer.js": {
-      "sha256": "f6b1b6324ba8c6f865afd1c819210bac77d92420bf9a49f24404932af280c1d6",
-      "bytes": 9766
+      "sha256": "7db40e6070e3a217d01bcc894ae0dc484d0a1d1e3d86a49124396bf75eb1bd02",
+      "bytes": 9952
     },
     "tmp/scheme2_review/navigation_focus_review/correspondence.html": {
       "sha256": "b673f65e68dc654a327de1b68f1c44647cc1bbdef5ed7217ffef3021f3957313",
@@ -1472,16 +1472,16 @@
       "bytes": 2690
     },
     "tmp/scheme2_review/navigation_focus_review/field.html": {
-      "sha256": "9b9f7c968c8566e0ce8442ca865360bf49966d1c8d013e7afa4b027696044bb9",
-      "bytes": 1462
+      "sha256": "0667410ff881813ab26137a35891e4e0f9586ae8aa82f40dd720cb876e8bda8d",
+      "bytes": 1492
     },
     "tmp/scheme2_review/navigation_focus_review/field_catalog.js": {
       "sha256": "aef9e620691565f21c2954e073427aaad38bf3155c852672542bf1280ee46600",
       "bytes": 5871
     },
     "tmp/scheme2_review/navigation_focus_review/field_data.js": {
-      "sha256": "68827285258ed51a7db8011f37ebf08e896115d0d6810feb08b6673b3800f994",
-      "bytes": 93501
+      "sha256": "c03864fb48bf50723c273a3992ebb82894ccc2d4672abec9413309582c4da680",
+      "bytes": 95370
     },
     "tmp/scheme2_review/navigation_focus_review/field_files.js": {
       "sha256": "f14e950cbb7285c1dcb89fd4162dbc0e7f66264232b501211c9cffdce52134ab",
@@ -1504,8 +1504,8 @@
       "bytes": 2319
     },
     "tmp/scheme2_review/navigation_focus_review/field_schema.js": {
-      "sha256": "94e8908684d2f76022d8f03e6a9fabfebe71a870b8f893941b9e5e0b40b9d426",
-      "bytes": 11742
+      "sha256": "9cffb15dab8430a5f5833123c1cc3da525d553ca995b8ed4e2f5a94eb428c13c",
+      "bytes": 13836
     },
     "tmp/scheme2_review/navigation_focus_review/field_view.js": {
       "sha256": "03f2f7f41105495ce1df9faab99cb54569b242c1def50382370b194049d3f64b",
@@ -1548,8 +1548,8 @@
       "bytes": 3795
     },
     "tmp/scheme2_review/navigation_focus_review/handoff.html": {
-      "sha256": "30427ce60d9dd0ea10e0bca22f4f321552d9402dbbbc521a594dcc75915fe72b",
-      "bytes": 4017
+      "sha256": "575e97f63ecc9f7788579648bf1675afff713d13019dc7a18f511c9c8cc41aea",
+      "bytes": 4061
     },
     "tmp/scheme2_review/navigation_focus_review/handoff_page.js": {
       "sha256": "5ec9b1d9919a8c032f652784c6043c52bd940df2bff4356e5a0eed03f8ee029a",
@@ -1584,8 +1584,8 @@
       "bytes": 11383
     },
     "tmp/scheme2_review/navigation_focus_review/model_data.json": {
-      "sha256": "6a8b9d0f9a57b6f8358d21d24021a8eab977563163aeb68c3697d3ce64e5e6c9",
-      "bytes": 7113872
+      "sha256": "3879d711817ad7d096dac23cfbb6892c664664234773e541950ef688eb145bf1",
+      "bytes": 7134975
     },
     "tmp/scheme2_review/navigation_focus_review/positions.html": {
       "sha256": "3da55e4e623fbce65d5a989c4a7dfd121a25c728544987ec1401836a7b1ed4e6",
@@ -1596,16 +1596,16 @@
       "bytes": 3042
     },
     "tmp/scheme2_review/navigation_focus_review/site_review.css": {
-      "sha256": "36c4930d74f9067166e53f432569c28e0e31f69781bdaef740314d140e1c50df",
-      "bytes": 4154
+      "sha256": "ade8c4af4c7832a86e7456861b37b57f4def51f36e647836ebc4b8ae50f4b517",
+      "bytes": 4207
     },
     "tmp/scheme2_review/navigation_focus_review/site_review.js": {
       "sha256": "97515ddfb5d9b53b8409c44e560db943a32700f8fb48a577dee84ba83b3b4e06",
       "bytes": 10628
     },
     "tmp/scheme2_review/navigation_focus_review/site_review_host.js": {
-      "sha256": "e6950f199b91caecc042fe0f0064d1170add8088c43395362bcf5b5fdb722297",
-      "bytes": 7437
+      "sha256": "3d27cda9cf8636467d923c1b1e88661b357cf005a1ed2fbb48af83079539f475",
+      "bytes": 7657
     },
     "tmp/scheme2_review/navigation_focus_review/source_mapping.json": {
       "sha256": "42e1777bc9ff4fdc55202c6a59d298dbb4783ae5096b98d2f7ff77046b246567",
@@ -1696,8 +1696,8 @@
       "bytes": 13121
     },
     "tmp/scheme2_review/navigation_focus_review/viewer.html": {
-      "sha256": "0dafb5df307287c603381df84711d016d894b9289620bbb9390951f849a47ccb",
-      "bytes": 2359540
+      "sha256": "e8ca4d307ca466cff6653c018c88ba7636df259ae5729d3e52f43528d606449a",
+      "bytes": 2362870
     },
     "tmp/scheme2_review/old_teaching/p39_plan.png": {
       "sha256": "279927d7e1ab6ee84bcf7486c00ac31bea9f1c39e438fcff2637c1922e5aa0f2",
@@ -2972,11 +2972,11 @@
       "bytes": 885659
     },
     "viewer.html": {
-      "sha256": "1e9f4b2d6776ca2c9ba894bf8634297ea327bb8e9a65e34f5a3d21043b262085",
+      "sha256": "07f93c9c1666171ac617431f61ecc8782dfc49a98234822bb8fed81a1227f9b1",
       "bytes": 933
     }
   },
-  "totalBytes": 110544130,
+  "totalBytes": 110710779,
   "sourcePackageVersion": "campus-site-20261203-b47-field-evidence-review",
-  "previousDataBaseline": "campus-site-20261205-b53-north-trim"
+  "previousDataBaseline": "campus-site-20261228-b60-site-detail"
 }

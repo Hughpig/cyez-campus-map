@@ -27,10 +27,28 @@
     const l=limits();if(!l||!vb)return;
     vb=root.CampusBrowseView.zoom(vb,factor,l.aspect,l.min,l.max);applyVB();
   }
+  function focusBox(points,aspect,min,max){
+    const box=root.CampusBrowseView.focus(points,aspect,min,max);
+    if(!isCampus())return box;
+    // A short screen may leave less space below a centered site than the
+    // height of the zoom controls. Keep the site and its title in view.
+    const rect=svg.getBoundingClientRect();
+    const controls=document.getElementById('browseControls').getBoundingClientRect();
+    const bottom=controls.top-rect.top-10;
+    const usable=bottom-(selId==='cam-022'?54:40);
+    if(!controls.height||usable<=0)return box;
+    const ys=points.map(p=>p[1]);
+    const height=Math.max(...ys)-Math.min(...ys);
+    const factor=height*rect.height/(box.h*usable);
+    const view=factor>1?root.CampusBrowseView.zoom(box,factor,aspect,min,max):box;
+    const overflow=(1+height/view.h)*rect.height/2-bottom;
+    if(overflow>0)view.y+=overflow*view.h/rect.height;
+    return view;
+  }
   function focusSelected(){
     const r=curData().rooms.find(r=>r.id===selId),l=limits();
     if(!r||!l)return;
-    vb=root.CampusBrowseView.focus([r.polygon,...(r.parts||[])].flat(),l.aspect,l.min,l.max);
+    vb=focusBox([r.polygon,...(r.parts||[])].flat(),l.aspect,l.min,l.max);
     applyVB();closeMobileCatalog();
   }
   function returnCampus(){
@@ -51,7 +69,7 @@
     const target=selected?Array.from(svg.querySelectorAll('path.room')).find(p=>p.dataset.roomId===selected):document.getElementById('resetView');
     target?.focus({preventScroll:true});
   }
-  root.CampusBrowseHost={refresh,rememberOrigin};
+  root.CampusBrowseHost={refresh,rememberOrigin,focusBox};
   controls=root.CampusBrowseControls.mount({
     topbar:document.getElementById('topbar'),canvasWrap:document.getElementById('canvasWrap'),
     onReturn:returnCampus,onZoomIn:()=>zoom(1/1.3),onZoomOut:()=>zoom(1.3),onFocus:focusSelected

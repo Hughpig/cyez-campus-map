@@ -82,7 +82,7 @@
     return [px, py];
   }
 
-  function render(svg, items, box) {
+  function render(svg, items, box, blockers) {
     clear(svg);
 
     var host = root;
@@ -148,8 +148,8 @@
       var p = prepared[j];
       var maxWidth = measureWidth(p.tspans);
       sizes.push({
-        width: maxWidth + (p.item.accent ? 16 : 8),
-        height: p.item.lines.length * lineHeight + (p.item.accent ? 8 : 4)
+        width: maxWidth + (p.item.accent || p.item.drawingTag ? 16 : 8),
+        height: p.item.lines.length * lineHeight + (p.item.accent || p.item.drawingTag ? 8 : 4)
       });
     }
 
@@ -170,7 +170,8 @@
       width: rect.width,
       height: rect.height,
       padding: pad,
-      gap: gap
+      gap: gap,
+      blockers: blockers
     }) || [];
 
     var placedById = Object.create(null);
@@ -234,14 +235,16 @@
         marker.setAttribute('r','5');marker.setAttribute('fill','#151a20');
         marker.setAttribute('stroke','#f3cc6b');marker.setAttribute('stroke-width','2');
         marker.setAttribute('data-campus-marker-for',String(it2.id));group.appendChild(marker);
+      }
+      if(it2.accent || it2.drawingTag){
         var badge=doc.createElementNS(SVG_NS,'rect');
         badge.setAttribute('x',String(lx));badge.setAttribute('y',String(ly));
         badge.setAttribute('width',String(lw));badge.setAttribute('height',String(lh));
-        badge.setAttribute('rx','4');badge.setAttribute('fill','#2c2413');
-        badge.setAttribute('stroke','#d6ad51');badge.setAttribute('stroke-width','1');
+        badge.setAttribute('rx','4');badge.setAttribute('fill',it2.accent?'#2c2413':'#182838');
+        badge.setAttribute('stroke',it2.accent?'#d6ad51':'#ef581d');badge.setAttribute('stroke-width','1');
         labelGroup.appendChild(badge);
       }
-      var textY = ly + (it2.accent ? 15 : 13);
+      var textY = ly + (it2.accent || it2.drawingTag ? 15 : 13);
       entry.text.setAttribute('x', String(cx));
       entry.text.setAttribute('y', String(textY));
       for (var t = 0; t < entry.tspans.length; t++) {

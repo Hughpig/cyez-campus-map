@@ -16,3 +16,30 @@
   #floorBar { padding:8px 10px; }
   .flBtn { min-height:40px; }
 }
+
+/* Keep the reference plan legible at any zoom while retaining clickable site interiors. */
+#bgImg:not([opacity="0"]) ~ #roomsG.overview-sites .room {
+  --drawing-stroke: 1.5px;
+  vector-effect:non-scaling-stroke; stroke-linejoin:round; stroke-dasharray:none;
+  stroke:#1684d9; fill:#1386ed; fill-opacity:.06;
+}
+#bgImg:not([opacity="0"]) ~ #roomsG.overview-sites .room.dim { opacity:.52; }
+#bgImg:not([opacity="0"]) ~ #roomsG.overview-sites .room:is(:hover,.hl,:focus-visible) {
+  --drawing-stroke: 2px; fill-opacity:.15; opacity:1; filter:none;
+}
+#svg .selection-outline { display:none; fill:none; vector-effect:non-scaling-stroke; stroke-linejoin:round; }
+#bgImg:not([opacity="0"]) ~ .selection-outline { display:inline; stroke:#ef581d; stroke-width:2px; }
+#main.has-imagery #svg .selection-outline { stroke:#ffd76a; }
+#bgImg:not([opacity="0"]) ~ #roomsG.overview-sites .room.sel {
+  --drawing-stroke: 2px; stroke:#ef581d; fill:#fa7329; fill-opacity:.065; filter:none;
+}
+
+.court-divider {
+  vector-effect:non-scaling-stroke; stroke:#195839; stroke-width:1.3px;
+  stroke-dasharray:5 4; opacity:.8;
+}
+#roomsG .dim + .court-divider { opacity:.18; }
+#bgImg:not([opacity="0"]) ~ #roomsG .court-divider { stroke:#1684d9; }
+#bgImg:not([opacity="0"]) ~ #roomsG .sel + .court-divider { stroke:#ef581d; }
+#imageryLines .court-divider { stroke:#77f7e3; }
+#imageryLines .is-selected + .court-divider { stroke:#ffd76a; }

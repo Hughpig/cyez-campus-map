@@ -247,15 +247,61 @@
     return validate(decode(text), catalog, baseline);
   }
 
-  // The reviewed 53 → 54 transition preserved all spatial keys and geometry.
-  // 55 uses the same data as 54. Do not carry this exception to a new baseline.
+  // These migrations preserve every target key. A future baseline requires a fresh review.
   function parseSupported(text, data) {
     const raw = decode(text);
-    const migration = data.compatibleB53;
-    const legacy = migration && same(migration.to, data.baseline) && same(migration.from, raw?.baseline);
-    const envelope = validate(raw, data.catalog, legacy ? migration.from : data.baseline);
-    const notice = legacy ? '第 53 版目录曾把方案二⑦误写为文瑞楼，现显示文心楼。⑥为文瑞楼。位置编号和记录原文保持不变。' : '';
-    return { envelope, notice };
+    // Each approved source matches both hashes. Versions 54–56 share the same pair.
+    const sources = [
+      [53, data.compatibleB53], [56, data.compatibleB54to56], [57, data.compatibleB57],
+      [58, data.compatibleB58], [59, data.compatibleB59], [60, data.compatibleB60]
+    ];
+    const prior = sources.find(([, rule]) => rule && same(rule.to, data.baseline) && same(rule.from, raw?.baseline));
+    const envelope = validate(raw, data.catalog, prior ? prior[1].from : data.baseline);
+    if (!prior) return { envelope, notice: '' };
+
+    const [version] = prior;
+    const notices = [];
+    if (version === 53) {
+      notices.push('第 53 版目录曾把方案二⑦误写为文瑞楼，现显示文心楼。⑥为文瑞楼。');
+    } else {
+      notices.push('记录来自第 ' + (version === 56 ? '54 至 56' : version) + ' 版。');
+    }
+    const changes = new Map();
+    if (version < 57) {
+      notices.push('第 57 版调整了文瑞楼和文心楼的总图描线。');
+      changes.set('cam-009', '文瑞楼');
+      changes.set('cam-019', '文心楼');
+    }
+    if (version < 58) {
+      notices.push('第 58 版调整了体育馆和教师宿舍楼的总图描线。');
+      changes.set('cam-011', '体育馆');
+      changes.set('cam-002', '教师宿舍楼');
+    }
+    if (version < 59) {
+      notices.push('第 59 版调整了文杰楼、篮球场和跑道·体育场的总图描线。');
+      changes.set('cam-007', '文杰楼');
+      changes.set('cam-006', '篮球场');
+      changes.set('cam-018', '跑道·体育场');
+    }
+    if (version < 60) {
+      notices.push('第 60 版调整了文萃楼主楼、文景楼椭圆厅与斜翼的共边、公寓楼及外侧围墙。');
+      changes.set('cam-001', '文萃楼');
+      changes.set('cam-003', '文景楼·椭圆厅');
+      changes.set('cam-022', '北侧条形楼与斜翼');
+      changes.set('cam-010', '公寓楼');
+    }
+    notices.push('第 61 版调整了下沉广场、中央花园和草坪的总图描线。位置编号和记录原文保持不变。');
+    changes.set('cam-013', '下沉广场');
+    changes.set('cam-014', '中央花园');
+    changes.set('cam-020', '草坪');
+    const sites = new Set();
+    for (const {target} of envelope.records) {
+      if (target.dataset === 'legacy' && target.buildingId === 'legacy-campus' && changes.has(target.spaceId)) {
+        sites.add(changes.get(target.spaceId));
+      }
+    }
+    if (sites.size) notices.push('本次记录涉及' + [...sites].join('、') + '，请对照原图复核边界描述。');
+    return { envelope, notice: notices.join('') };
   }
 
   // A valid collection may exceed the import limit in UTF-8, even without indentation.

@@ -44,7 +44,7 @@
 #reviewDialog .review-actions button { background:#254564; border-color:#466d94; color:white; }
 #reviewDialog .review-actions button:hover { background:#305984; }
 .review-actions a:last-child { margin-left:auto; border-color:transparent; text-decoration:underline; }
-#reviewEvidence:not(:empty) { padding-top:12px; }
+#reviewEvidence:not(:empty) { padding-top:12px; flex-wrap:wrap; gap:8px; justify-content:flex-start; }
 @media (max-width:720px) {
   #reviewDialog { width:100%; max-height:100vh; max-height:100dvh; font-size:13px; border-radius:0; }
   #reviewDialog header { padding:8px 12px; }

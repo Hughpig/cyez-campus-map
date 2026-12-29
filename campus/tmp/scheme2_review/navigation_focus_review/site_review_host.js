@@ -98,12 +98,17 @@
     if (pair.evidence) evidence.append(link(pair.evidence[1], pair.evidence[0]));
     const site = pair.views.find(view => view.target.dataset === 'legacy' && view.target.buildingId === 'legacy-campus');
     if (site && window.CampusImagery) {
+      const drawing = button('原图叠加 · ' + site.title, () => {
+        locate(site.target);
+        window.CampusImagery.inspectDrawing(site.target.spaceId);
+      });
+      drawing.id = 'reviewDrawing';
       const compare = button('影像对照 · ' + site.title, () => {
         locate(site.target);
         window.CampusImagery.compareSite(site.target.spaceId);
       });
       compare.id = 'reviewImagery';
-      evidence.append(compare);
+      evidence.append(drawing, compare);
     }
     if (pair.views.some(view => view.openingId)) evidence.append(element('span', '橙线标出图纸上的开口，实际通行待核。'));
   }

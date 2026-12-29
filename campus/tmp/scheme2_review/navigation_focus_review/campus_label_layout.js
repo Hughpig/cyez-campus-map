@@ -32,7 +32,15 @@
     var gap = viewport.gap === undefined ? 5 : viewport.gap;
     if (!isFiniteNumber(padding) || padding < 0) fail('viewport padding must be finite non-negative');
     if (!isFiniteNumber(gap) || gap < 0) fail('viewport gap must be finite non-negative');
-    return { width: w, height: h, padding: padding, gap: gap };
+    var blockers = viewport.blockers === undefined ? [] : viewport.blockers;
+    if (!Array.isArray(blockers)) fail('viewport blockers must be an array');
+    for (var i = 0; i < blockers.length; i++) {
+      var b = blockers[i];
+      if (!b || ![b.x,b.y,b.width,b.height].every(isFiniteNumber) || b.width < 0 || b.height < 0) {
+        fail('invalid blocker at index ' + i);
+      }
+    }
+    return { width: w, height: h, padding: padding, gap: gap, blockers: blockers };
   }
 
   function validateItems(items) {
@@ -83,7 +91,7 @@
     var availW = maxX - minX;
     var availH = maxY - minY;
 
-    var placedBoxes = [];
+    var placedBoxes = vp.blockers.slice();
     var result = [];
 
     for (var i = 0; i < list.length; i++) {
